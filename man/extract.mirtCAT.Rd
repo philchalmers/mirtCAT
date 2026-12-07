@@ -43,6 +43,8 @@ Depending on which object is supplied, the following elements can be extracted.
   \item{\code{item_time}}{of the same form as \code{items_answered}, pertaining to the amount of time it took the 
     participant to response to the item}
   \item{\code{demographics}}{a data.frame containing the (optional) prior survey information from the GUI interface}
+  \item{\code{state}}{a named list of user-defined objects, such as the extra elements returned
+    by a \code{customUpdateThetas} function (see \code{\link{mirtCAT}}). Empty by default}
   \item{\code{clientData}}{a list of useful information from shiny's \code{session$clientData}}
 }
 }

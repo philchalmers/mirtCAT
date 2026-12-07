@@ -264,6 +264,8 @@ mirtCAT_post_internal <- function(person, design, has_answers = FALSE, GUI = FAL
                     GUI_terminated_sucessfully=person[[i]]$GUI_terminated_sucessfully,
                     GUI=GUI,
                     clientData = if(GUI) person[[i]]$clientData)
+        if(length(person[[i]]$state))
+            ret$state <- person[[i]]$state
         if(length(person[[i]]$true_thetas))
             ret$true_thetas <- person[[i]]$true_thetas
         if(design@classify_type == 'CI'){

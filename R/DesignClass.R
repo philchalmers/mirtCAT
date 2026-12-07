@@ -42,6 +42,7 @@ Design <- setClass(Class = "Design",
                              customNextItem = 'function',
                              has.customStop = 'logical',
                              customStop = 'function',
+                             customStop_only = 'logical',
                              test_properties = 'data.frame',
                              person_properties = 'data.frame',
                              Update.thetas = 'function',
@@ -145,12 +146,13 @@ setMethod("initialize", signature(.Object = "Design"),
               .Object@sprt_alpha <- .05
               .Object@sprt_beta <- .05
               .Object@has.customStop <- FALSE
+              .Object@customStop_only <- FALSE
               if(length(design)){
                   dnames <- names(design)
                   gnames <- c('min_SEM', 'thetas.start', 'min_items', 'max_items', 'quadpts', 'max_time',
                               'theta_range', 'weights', 'KL_delta', 'content', 'content_prop',
                               'classify', 'classify_CI', 'exposure', 'delta_thetas', 'constraints',
-                              'customNextItem', 'customStop', 'test_properties', 'person_properties', 'constr_fun',
+                              'customNextItem', 'customStop', 'customStop_only', 'test_properties', 'person_properties', 'constr_fun',
                               'customUpdateThetas', "allow_constrain_breaks", "sprt_lower", "sprt_upper")
                   if(!all(dnames %in% gnames))
                       stop('The following inputs to design are invalid: ',
@@ -263,9 +265,17 @@ setMethod("initialize", signature(.Object = "Design"),
                       .Object@CAT_criteria <- 'custom'
                       .Object@criteria <- 'custom'
                   }
-                  if(!is.null(design$customStop)){
+                  if(!is.null(design[["customStop"]])){
                       .Object@has.customStop <- TRUE
-                      .Object@customStop <- design$customStop
+                      .Object@customStop <- design[["customStop"]]
+                  }
+                  if(!is.null(design$customStop_only)){
+                      if(!is.logical(design$customStop_only) || length(design$customStop_only) != 1L ||
+                         is.na(design$customStop_only))
+                          stop('customStop_only must be a single logical value', call.=FALSE)
+                      if(design$customStop_only && is.null(design[["customStop"]]))
+                          stop('customStop_only = TRUE requires a customStop function', call.=FALSE)
+                      .Object@customStop_only <- design$customStop_only
                   }
               }
               .Object@sprt_ab <- c(log(.Object@sprt_beta/(1 - .Object@sprt_alpha)), 
@@ -361,6 +371,14 @@ setMethod("Update.stop_now", signature(.Object = "Design"),
               if(.Object@stage > 1L && nanswered == .Object@max_items) 
                   .Object@stop_now <- TRUE
               if(.Object@max_time <= sum(person$item_time)) .Object@stop_now <- TRUE
+              # customStop as an additional stopping rule (default)
+              if(.Object@has.customStop && !.Object@customStop_only &&
+                 nanswered >= .Object@min_items && !.Object@stop_now){
+                  if(callCustomStop(.Object, person=person, test=test)){
+                      .Object@stop_now <- TRUE
+                      person$terminated_early <- TRUE
+                  }
+              }
               # don't stop if in the middle of an (un)order constraint
               if(!.Object@allow_constrain_breaks){
                   last_item_loc <- max(which(!is.na(person$items_answered)))
@@ -375,8 +393,10 @@ setMethod("Update.stop_now", signature(.Object = "Design"),
                           .Object@stop_now <- FALSE
                   }
               }
-              if(.Object@has.customStop)
-                  .Object@stop_now <- .Object@customStop(person=person, design=.Object, test=test)
+              # customStop as the only stopping rule (stop regardless once the item bank is exhausted)
+              if(.Object@has.customStop && .Object@customStop_only)
+                  .Object@stop_now <- callCustomStop(.Object, person=person, test=test) ||
+                      nanswered == test@length
               .Object
           }
 )
@@ -415,3 +435,11 @@ setMethod("Next.stage", signature(.Object = "Design"),
         .Object
         }
 )
+
+
+callCustomStop <- function(design, person, test){
+    ret <- design@customStop(person=person, design=design, test=test)
+    if(!is.logical(ret) || length(ret) != 1L || is.na(ret))
+        stop('customStop() must return a single TRUE or FALSE value', call.=FALSE)
+    ret
+}

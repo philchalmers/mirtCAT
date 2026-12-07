@@ -90,7 +90,7 @@ updateDesign <- function(x, new_item, new_response, updateTheta = TRUE){
     pick <- min(which(is.na(x$person$items_answered)))
     x$person$items_answered[pick] <- as.integer(new_item)
     if(updateTheta)
-        x$design@Update.thetas(x$design, x$person, x$test) 
+        updateThetas(design=x$design, person=x$person, test=x$test)
     x$person$Update.info_mats(design=x$design, test=x$test)
     x$design <- Update.stop_now(x$design, person=x$person, test=x$test)
     return(x)

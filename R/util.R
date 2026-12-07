@@ -353,6 +353,22 @@ verifyPassword <- function(input, password, sessionName){
     verified
 }
 
+# call design@Update.thetas() and retain any extra named list elements returned by
+# a customUpdateThetas() definition in person$state for later use
+updateThetas <- function(design, person, test){
+    ret <- design@Update.thetas(design=design, person=person, test=test)
+    if(is.list(ret) && !is.data.frame(ret) && length(ret)){
+        nms <- names(ret)
+        if(is.null(nms) || any(is.na(nms) | nms == ''))
+            stop('customUpdateThetas() must return a named list when returning extra elements',
+                 call.=FALSE)
+        state <- person$state
+        state[nms] <- ret
+        person$state <- state
+    }
+    invisible()
+}
+
 deepCopyPerson <- function(ref){
     copy <- ref$copy()
     copy

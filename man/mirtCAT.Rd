@@ -429,6 +429,15 @@ were to use the \code{good_dog} function then \code{df} should be defined as som
            invisible()
         }
     }
+    
+    Additionally, if the function returns a named \code{list} then each element is stored in (or
+    replaces the respective element in) the \code{person$state} list. These elements can then
+    be accessed in subsequent calls to \code{customNextItem}, \code{customStop}, and
+    \code{customUpdateThetas} via \code{extract.mirtCAT(person, 'state')}, and are returned in
+    the \code{state} element of the final \code{mirtCAT} object. This is useful
+    for storing auxiliary quantities computed while scoring (e.g., posterior classification
+    probabilities) so that they need not be recomputed. Returning \code{NULL} or
+    \code{invisible()} retains the previous behaviour.
   
   }
   
@@ -444,13 +453,44 @@ were to use the \code{good_dog} function then \code{df} should be defined as som
     Function must return a single integer value 
     indicating the next item to administer or an \code{NA} value to indicate that the test
     should be terminated. See \code{\link{extract.mirtCAT}} for details on how to extract and manipulate
-    various internal elements from the required functional arguments
+    various internal elements from the required functional arguments.
+    
+    Note that the latent trait estimates are updated (using \code{method}, or
+    \code{customUpdateThetas} if supplied) after each response and before \code{customNextItem}
+    is called; hence, when \code{NA} is returned the final estimates are those based on all
+    administered items, and are identical to scoring the same response pattern with
+    \code{\link[mirt]{fscores}} using the same \code{method}. Similarly, selecting
+    the item with the largest \code{iteminfo(extract.item(mo, i), Theta)} among the items in
+    \code{extract.mirtCAT(person, 'items_in_bank')} with
+    \code{Theta = extract.mirtCAT(person, 'thetas')} reproduces \code{criteria = 'MI'};
+    differences will occur if a different latent trait estimate is used
+    (e.g., an EAP estimate when \code{method = 'MAP'}, the default) or if the index of the
+    maximum is computed with respect to the remaining items without mapping it back to the
+    original item locations
   }
   
   \item{\code{customStop}}{an optional user defined function used to stop the CAT session. Must return
     a single logical value (\code{TRUE/FALSE}) to indicate whether the CAT session should be terminated 
     (\code{TRUE}). This function must be defined with the structure 
-    \code{customStop <- function(design, person, test) ...}}
+    \code{customStop <- function(design, person, test) ...}.
+    
+    By default this is treated as an additional stopping rule: the session terminates when either
+    the internal stopping rules (e.g., \code{max_items}, \code{min_SEM}, \code{delta_thetas},
+    \code{max_time}, classification criteria) are satisfied or when \code{customStop} returns \code{TRUE}.
+    The function is only evaluated once at least \code{min_items} items have been administered and
+    the internal rules have not already terminated the session, and a \code{TRUE} value will not
+    terminate the session in the middle of an \code{ordered}/\code{unordered} constraint
+    set (unless \code{allow_constrain_breaks = TRUE}).
+    Sessions terminated by \code{customStop} are flagged with \code{terminated_early = TRUE}
+  }
+  
+  \item{\code{customStop_only}}{logical; if \code{TRUE} the \code{customStop} function
+    replaces all of the internal stopping rules, including \code{min_items}, \code{max_items},
+    \code{min_SEM}, and \code{max_time}, and is evaluated after every response. In this case the
+    session only terminates when \code{customStop} returns \code{TRUE}, when \code{customNextItem}
+    returns \code{NA}, or when all items in the bank have been administered.
+    Default is \code{FALSE}
+  }
   
   \item{\code{constr_fun}}{(WARNING: supplying this function will disable a number of the heuristic 
     item selection constraints in the \code{constraints} list as a consequence; namely, all list options
@@ -699,7 +739,11 @@ standard error. To obtain the 95\% interval use \code{SE = 1.96} (from the z-dis
 \item{scales}{plotting argument passed to \code{\link[lattice]{lattice}}}
 }
 \value{
-Returns a list object of class \code{'Person'} containing the following elements:
+Returns a list object of class \code{'mirtCAT'} containing the following elements.
+  When \code{local_pattern} contains more than one row a \code{list} of such objects
+  is returned instead (one per row); a single response pattern (or a GUI session) returns
+  the object itself. Hence, when looping over individual simulees use, for example,
+  \code{if(inherits(res, 'mirtCAT')) res <- list(res)} to obtain a consistent structure:
   
 \describe{
   \item{\code{raw_responses}}{A character vector indicating the raws responses to the respective
@@ -731,6 +775,9 @@ Returns a list object of class \code{'Person'} containing the following elements
     
   \item{\code{classification}}{A character vector indicating whether the traits could be 
     classified as 'above' or 'below' the desired cutoffs}
+    
+  \item{\code{state}}{(only included when non-empty) a named list of user-defined elements,
+    such as those returned by a \code{customUpdateThetas} function}
     
 }
 }

@@ -9,7 +9,19 @@
 
 - Added a `customStop` function support to `design` input to allow custom termination
   of the CAT session. This can be used instead of returning NA in the `customNextItem` approach
-  (requested by @jian-an-chen and Johan Braeken)
+  (requested by @jian-an-chen and Johan Braeken; see also #59). By default `customStop` is an additional
+  stopping rule that is combined with the internal rules (e.g., `max_items`, `min_SEM`) and is
+  only evaluated once `min_items` have been administered. Passing `design$customStop_only = TRUE`
+  instead uses `customStop` as the sole stopping rule
+
+- `customUpdateThetas` functions may now return a named list, the elements of which are
+  stored in `person$state` (accessible via `extract.mirtCAT(person, 'state')`) for use in
+  subsequent `customNextItem`, `customStop`, and `customUpdateThetas` calls, and are
+  returned in the `state` element of the final object (requested in #59)
+
+- Documentation clarifications regarding final theta estimates when `customNextItem` returns `NA`,
+  reproducing `criteria = 'MI'` via `iteminfo()` in `customNextItem`, and the single object vs
+  list return structure of `mirtCAT()` (#59)
 
 - Changed `$terminated_sucessfully` to `$GUI_terminated_sucessfully` to avoid
   confusion, and added `terminated_early` element to `person` objects to indicate
