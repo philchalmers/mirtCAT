@@ -164,10 +164,16 @@ server <- function(input, output, session) {
         if(.MCE[[sessionName]]$resume_file){
             .MCE[[sessionName]]$prevClick <- -999L
             .MCE[[sessionName]]$resume_file <- FALSE
-            item <- max(which(!is.na(.MCE[[sessionName]]$person$items_answered)))
-            stemOutput <- stemContent(item, sessionName=sessionName)
-            return(list(stemOutput,.MCE[[sessionName]]$shinyGUI$df$Rendered_Question[[item]], 
-                        .MCE[[sessionName]]$shinyGUI$questions[[item]]))
+            # resume at the last administered item index (not its sequential position,
+            # which differs from the item index in adaptive designs; see #58)
+            item <- last_item(.MCE[[sessionName]]$person$items_answered)
+            if(item > 0L){
+                .MCE[[sessionName]]$item <- item
+                .MCE[[sessionName]]$item_start_time <- Sys.time()
+                stemOutput <- stemContent(item, sessionName=sessionName)
+                return(list(stemOutput,.MCE[[sessionName]]$shinyGUI$df$Rendered_Question[[item]], 
+                            .MCE[[sessionName]]$shinyGUI$questions[[item]]))
+            }
         }
         
         itemclick <- sum(!is.na(.MCE[[sessionName]]$person$items_answered))
