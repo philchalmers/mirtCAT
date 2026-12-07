@@ -609,6 +609,18 @@ plot(
                   }
               
 
+      Additionally, if the function returns a named `list` then each
+      element is stored in (or replaces the respective element in) the
+      `person$state` list. These elements can then be accessed in
+      subsequent calls to `customNextItem`, `customStop`, and
+      `customUpdateThetas` via `extract.mirtCAT(person, 'state')`, and
+      are returned in the `state` element of the final `mirtCAT` object.
+      This is useful for storing auxiliary quantities computed while
+      scoring (e.g., posterior classification probabilities) so that
+      they need not be recomputed. Returning `NULL` or
+      [`invisible()`](https://rdrr.io/r/base/invisible.html) retains the
+      previous behaviour.
+
   `customNextItem`
 
   :   a more advanced function of the form
@@ -629,7 +641,23 @@ plot(
       value to indicate that the test should be terminated. See
       [`extract.mirtCAT`](http://philchalmers.github.io/mirtCAT/reference/extract.mirtCAT.md)
       for details on how to extract and manipulate various internal
-      elements from the required functional arguments
+      elements from the required functional arguments.
+
+      Note that the latent trait estimates are updated (using `method`,
+      or `customUpdateThetas` if supplied) after each response and
+      before `customNextItem` is called; hence, when `NA` is returned
+      the final estimates are those based on all administered items, and
+      are identical to scoring the same response pattern with
+      [`fscores`](https://philchalmers.github.io/mirt/reference/fscores.html)
+      using the same `method`. Similarly, selecting the item with the
+      largest `iteminfo(extract.item(mo, i), Theta)` among the items in
+      `extract.mirtCAT(person, 'items_in_bank')` with
+      `Theta = extract.mirtCAT(person, 'thetas')` reproduces
+      `criteria = 'MI'`; differences will occur if a different latent
+      trait estimate is used (e.g., an EAP estimate when
+      `method = 'MAP'`, the default) or if the index of the maximum is
+      computed with respect to the remaining items without mapping it
+      back to the original item locations
 
   `customStop`
 
@@ -637,7 +665,27 @@ plot(
       Must return a single logical value (`TRUE/FALSE`) to indicate
       whether the CAT session should be terminated (`TRUE`). This
       function must be defined with the structure
-      `customStop <- function(design, person, test) ...`
+      `customStop <- function(design, person, test) ...`.
+
+      By default this is treated as an additional stopping rule: the
+      session terminates when either the internal stopping rules (e.g.,
+      `max_items`, `min_SEM`, `delta_thetas`, `max_time`, classification
+      criteria) are satisfied or when `customStop` returns `TRUE`. The
+      function is only evaluated once at least `min_items` items have
+      been administered and the internal rules have not already
+      terminated the session, and a `TRUE` value will not terminate the
+      session in the middle of an `ordered`/`unordered` constraint set
+      (unless `allow_constrain_breaks = TRUE`). Sessions terminated by
+      `customStop` are flagged with `terminated_early = TRUE`
+
+  `customStop_only`
+
+  :   logical; if `TRUE` the `customStop` function replaces all of the
+      internal stopping rules, including `min_items`, `max_items`,
+      `min_SEM`, and `max_time`, and is evaluated after every response.
+      In this case the session only terminates when `customStop` returns
+      `TRUE`, when `customNextItem` returns `NA`, or when all items in
+      the bank have been administered. Default is `FALSE`
 
   `constr_fun`
 
@@ -1002,8 +1050,13 @@ plot(
 
 ## Value
 
-Returns a list object of class `'Person'` containing the following
-elements:
+Returns a list object of class `'mirtCAT'` containing the following
+elements. When `local_pattern` contains more than one row a `list` of
+such objects is returned instead (one per row); a single response
+pattern (or a GUI session) returns the object itself. Hence, when
+looping over individual simulees use, for example,
+`if(inherits(res, 'mirtCAT')) res <- list(res)` to obtain a consistent
+structure:
 
 - `raw_responses`:
 
@@ -1054,6 +1107,11 @@ elements:
 
   A character vector indicating whether the traits could be classified
   as 'above' or 'below' the desired cutoffs
+
+- `state`:
+
+  (only included when non-empty) a named list of user-defined elements,
+  such as those returned by a `customUpdateThetas` function
 
 ## Details
 

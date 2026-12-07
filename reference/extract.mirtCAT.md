@@ -86,6 +86,13 @@ extracted.
   a data.frame containing the (optional) prior survey information from
   the GUI interface
 
+- `state`:
+
+  a named list of user-defined objects, such as the extra elements
+  returned by a `customUpdateThetas` function (see
+  [`mirtCAT`](http://philchalmers.github.io/mirtCAT/reference/mirtCAT.md)).
+  Empty by default
+
 - `clientData`:
 
   a list of useful information from shiny's `session$clientData`

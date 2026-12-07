@@ -554,6 +554,14 @@ were to use the <code>good_dog</code> function then <code>df</code> should be de
 <span>        <span class="op">}</span></span>
 <span>    </span></code></pre></div>
 
+<p>Additionally, if the function returns a named <code>list</code> then each element is stored in (or
+    replaces the respective element in) the <code>person$state</code> list. These elements can then
+    be accessed in subsequent calls to <code>customNextItem</code>, <code>customStop</code>, and
+    <code>customUpdateThetas</code> via <code>extract.mirtCAT(person, 'state')</code>, and are returned in
+    the <code>state</code> element of the final <code>mirtCAT</code> object. This is useful
+    for storing auxiliary quantities computed while scoring (e.g., posterior classification
+    probabilities) so that they need not be recomputed. Returning <code>NULL</code> or
+    <code><a href="https://rdrr.io/r/base/invisible.html" class="external-link">invisible()</a></code> retains the previous behaviour.</p>
 <p></p></dd>
 
 
@@ -569,14 +577,43 @@ were to use the <code>good_dog</code> function then <code>df</code> should be de
     Function must return a single integer value
     indicating the next item to administer or an <code>NA</code> value to indicate that the test
     should be terminated. See <code><a href="extract.mirtCAT.html">extract.mirtCAT</a></code> for details on how to extract and manipulate
-    various internal elements from the required functional arguments</p></dd>
+    various internal elements from the required functional arguments.</p>
+<p>Note that the latent trait estimates are updated (using <code>method</code>, or
+    <code>customUpdateThetas</code> if supplied) after each response and before <code>customNextItem</code>
+    is called; hence, when <code>NA</code> is returned the final estimates are those based on all
+    administered items, and are identical to scoring the same response pattern with
+    <code><a href="https://philchalmers.github.io/mirt/reference/fscores.html" class="external-link">fscores</a></code> using the same <code>method</code>. Similarly, selecting
+    the item with the largest <code>iteminfo(extract.item(mo, i), Theta)</code> among the items in
+    <code>extract.mirtCAT(person, 'items_in_bank')</code> with
+    <code>Theta = extract.mirtCAT(person, 'thetas')</code> reproduces <code>criteria = 'MI'</code>;
+    differences will occur if a different latent trait estimate is used
+    (e.g., an EAP estimate when <code>method = 'MAP'</code>, the default) or if the index of the
+    maximum is computed with respect to the remaining items without mapping it back to the
+    original item locations</p></dd>
 
 
   <dt><code>customStop</code></dt>
 <dd><p>an optional user defined function used to stop the CAT session. Must return
     a single logical value (<code>TRUE/FALSE</code>) to indicate whether the CAT session should be terminated
     (<code>TRUE</code>). This function must be defined with the structure
-    <code>customStop &lt;- function(design, person, test) ...</code></p></dd>
+    <code>customStop &lt;- function(design, person, test) ...</code>.</p>
+<p>By default this is treated as an additional stopping rule: the session terminates when either
+    the internal stopping rules (e.g., <code>max_items</code>, <code>min_SEM</code>, <code>delta_thetas</code>,
+    <code>max_time</code>, classification criteria) are satisfied or when <code>customStop</code> returns <code>TRUE</code>.
+    The function is only evaluated once at least <code>min_items</code> items have been administered and
+    the internal rules have not already terminated the session, and a <code>TRUE</code> value will not
+    terminate the session in the middle of an <code>ordered</code>/<code>unordered</code> constraint
+    set (unless <code>allow_constrain_breaks = TRUE</code>).
+    Sessions terminated by <code>customStop</code> are flagged with <code>terminated_early = TRUE</code></p></dd>
+
+
+  <dt><code>customStop_only</code></dt>
+<dd><p>logical; if <code>TRUE</code> the <code>customStop</code> function
+    replaces all of the internal stopping rules, including <code>min_items</code>, <code>max_items</code>,
+    <code>min_SEM</code>, and <code>max_time</code>, and is evaluated after every response. In this case the
+    session only terminates when <code>customStop</code> returns <code>TRUE</code>, when <code>customNextItem</code>
+    returns <code>NA</code>, or when all items in the bank have been administered.
+    Default is <code>FALSE</code></p></dd>
 
 
   <dt><code>constr_fun</code></dt>
@@ -898,7 +935,11 @@ standard error. To obtain the 95% interval use <code>SE = 1.96</code> (from the 
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>Returns a list object of class <code>'Person'</code> containing the following elements:</p>
+    <p>Returns a list object of class <code>'mirtCAT'</code> containing the following elements.
+  When <code>local_pattern</code> contains more than one row a <code>list</code> of such objects
+  is returned instead (one per row); a single response pattern (or a GUI session) returns
+  the object itself. Hence, when looping over individual simulees use, for example,
+  <code>if(inherits(res, 'mirtCAT')) res &lt;- list(res)</code> to obtain a consistent structure:</p>
 <dl><dt><code>raw_responses</code></dt>
 <dd><p>A character vector indicating the raws responses to the respective
     items, where NA indicates the item was not answered</p></dd>
@@ -947,6 +988,11 @@ standard error. To obtain the 95% interval use <code>SE = 1.96</code> (from the 
   <dt><code>classification</code></dt>
 <dd><p>A character vector indicating whether the traits could be
     classified as 'above' or 'below' the desired cutoffs</p></dd>
+
+
+  <dt><code>state</code></dt>
+<dd><p>(only included when non-empty) a named list of user-defined elements,
+    such as those returned by a <code>customUpdateThetas</code> function</p></dd>
 
 
 
