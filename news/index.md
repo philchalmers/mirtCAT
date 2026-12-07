@@ -7,6 +7,11 @@
   the selected item (i.e., not an integer between 0 and K-1) (reported
   in [\#55](https://github.com/philchalmers/mirtCAT/issues/55))
 
+- Fixed `shinyGUI$temp_file` resume for adaptive designs, which
+  previously restarted at the item in the same sequential position
+  rather than the last administered item (reported in
+  [\#58](https://github.com/philchalmers/mirtCAT/issues/58))
+
 - Added a `customStop` function support to `design` input to allow
   custom termination of the CAT session. This can be used instead of
   returning NA in the `customNextItem` approach (requested by

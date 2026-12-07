@@ -39,6 +39,7 @@
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="1.15" id="mirtcat-115">mirtCAT 1.15<a class="anchor" aria-label="anchor" href="#mirtcat-115"></a></h2>
 <ul><li><p><code><a href="../reference/updateDesign.html">updateDesign()</a></code> now throws an error when <code>new_response</code> is not a valid category for the selected item (i.e., not an integer between 0 and K-1) (reported in <a href="https://github.com/philchalmers/mirtCAT/issues/55" class="external-link">#55</a>)</p></li>
+<li><p>Fixed <code>shinyGUI$temp_file</code> resume for adaptive designs, which previously restarted at the item in the same sequential position rather than the last administered item (reported in <a href="https://github.com/philchalmers/mirtCAT/issues/58" class="external-link">#58</a>)</p></li>
 <li><p>Added a <code>customStop</code> function support to <code>design</code> input to allow custom termination of the CAT session. This can be used instead of returning NA in the <code>customNextItem</code> approach (requested by <a href="https://github.com/jian-an-chen" class="external-link">@jian-an-chen</a> and Johan Braeken)</p></li>
 <li><p>Changed <code>$terminated_sucessfully</code> to <code>$GUI_terminated_sucessfully</code> to avoid confusion, and added <code>terminated_early</code> element to <code>person</code> objects to indicate whether the CAT termination criteria resulted in an early termination</p></li>
 </ul></div>
