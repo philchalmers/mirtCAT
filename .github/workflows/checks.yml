@@ -68,6 +68,10 @@ jobs:
         run: |
           Rscript -e 'd <- read.dcf("DESCRIPTION", c("Depends", "Imports", "LinkingTo", "Suggests")); p <- unlist(strsplit(gsub("\\([^)]*\\)", "", d[!is.na(d)]), "[,[:space:]]+")); p <- setdiff(p[nzchar(p)], c("R", rownames(installed.packages()))); if (length(p)) install.packages(p)'
 
+      - name: Install package
+        run: |
+          R CMD INSTALL .
+
       - name: Run test file
         run: |
           Rscript -e 'options(warnPartialMatchDollar = TRUE); Sys.setenv("_R_CHECK_LENGTH_1_CONDITION_" = "TRUE", "_R_CHECK_LENGTH_1_LOGIC2_" = "TRUE"); devtools::load_all(quiet = TRUE); test_file <- Sys.getenv("TEST_FILE"); cat(sprintf("Running %s\n", test_file)); testthat::test_file(test_file, stop_on_failure = TRUE)'
