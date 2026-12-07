@@ -24,7 +24,7 @@ jobs:
 
       - name: R CMD CHECK
         run: |
-          Rscript -e 'devtools::install_deps(dependencies = TRUE, upgrade = "never"); devtools::check(error_on = "warning", args = "--no-tests")'
+          Rscript -e 'd <- read.dcf("DESCRIPTION", c("Depends", "Imports", "LinkingTo", "Suggests")); p <- unlist(strsplit(gsub("\\([^)]*\\)", "", d[!is.na(d)]), "[,[:space:]]+")); p <- setdiff(p[nzchar(p)], c("R", rownames(installed.packages()))); if (length(p)) install.packages(p); devtools::check(error_on = "warning", args = "--no-tests")'
 
   Discover_Tests:
     runs-on: ubuntu-latest
@@ -66,7 +66,7 @@ jobs:
 
       - name: Install test dependencies
         run: |
-          Rscript -e 'devtools::install_deps(dependencies = TRUE, upgrade = "never")'
+          Rscript -e 'd <- read.dcf("DESCRIPTION", c("Depends", "Imports", "LinkingTo", "Suggests")); p <- unlist(strsplit(gsub("\\([^)]*\\)", "", d[!is.na(d)]), "[,[:space:]]+")); p <- setdiff(p[nzchar(p)], c("R", rownames(installed.packages()))); if (length(p)) install.packages(p)'
 
       - name: Run test file
         run: |
