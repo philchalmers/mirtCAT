@@ -1,5 +1,8 @@
 # mirtCAT 1.15
 
+- `updateDesign()` now throws an error when `new_response` is not a valid category
+  for the selected item (i.e., not an integer between 0 and K-1) (reported in #55)
+
 - Added a `customStop` function support to `design` input to allow custom termination
   of the CAT session. This can be used instead of returning NA in the `customNextItem` approach
   (requested by @jian-an-chen and Johan Braeken)

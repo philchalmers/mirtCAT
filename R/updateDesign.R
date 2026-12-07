@@ -6,7 +6,9 @@
 #' @param x an object of class 'mirtCAT_design' returned from the \code{\link{mirtCAT}} function
 #'   when passing \code{design_elements = TRUE}
 #' @param new_item a numeric vector indicating which items to select
-#' @param new_response a numeric vector indicating the responses the the selected items
+#' @param new_response a numeric vector indicating the responses the the selected items.
+#'   Responses are coded from 0 to K-1, where K is the number of response categories
+#'   for the respective item; values outside this range throw an error
 #' @param updateTheta logical; update the internal ability terms after the new item response has been
 #'  added to the internal objects? 
 #' 
@@ -76,6 +78,13 @@ updateDesign <- function(x, new_item, new_response, updateTheta = TRUE){
         stop('Items locations are larger than the length of the test.', call.=FALSE)
     if(any(x$person$items_answered %in% new_item))
         stop('The new_item selected has already been administered', call.=FALSE)
+    if(!is.na(new_response)){
+        K <- x$test@mo@Data$K[new_item]
+        if(!is.numeric(new_response) || new_response != round(new_response) ||
+           !(new_response %in% 0L:(K - 1L)))
+            stop(sprintf('new_response for item %s must be an integer between 0 and %s',
+                         new_item, K - 1L), call.=FALSE)
+    }
     x$person$responses[new_item] <- as.integer(new_response)
     x$person$raw_responses[new_item] <- as.character(x$person$responses[new_item] + 1L)
     pick <- min(which(is.na(x$person$items_answered)))

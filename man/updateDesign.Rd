@@ -12,7 +12,9 @@ when passing \code{design_elements = TRUE}}
 
 \item{new_item}{a numeric vector indicating which items to select}
 
-\item{new_response}{a numeric vector indicating the responses the the selected items}
+\item{new_response}{a numeric vector indicating the responses the the selected items.
+Responses are coded from 0 to K-1, where K is the number of response categories
+for the respective item; values outside this range throw an error}
 
 \item{updateTheta}{logical; update the internal ability terms after the new item response has been
 added to the internal objects?}

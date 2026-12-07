@@ -144,6 +144,7 @@ setMethod("initialize", signature(.Object = "Design"),
               .Object@allow_constrain_breaks <- FALSE
               .Object@sprt_alpha <- .05
               .Object@sprt_beta <- .05
+              .Object@has.customStop <- FALSE
               if(length(design)){
                   dnames <- names(design)
                   gnames <- c('min_SEM', 'thetas.start', 'min_items', 'max_items', 'quadpts', 'max_time',
@@ -262,7 +263,6 @@ setMethod("initialize", signature(.Object = "Design"),
                       .Object@CAT_criteria <- 'custom'
                       .Object@criteria <- 'custom'
                   }
-                  .Object@has.customStop <- FALSE
                   if(!is.null(design$customStop)){
                       .Object@has.customStop <- TRUE
                       .Object@customStop <- design$customStop
