@@ -149,11 +149,7 @@ setMethod("initialize", signature(.Object = "Design"),
               .Object@customStop_only <- FALSE
               if(length(design)){
                   dnames <- names(design)
-                  gnames <- c('min_SEM', 'thetas.start', 'min_items', 'max_items', 'quadpts', 'max_time',
-                              'theta_range', 'weights', 'KL_delta', 'content', 'content_prop',
-                              'classify', 'classify_CI', 'exposure', 'delta_thetas', 'constraints',
-                              'customNextItem', 'customStop', 'customStop_only', 'test_properties', 'person_properties', 'constr_fun',
-                              'customUpdateThetas', "allow_constrain_breaks", "sprt_lower", "sprt_upper")
+                  gnames <- design_input_names()
                   if(!all(dnames %in% gnames))
                       stop('The following inputs to design are invalid: ',
                            paste0(dnames[!(dnames %in% gnames)], ' '), call.=FALSE)

@@ -1,6 +1,6 @@
 context('custom')
 
-test_that('custom functions (issue #59)', {
+test_that('custom functions', {
     set.seed(1234)
     nitems <- 100
     pars <- data.frame(a1=rlnorm(nitems, .2, .3), d=rnorm(nitems))
@@ -76,4 +76,37 @@ test_that('custom functions (issue #59)', {
     expect_error(mirtCAT(mo=mod, local_pattern=pats[1,,drop=FALSE], start_item=1,
                          design=list(customUpdateThetas=badUpdate, max_items=3)),
                  'must return a named list')
+})
+
+test_that('design inputs passed to mirtCAT() and seq with MI start', {
+    a <- c(1.0889, 0.7613, 0.9268, 0.9623, 0.8624, 0.8233)
+    b <- c(-2.3741, -3.6125, -2.3842, -2.2826, -2.0918, -1.2865)
+    mod <- generate.mirt_object(data.frame(a1=a, d=-a*b), itemtype='2PL')
+    set.seed(123)
+    pat <- generate_pattern(mod, Theta=matrix(0))
+    customMI <- function(design, person, test){
+        wna <- extract.mirtCAT(person, 'items_in_bank')
+        if(!length(wna)) return(NA)
+        th <- extract.mirtCAT(person, 'thetas')
+        info <- sapply(wna, function(i) iteminfo(extract.item(mod, i), th))
+        wna[which.max(info)]
+    }
+
+    # design elements supplied at the top level are no longer silently ignored
+    expect_error(mirtCAT(mo=mod, local_pattern=pat, start_item='MI',
+                         customNextItem=customMI, design=list(max_items=6)),
+                 'design = list')
+    expect_error(mirtCAT(mo=mod, local_pattern=pat, max_items=6), 'max_items')
+
+    # seq criteria with a non-sequential (MI) starting item administers all items
+    res <- mirtCAT(mo=mod, local_pattern=pat, start_item='MI', method='EAP',
+                   design=list(max_items=6))
+    expect_equal(res$items_answered, c(6L, 1:5))
+
+    # customNextItem within design reproduces criteria = 'MI'
+    r1 <- mirtCAT(mo=mod, local_pattern=pat, start_item='MI', method='EAP',
+                  criteria='MI', design=list(max_items=6))
+    r2 <- mirtCAT(mo=mod, local_pattern=pat, start_item='MI', method='EAP',
+                  design=list(max_items=6, customNextItem=customMI))
+    expect_equal(r1$items_answered, r2$items_answered)
 })

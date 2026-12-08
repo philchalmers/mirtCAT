@@ -403,3 +403,25 @@ personLogLik <- function(person, test, Theta){
     LL <- rowSums(ll[ ,pick2, drop=FALSE])
     LL
 }
+
+# valid names for the design list input
+design_input_names <- function()
+    c('min_SEM', 'thetas.start', 'min_items', 'max_items', 'quadpts', 'max_time',
+      'theta_range', 'weights', 'KL_delta', 'content', 'content_prop',
+      'classify', 'classify_CI', 'exposure', 'delta_thetas', 'constraints',
+      'customNextItem', 'customStop', 'customStop_only', 'test_properties',
+      'person_properties', 'constr_fun', 'customUpdateThetas',
+      'allow_constrain_breaks', 'sprt_lower', 'sprt_upper')
+
+# catch design elements that were accidentally passed to mirtCAT(...) rather
+# than within design = list(...), which would otherwise be silently ignored (#59)
+check_dots_design <- function(...){
+    nms <- names(list(...))
+    if(is.null(nms)) return(invisible(NULL))
+    bad <- nms[nms %in% design_input_names()]
+    if(length(bad))
+        stop('The following inputs must be supplied within design = list(...), ',
+             'not as arguments to mirtCAT(): ', paste0(bad, collapse=', '),
+             '. E.g., design = list(', bad[1L], ' = ...)', call.=FALSE)
+    invisible(NULL)
+}

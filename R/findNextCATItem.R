@@ -222,7 +222,7 @@ findNextCATItem <- function(person, test, design, subset = NULL, start = TRUE,
     which_not_answered <- which_not_answered[which_not_answered %in% subset]
     criteria <- design@criteria
     if(criteria == 'seq')
-        which_not_answered <- which_not_answered[which_not_answered > lastitem]
+        which_not_answered <- setdiff(which_not_answered, person$items_answered)
     if(!length(which_not_answered)) stop('Ran out of items to administer.', call.=FALSE)
     K <- test@mo@Data$K
     if(values){
