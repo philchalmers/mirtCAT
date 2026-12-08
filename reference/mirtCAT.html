@@ -17,7 +17,7 @@ object may be omitted."></head><body>
 
     <a class="navbar-brand me-2" href="../index.html">mirtCAT</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.14.3</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.14.4</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -783,12 +783,15 @@ were to use the <code>good_dog</code> function then <code>df</code> should be de
    <dt><code>css</code></dt>
 <dd><p>a character string defining CSS elements to modify the GUI presentation
      elements. The input string is passed to the argument <code>tags$style(HTML(shinyGUI$css))</code>
-     prior to constructing the user interface</p></dd>
+     prior to constructing the user interface, and is applied after the default mirtCAT styling
+     so that any rules supplied here take precedence</p></dd>
 
 
    <dt><code>theme</code></dt>
 <dd><p>a character definition for the <code>shinytheme</code> package to globally change
-     the GUI theme</p></dd>
+     the GUI theme. When omitted, the default mirtCAT styling is used (see
+     <code>system.file("css", "mirtCAT.css", package = "mirtCAT")</code>). Use <code>theme = 'classic'</code>
+     to obtain the plain Bootstrap appearance used in mirtCAT versions prior to 1.15</p></dd>
 
 
    <dt><code>choiceNames</code></dt>
@@ -936,10 +939,10 @@ standard error. To obtain the 95% interval use <code>SE = 1.96</code> (from the 
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
     <p>Returns a list object of class <code>'mirtCAT'</code> containing the following elements.
-  When <code>local_pattern</code> contains more than one row a <code>list</code> of such objects
-  is returned instead (one per row); a single response pattern (or a GUI session) returns
-  the object itself. Hence, when looping over individual simulees use, for example,
-  <code>if(inherits(res, 'mirtCAT')) res &lt;- list(res)</code> to obtain a consistent structure:</p>
+ When <code>local_pattern</code> contains more than one row a <code>list</code> of such objects
+ is returned instead (one per row); a single response pattern (or a GUI session) returns
+ the object itself. Hence, when looping over individual simulees use, for example,
+ <code>if(inherits(res, 'mirtCAT')) res &lt;- list(res)</code> to obtain a consistent structure:</p>
 <dl><dt><code>raw_responses</code></dt>
 <dd><p>A character vector indicating the raws responses to the respective
     items, where NA indicates the item was not answered</p></dd>

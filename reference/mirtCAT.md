@@ -889,12 +889,17 @@ plot(
   :   a character string defining CSS elements to modify the GUI
       presentation elements. The input string is passed to the argument
       `tags$style(HTML(shinyGUI$css))` prior to constructing the user
-      interface
+      interface, and is applied after the default mirtCAT styling so
+      that any rules supplied here take precedence
 
   `theme`
 
   :   a character definition for the `shinytheme` package to globally
-      change the GUI theme
+      change the GUI theme. When omitted, the default mirtCAT styling is
+      used (see
+      `system.file("css", "mirtCAT.css", package = "mirtCAT")`). Use
+      `theme = 'classic'` to obtain the plain Bootstrap appearance used
+      in mirtCAT versions prior to 1.15
 
   `choiceNames`
 

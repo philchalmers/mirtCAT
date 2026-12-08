@@ -2,6 +2,15 @@
 
 ## mirtCAT 1.15
 
+- The default GUI has a refreshed look: a header bar, card-style panels,
+  a full-width primary `Next` button, response options rendered as
+  selectable rows, timers shown as badges, styled validation messages,
+  and a mobile layout that places the item above the sidebar. User
+  `shinyGUI$css` is applied after these defaults, passing a
+  `shinyGUI$theme` continues to use `shinythemes`, and
+  `shinyGUI$theme = 'classic'` restores the previous plain Bootstrap
+  appearance
+
 - `design` elements (e.g., `customNextItem`, `customStop`, `max_items`)
   passed directly to
   [`mirtCAT()`](http://philchalmers.github.io/mirtCAT/reference/mirtCAT.md)

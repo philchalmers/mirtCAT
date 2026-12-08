@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">mirtCAT</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.14.3</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.14.4</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -38,7 +38,8 @@
 
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="1.15" id="mirtcat-115">mirtCAT 1.15<a class="anchor" aria-label="anchor" href="#mirtcat-115"></a></h2>
-<ul><li><p><code>design</code> elements (e.g., <code>customNextItem</code>, <code>customStop</code>, <code>max_items</code>) passed directly to <code><a href="../reference/mirtCAT.html">mirtCAT()</a></code> rather than within <code>design = list(...)</code> now throw an informative error instead of being silently ignored (<a href="https://github.com/philchalmers/mirtCAT/issues/59" class="external-link">#59</a>)</p></li>
+<ul><li><p>The default GUI has a refreshed look: a header bar, card-style panels, a full-width primary <code>Next</code> button, response options rendered as selectable rows, timers shown as badges, styled validation messages, and a mobile layout that places the item above the sidebar. User <code>shinyGUI$css</code> is applied after these defaults, passing a <code>shinyGUI$theme</code> continues to use <code>shinythemes</code>, and <code>shinyGUI$theme = 'classic'</code> restores the previous plain Bootstrap appearance</p></li>
+<li><p><code>design</code> elements (e.g., <code>customNextItem</code>, <code>customStop</code>, <code>max_items</code>) passed directly to <code><a href="../reference/mirtCAT.html">mirtCAT()</a></code> rather than within <code>design = list(...)</code> now throw an informative error instead of being silently ignored (<a href="https://github.com/philchalmers/mirtCAT/issues/59" class="external-link">#59</a>)</p></li>
 <li><p><code>criteria = 'seq'</code> now selects the lowest-numbered unadministered item. Previously, using a non-sequential <code>start_item</code> (e.g., <code>start_item = 'MI'</code>) could skip items and terminate with ‘Ran out of items to administer’ (<a href="https://github.com/philchalmers/mirtCAT/issues/59" class="external-link">#59</a>)</p></li>
 <li><p><code><a href="../reference/updateDesign.html">updateDesign()</a></code> now throws an error when <code>new_response</code> is not a valid category for the selected item (i.e., not an integer between 0 and K-1) (reported in <a href="https://github.com/philchalmers/mirtCAT/issues/55" class="external-link">#55</a>)</p></li>
 <li><p>Fixed <code>shinyGUI$temp_file</code> resume for adaptive designs, which previously restarted at the item in the same sequential position rather than the last administered item (reported in <a href="https://github.com/philchalmers/mirtCAT/issues/58" class="external-link">#58</a>)</p></li>
