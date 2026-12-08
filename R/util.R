@@ -39,7 +39,7 @@ FI <- function(mirt_item, Theta){
 
 getAcovs <- function(possible_patterns, thetas, method, test, design){
     ret <- fscores(test@mo, return.acov = TRUE, 
-                   method = method, response.pattern = possible_patterns, mirtCAT=TRUE,
+                   method = method, response.pattern = possible_patterns, mirtCAT=TRUE, verbose=FALSE,
                    rotate = test@fscores_args$rotate, theta_lim = test@fscores_args$theta_lim,
                    mean = test@fscores_args$mean, cov = test@fscores_args$cov, 
                    MI = test@fscores_args$MI, quadpts = test@quadpts, 
@@ -298,7 +298,7 @@ last_item <- function(items_answered){
 
 # TODO this can be modified to accept other info (as well as 'start')
 possible_pattern_thetas <- function(possible_patterns, test, method = 'EAP'){
-    suppressWarnings(tmp <- fscores(test@mo, method = method, 
+    suppressWarnings(tmp <- fscores(test@mo, method = method, verbose=FALSE,
                                     response.pattern = possible_patterns, theta_lim = test@fscores_args$theta_lim, 
                                     MI = test@fscores_args$MI, quadpts = test@quadpts, 
                                     mean = test@fscores_args$mean, cov = test@fscores_args$cov, 

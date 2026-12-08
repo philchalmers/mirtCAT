@@ -76,7 +76,7 @@ setMethod("initialize", signature(.Object = "Design"),
                                                               mean = test@fscores_args$mean, cov = test@fscores_args$cov,
                                                               QMC=test@fscores_args$QMC, max_theta=test@fscores_args$max_theta,
                                                               custom_den=test@fscores_args$custom_den,
-                                                              start = person$thetas))
+                                                              start = person$thetas, verbose=FALSE))
                               fact_names <- mirt::extract.mirt(test@mo, 'factorNames')
                               if(all(is.finite(tmp[,fact_names, drop=FALSE]))){
                                   person$Update_thetas(tmp[,fact_names, drop=FALSE],

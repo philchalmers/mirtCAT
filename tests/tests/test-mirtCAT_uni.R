@@ -9,7 +9,7 @@ test_that('unidimensional', {
     d <- matrix(rnorm(nitems))
     dat <- simdata(a, d, 500, itemtype = 'dich')
     colnames(dat) <- itemnames
-    mod <- mirt(dat, 1, verbose = FALSE, TOL = .01)
+    mod <- mirt(dat, 1, verbose = FALSE)
     
     # simple math items
     questions <- answers <- character(nitems)
@@ -35,7 +35,7 @@ test_that('unidimensional', {
     pat <- generate_pattern(mod, Theta = 0, df2)
     expect_true(all(pat == as.character(c(90,83,82,110,94,86,93,125,51,109,89,126,101,109,83,78,125,73,84,85,111,85,118,96,113))))
     pat2 <- generate_pattern(mod, Theta = -1, df2)
-    expect_true(all(pat2 == as.character(c(88,73,84,116,94,92,99,115,55,105,91,116,91,103,98,70,115,64,78,87,107,83,109,96,113))))
+    expect_true(all(pat2 == as.character(c(88,73,84,116,96,86,99,115,55,105,91,116,91,103,98,70,115,64,78,87,107,83,109,96,113))))
     
     #no scoring, just collecting
     res <- mirtCAT(df, local_pattern=pat)
@@ -95,8 +95,8 @@ test_that('unidimensional', {
     
     #sequential
     res <- mirtCAT(df2, mod, local_pattern=pat)
-    expect_equal(as.numeric(res$thetas), 0.3428296, tolerance = 1e-4)
-    expect_equal(as.numeric(res$thetas_SE_history[23,]), 0.2982295, tolerance = 1e-4)
+    expect_equal(as.numeric(res$thetas), 0.3401932, tolerance = 1e-4)
+    expect_equal(as.numeric(res$thetas_SE_history[23,]), 0.2954057, tolerance = 1e-4)
     expect_true(res$terminated_early)
     
     oo <- plot(res)
@@ -110,8 +110,8 @@ test_that('unidimensional', {
     #adaptive
     res <- mirtCAT(df2, mod, local_pattern=pat, criteria='MI',
                    design = list(min_SEM = .4))
-    expect_equal(as.numeric(res$thetas), 0.3920612, tolerance = 1e-4)
-    expect_equal(as.numeric(res$thetas_SE_history[5L,]), 0.4950726, tolerance = 1e-4)
+    expect_equal(as.numeric(res$thetas), 0.3893575, tolerance = 1e-4)
+    expect_equal(as.numeric(res$thetas_SE_history[5L,]), 0.4910894, tolerance = 1e-4)
     expect_true(sum(!is.na(res$raw_responses)) == 8L && sum(!is.na(res$scored_responses)) == 8L)
     expect_true(nrow(!is.na(res$thetas_history)) == 9L && nrow(!is.na(res$thetas_SE_history)) == 9L)
     expect_true(res$terminated_early)
@@ -127,9 +127,9 @@ test_that('unidimensional', {
     
     res <- mirtCAT(df2, mod, local_pattern=pat, criteria='MI',
                    design = list(min_SEM = .4), method = 'EAP')
-    expect_equal(as.numeric(res$thetas), 0.207163, tolerance = 1e-4)
+    expect_equal(as.numeric(res$thetas), 0.2058748, tolerance = 1e-4)
     expect_equal(as.numeric(res$thetas_SE_history[nrow(res$thetas_SE_history),]),
-                 0.3882085, tolerance = 1e-4)
+                 0.3847589, tolerance = 1e-4)
     
     exposure <- rep(3L, nrow(df2))
     set.seed(1234)
@@ -137,77 +137,77 @@ test_that('unidimensional', {
     res <- mirtCAT(df2, mod, local_pattern=pat, criteria='MI',
                    design = list(min_SEM = .4, exposure=exposure), method = 'EAP', 
                    start_item=start_item)
-    expect_equal(as.numeric(res$thetas), 0.4357136, tolerance = 1e-4)
+    expect_equal(as.numeric(res$thetas), 0.4328547, tolerance = 1e-4)
     so <- summary(res)
     expect_equal(so$items_answered, c(16,4,15,22,7,11,20,2,21))
     expect_equal(as.numeric(so$thetas_SE_history[nrow(so$thetas_SE_history),]),
-                 0.394788, tolerance = 1e-4)
+                 0.3913857, tolerance = 1e-4)
     
     set.seed(1)
     exposure <- rep(0.75, nrow(df2))
     res <- mirtCAT(df2, mod, local_pattern=pat, criteria='MI',
                    design = list(min_SEM = .4, exposure=exposure), method = 'EAP', 
                    start_item=sample(c(1:nrow(df2)), 1))
-    expect_equal(as.numeric(res$thetas), .09047353, tolerance = 1e-4)
+    expect_equal(as.numeric(res$thetas), 0.09015046, tolerance = 1e-4)
     so <- summary(res)
     expect_equal(as.numeric(so$thetas_SE_history[nrow(so$thetas_SE_history),]),
-                 0.3955568, tolerance = 1e-4)
+                 0.3920635, tolerance = 1e-4)
     
     set.seed(12)
     res <- mirtCAT(df2, mod, local_pattern=pat, 
                    design = list(min_SEM = .4), method = 'EAP', criteria='random')
-    expect_equal(as.numeric(res$thetas), 0.5336422, tolerance = 1e-4)
+    expect_equal(as.numeric(res$thetas), 0.5300882, tolerance = 1e-4)
     expect_equal(as.numeric(res$thetas_SE_history[nrow(res$thetas_SE_history),]),
-                 0.3939983, tolerance = 1e-4)
+                 0.3906697, tolerance = 1e-4)
     
     res <- mirtCAT(df2, mod, local_pattern=pat, 
                    design = list(min_SEM = .4), method = 'EAP', criteria='MEI')
-    expect_equal(as.numeric(res$thetas), 0.3310517, tolerance = 1e-4)
+    expect_equal(as.numeric(res$thetas), 0.3289015, tolerance = 1e-4)
     expect_equal(as.numeric(res$thetas_SE_history[nrow(res$thetas_SE_history),]),
-                 0.3949008, tolerance = 1e-4)
+                 0.3914703, tolerance = 1e-4)
     
     res <- mirtCAT(df2, mod, local_pattern=pat, 
                    design = list(min_SEM = .4), method = 'EAP', criteria='MEPV')
-    expect_equal(as.numeric(res$thetas), 0.207163, tolerance = 1e-4)
+    expect_equal(as.numeric(res$thetas), 0.2058748, tolerance = 1e-4)
     expect_equal(as.numeric(res$thetas_SE_history[nrow(res$thetas_SE_history),]),
-                 0.3882085, tolerance = 1e-4)
+                 0.3847589, tolerance = 1e-4)
     
     res <- mirtCAT(df2, mod, local_pattern=pat, 
                    design = list(min_SEM = .4), method = 'EAP', criteria='MLWI')
-    expect_equal(as.numeric(res$thetas), 0.207163, tolerance = 1e-4)
+    expect_equal(as.numeric(res$thetas), 0.2058748, tolerance = 1e-4)
     expect_equal(as.numeric(res$thetas_SE_history[nrow(res$thetas_SE_history),]),
-                 0.3882085, tolerance = 1e-4)
+                 0.3847589, tolerance = 1e-4)
     
     res <- mirtCAT(df2, mod, local_pattern=pat, 
                    design = list(min_SEM = .4), method = 'EAP', criteria='MPWI')
-    expect_equal(as.numeric(res$thetas), 0.207163, tolerance = 1e-4)
+    expect_equal(as.numeric(res$thetas), 0.2058748, tolerance = 1e-4)
     expect_equal(as.numeric(res$thetas_SE_history[nrow(res$thetas_SE_history),]),
-                 0.3882085, tolerance = 1e-4)
+                 0.3847589, tolerance = 1e-4)
     
     res <- mirtCAT(df2, mod, local_pattern=pat, 
                    design = list(min_SEM = .4), method = 'EAP', criteria='KL')
-    expect_equal(as.numeric(res$thetas), 0.207163, tolerance = 1e-4)
+    expect_equal(as.numeric(res$thetas), 0.2058748, tolerance = 1e-4)
     expect_equal(as.numeric(res$thetas_SE_history[nrow(res$thetas_SE_history),]),
-                 0.3882085, tolerance = 1e-4)
+                 0.3847589, tolerance = 1e-4)
     
     res <- mirtCAT(df2, mod, local_pattern=pat, 
                    design = list(min_SEM = .4), method = 'ML', criteria='KLn',
                    preCAT = list(max_items = 5L, criteria = 'seq', method = 'fixed'))
-    expect_equal(as.numeric(res$thetas), 0.3516709, tolerance = 1e-4)
+    expect_equal(as.numeric(res$thetas), 0.3483048, tolerance = 1e-4)
     expect_equal(as.numeric(res$thetas_SE_history[nrow(res$thetas_SE_history),]),
-                 0.389008, tolerance = 1e-4)
+                 0.3848833, tolerance = 1e-4)
     
     res <- mirtCAT(df2, mod, local_pattern=pat, criteria='IKL',
                    design = list(min_SEM = .4), method = 'MAP')
-    expect_equal(as.numeric(res$thetas), 0.1847392, tolerance = 1e-4)
+    expect_equal(as.numeric(res$thetas), 0.1837357, tolerance = 1e-4)
     expect_equal(as.numeric(res$thetas_SE_history[nrow(res$thetas_SE_history),]),
-                 0.3920537, tolerance = 1e-4)
+                 0.388536, tolerance = 1e-4)
     
     res <- mirtCAT(df2, mod, local_pattern=pat, criteria='IKLPn',
                    design = list(min_SEM = .4), method = 'MAP')
-    expect_equal(as.numeric(res$thetas), 0.1847392, tolerance = 1e-4)
+    expect_equal(as.numeric(res$thetas), 0.1837357, tolerance = 1e-4)
     expect_equal(as.numeric(res$thetas_SE_history[nrow(res$thetas_SE_history),]),
-                 0.3920537, tolerance = 1e-4)
+                 0.388536, tolerance = 1e-4)
     
     # content balancing
     set.seed(1)
@@ -223,21 +223,21 @@ test_that('unidimensional', {
     #pass other args through ...
     res <- mirtCAT(df2, mod, local_pattern=pat, 
                    design = list(min_SEM = .4), method = 'EAP', criteria='KL', theta_lim = c(-1,1))
-    expect_equal(as.numeric(res$thetas), 0.4425398, tolerance = 1e-4)
+    expect_equal(as.numeric(res$thetas), 0.443104, tolerance = 1e-4)
     expect_equal(as.numeric(res$thetas_SE_history[nrow(res$thetas_SE_history),]),
-                 0.3605357, tolerance = 1e-4)
+                 0.3589989, tolerance = 1e-4)
     
     ## classification
     res <- mirtCAT(df2, mod, local_pattern=pat, criteria='MI',
                    design = list(classify = -0.5, classify_CI=.95))
     so <- summary(res)
     expect_true(so$classification == 'above cutoff')
-    expect_equal(as.numeric(res$thetas), 0.5802743, tolerance = 1e-4)
+    expect_equal(as.numeric(res$thetas), 0.5768052, tolerance = 1e-4)
     
     ##fscores call
     responses <- res$scored_responses
     fs <- fscores(mod, response.pattern = responses)
-    expect_equal(unname(fs[,'F1']), 0.6403941, tolerance = 1e-4)
+    expect_equal(unname(fs[,'F1']), 0.6373251, tolerance = 1e-4)
     
     # excluded set
     res <- mirtCAT(df2, mod, local_pattern=pat, criteria='MI', 
@@ -254,13 +254,13 @@ test_that('unidimensional', {
     expect_equal(dim(pats), c(3,25))
     res <- mirtCAT(mo = mod, local_pattern=pats, criteria='MI')
     sos <- lapply(res, summary)
-    expect_equal(as.numeric(sos[[1]]$thetas_history[26,]), -0.4728543, tolerance = 1e-4)
-    expect_equal(as.numeric(sos[[2]]$thetas_history[19,]), 0.02041261, tolerance = 1e-4)
+    expect_equal(as.numeric(sos[[1]]$thetas_history[26,]), -0.4685146, tolerance = 1e-4)
+    expect_equal(as.numeric(sos[[2]]$thetas_history[18,]), -0.03862151, tolerance = 1e-4)
     
     design <- list(thetas.start=Theta)
     res <- mirtCAT(mo = mod, local_pattern=pats, criteria='MI', start_item = 'MI', design=design)
     sos <- lapply(res, summary)
-    expect_equal(as.numeric(sos[[1]]$thetas_history[1:3,]), c(-1, -0.6333807, -0.2148489), tolerance = 1e-4)
-    expect_equal(as.numeric(sos[[3]]$thetas_history[1:3,]), c(1, 0.6685077, 0.8582069), tolerance = 1e-4)
+    expect_equal(as.numeric(sos[[1]]$thetas_history[1:3,]), c(-1, -0.6338113, -0.2140084), tolerance = 1e-4)
+    expect_equal(as.numeric(sos[[3]]$thetas_history[1:3,]), c(1, 0.6687009, 0.8566824), tolerance = 1e-4)
 })
 
