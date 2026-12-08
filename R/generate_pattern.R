@@ -55,7 +55,7 @@ generate_pattern <- function(mo, Theta, df = NULL){
         for(i in seq_len(nitems)){
             ii <- extract.item(mo, i)
             P <- probtrace(ii, Theta)
-            pattern[,i] <- mirt:::respSample(P)
+            pattern[,i] <- mirt::respSample(P)
         }
         ret <- t(t(pattern) + mo@Data$mins)
         attr(ret, 'Theta') <- Theta

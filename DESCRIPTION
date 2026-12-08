@@ -19,7 +19,7 @@ Description: Provides tools to generate HTML interfaces for adaptive
     for tests that contain a large number of item selection constraints.
     Finally, package contains tools useful for performing Monte Carlo simulations 
     for studying test item banks.
-Depends: mirt (>= 1.37), shiny (>= 1.0.1)
+Depends: mirt (>= 1.48.5), shiny (>= 1.0.1)
 Imports: lattice, stats, Rcpp, methods, markdown, pbapply, lpSolve
 Suggests: shinythemes, parallel, knitr
 Encoding: UTF-8
