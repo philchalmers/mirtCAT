@@ -22,6 +22,10 @@ jobs:
       - name: Check out the repository
         uses: actions/checkout@v4
 
+      - name: Install development version of mirt
+        run: |
+          Rscript -e 'tf <- tempfile(fileext = ".tar.gz"); download.file("https://github.com/philchalmers/mirt/archive/HEAD.tar.gz", tf, mode = "wb"); td <- tempfile(); untar(tf, exdir = td); src <- list.dirs(td, recursive = FALSE)[1]; d <- read.dcf(file.path(src, "DESCRIPTION"), c("Depends", "Imports", "LinkingTo")); p <- unlist(strsplit(gsub("\\([^)]*\\)", "", d[!is.na(d)]), "[,[:space:]]+")); p <- setdiff(p[nzchar(p)], c("R", rownames(installed.packages()))); if (length(p)) install.packages(p); install.packages(src, repos = NULL, type = "source"); cat("Installed mirt", as.character(packageVersion("mirt")), "\n")'
+
       - name: R CMD CHECK
         run: |
           Rscript -e 'd <- read.dcf("DESCRIPTION", c("Depends", "Imports", "LinkingTo", "Suggests")); p <- unlist(strsplit(gsub("\\([^)]*\\)", "", d[!is.na(d)]), "[,[:space:]]+")); p <- setdiff(p[nzchar(p)], c("R", rownames(installed.packages()))); if (length(p)) install.packages(p); devtools::check(error_on = "warning", args = "--no-tests")'
@@ -63,6 +67,10 @@ jobs:
     steps:
       - name: Check out the repository
         uses: actions/checkout@v4
+
+      - name: Install development version of mirt
+        run: |
+          Rscript -e 'tf <- tempfile(fileext = ".tar.gz"); download.file("https://github.com/philchalmers/mirt/archive/HEAD.tar.gz", tf, mode = "wb"); td <- tempfile(); untar(tf, exdir = td); src <- list.dirs(td, recursive = FALSE)[1]; d <- read.dcf(file.path(src, "DESCRIPTION"), c("Depends", "Imports", "LinkingTo")); p <- unlist(strsplit(gsub("\\([^)]*\\)", "", d[!is.na(d)]), "[,[:space:]]+")); p <- setdiff(p[nzchar(p)], c("R", rownames(installed.packages()))); if (length(p)) install.packages(p); install.packages(src, repos = NULL, type = "source"); cat("Installed mirt", as.character(packageVersion("mirt")), "\n")'
 
       - name: Install test dependencies
         run: |
