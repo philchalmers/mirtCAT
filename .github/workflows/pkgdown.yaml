@@ -34,7 +34,8 @@ jobs:
 
       - uses: r-lib/actions/setup-r-dependencies@v2
         with:
-          extra-packages: any::pkgdown, local::.
+          # mirtCAT tracks the development version of mirt, which may be ahead of CRAN
+          extra-packages: any::pkgdown, github::philchalmers/mirt, local::.
           needs: website
 
       - name: Build site
