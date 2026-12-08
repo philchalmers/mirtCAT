@@ -639,10 +639,13 @@ were to use the \code{good_dog} function then \code{df} should be defined as som
    
    \item{\code{css}}{a character string defining CSS elements to modify the GUI presentation 
      elements. The input string is passed to the argument \code{tags$style(HTML(shinyGUI$css))}
-     prior to constructing the user interface}
+     prior to constructing the user interface, and is applied after the default mirtCAT styling
+     so that any rules supplied here take precedence}
  
    \item{\code{theme}}{a character definition for the \code{shinytheme} package to globally change 
-     the GUI theme}
+     the GUI theme. When omitted, the default mirtCAT styling is used (see 
+     \code{system.file("css", "mirtCAT.css", package = "mirtCAT")}). Use \code{theme = 'classic'} 
+     to obtain the plain Bootstrap appearance used in mirtCAT versions prior to 1.15}
      
    \item{\code{choiceNames}}{a list containing the \code{choiceNames} input for each respective item when
      the input is 'radio' or 'checkbox' (see \code{\link[shiny]{radioButtons}}), where each
@@ -740,10 +743,10 @@ standard error. To obtain the 95\% interval use \code{SE = 1.96} (from the z-dis
 }
 \value{
 Returns a list object of class \code{'mirtCAT'} containing the following elements.
-  When \code{local_pattern} contains more than one row a \code{list} of such objects
-  is returned instead (one per row); a single response pattern (or a GUI session) returns
-  the object itself. Hence, when looping over individual simulees use, for example,
-  \code{if(inherits(res, 'mirtCAT')) res <- list(res)} to obtain a consistent structure:
+ When \code{local_pattern} contains more than one row a \code{list} of such objects
+ is returned instead (one per row); a single response pattern (or a GUI session) returns
+ the object itself. Hence, when looping over individual simulees use, for example,
+ \code{if(inherits(res, 'mirtCAT')) res <- list(res)} to obtain a consistent structure:
   
 \describe{
   \item{\code{raw_responses}}{A character vector indicating the raws responses to the respective

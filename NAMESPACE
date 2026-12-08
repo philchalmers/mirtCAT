@@ -22,11 +22,13 @@ import(mirt)
 import(shiny)
 importFrom(lpSolve,lp)
 importFrom(pbapply,pblapply)
-importFrom(stats,approx)
-importFrom(stats,na.omit)
-importFrom(stats,pnorm)
-importFrom(stats,qnorm)
-importFrom(stats,reshape)
-importFrom(stats,runif)
-importFrom(stats,spline)
+importFrom(stats,
+  approx,
+  na.omit,
+  pnorm,
+  qnorm,
+  reshape,
+  runif,
+  spline
+)
 useDynLib(mirtCAT)

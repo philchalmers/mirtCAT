@@ -615,10 +615,13 @@
 #'    
 #'    \item{\code{css}}{a character string defining CSS elements to modify the GUI presentation 
 #'      elements. The input string is passed to the argument \code{tags$style(HTML(shinyGUI$css))}
-#'      prior to constructing the user interface}
+#'      prior to constructing the user interface, and is applied after the default mirtCAT styling
+#'      so that any rules supplied here take precedence}
 #'  
 #'    \item{\code{theme}}{a character definition for the \code{shinytheme} package to globally change 
-#'      the GUI theme}
+#'      the GUI theme. When omitted, the default mirtCAT styling is used (see 
+#'      \code{system.file("css", "mirtCAT.css", package = "mirtCAT")}). Use \code{theme = 'classic'} 
+#'      to obtain the plain Bootstrap appearance used in mirtCAT versions prior to 1.15}
 #'      
 #'    \item{\code{choiceNames}}{a list containing the \code{choiceNames} input for each respective item when
 #'      the input is 'radio' or 'checkbox' (see \code{\link[shiny]{radioButtons}}), where each

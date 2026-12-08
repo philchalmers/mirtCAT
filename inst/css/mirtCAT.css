@@ -1,0 +1,194 @@
+/* Default mirtCAT GUI styling (used when shinyGUI$theme is not set).
+   Rules are scoped to .mirtcat-app so that custom 'ui' definitions are not
+   affected; user-supplied shinyGUI$css is loaded after this file. */
+
+.mirtcat-app {
+    --mc-accent: #1f4e79;
+    --mc-accent-dark: #163a5c;
+    --mc-accent-soft: #e8f0f8;
+    --mc-text: #1f2933;
+    --mc-muted: #616e7c;
+    --mc-border: #d9e0e7;
+    --mc-bg: #f4f6f9;
+    --mc-surface: #ffffff;
+    --mc-danger: #b42318;
+    --mc-radius: 10px;
+    --mc-shadow: 0 1px 2px rgba(16, 24, 40, .05), 0 1px 3px rgba(16, 24, 40, .08);
+}
+
+body:has(.mirtcat-app) { background: #f4f6f9; }
+
+.mirtcat-app {
+    min-height: 100vh;
+    padding-bottom: 40px;
+    background: var(--mc-bg);
+    color: var(--mc-text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue",
+                 Arial, "Noto Sans", sans-serif;
+    font-size: 16px;
+    line-height: 1.55;
+}
+
+/* Header band */
+.mirtcat-app .mirtcat-header {
+    margin: 0 -15px 28px;
+    padding: 18px 30px;
+    background: var(--mc-accent);
+    border-bottom: 3px solid var(--mc-accent-dark);
+    color: #fff;
+}
+.mirtcat-app .mirtcat-header h1 {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 600;
+    letter-spacing: .2px;
+    color: #fff;
+}
+
+/* Sidebar and main cards */
+.mirtcat-app .well {
+    background: var(--mc-surface);
+    border: 1px solid var(--mc-border);
+    border-radius: var(--mc-radius);
+    box-shadow: var(--mc-shadow);
+    padding: 22px 24px;
+}
+.mirtcat-app .mirtcat-card {
+    background: var(--mc-surface);
+    border: 1px solid var(--mc-border);
+    border-radius: var(--mc-radius);
+    box-shadow: var(--mc-shadow);
+    padding: 28px 32px;
+    margin-bottom: 20px;
+    min-height: 140px;
+    font-size: 17px;
+}
+
+.mirtcat-app h1, .mirtcat-app h2, .mirtcat-app h3,
+.mirtcat-app h4, .mirtcat-app h5 { color: var(--mc-text); font-weight: 600; }
+.mirtcat-app .mirtcat-card h1 { font-size: 28px; margin-top: 0; margin-bottom: 14px; }
+.mirtcat-app .mirtcat-card h2 { font-size: 24px; margin-top: 0; }
+.mirtcat-app .mirtcat-card h3 { font-size: 20px; margin-top: 0; }
+.mirtcat-app .mirtcat-card h5 { font-size: 17px; font-weight: 500; }
+
+/* Sidebar contents */
+.mirtcat-app .well h4 {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    color: var(--mc-muted);
+    margin: 0 0 4px;
+}
+.mirtcat-app .well h4 + h5 { font-size: 15px; font-weight: 500; margin-top: 0; }
+.mirtcat-app .well hr { border-top-color: var(--mc-border); margin: 18px 0; }
+.mirtcat-app .well .help-block { color: var(--mc-muted); font-size: 14.5px; margin-bottom: 16px; }
+
+/* Timers shown as small badges; hidden when empty */
+.mirtcat-app #currentTime:not(:empty),
+.mirtcat-app #itemTime:not(:empty) {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: var(--mc-accent-soft);
+    color: var(--mc-accent);
+    font-size: 13.5px;
+    font-weight: 600;
+    font-style: normal;
+}
+.mirtcat-app h5:has(> #currentTime:empty),
+.mirtcat-app h5:has(> em > #itemTime:empty) { margin: 0; }  /* never display:none, shiny would suspend the output */
+
+/* Primary action button */
+.mirtcat-app #Next {
+    display: block;
+    width: 100%;
+    padding: 10px 18px;
+    font-size: 16px;
+    font-weight: 600;
+    color: #fff;
+    background: var(--mc-accent);
+    border: 1px solid var(--mc-accent);
+    border-radius: 8px;
+    transition: background-color .15s ease, box-shadow .15s ease;
+}
+.mirtcat-app #Next:hover { background: var(--mc-accent-dark); border-color: var(--mc-accent-dark); }
+.mirtcat-app #Next:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(31, 78, 121, .35); }
+.mirtcat-app #Next:active { box-shadow: inset 0 2px 4px rgba(0, 0, 0, .2); }
+
+/* Form controls */
+.mirtcat-app .form-group { margin-top: 14px; }
+.mirtcat-app .control-label { font-weight: 600; font-size: 16px; }
+.mirtcat-app .form-control,
+.mirtcat-app .selectize-input {
+    border-color: var(--mc-border);
+    border-radius: 8px;
+    box-shadow: none;
+    font-size: 16px;
+}
+.mirtcat-app .form-control { height: auto; padding: 9px 12px; }
+.mirtcat-app .selectize-input { padding: 9px 12px; }
+.mirtcat-app .form-control:focus,
+.mirtcat-app .selectize-input.focus {
+    border-color: var(--mc-accent);
+    box-shadow: 0 0 0 3px rgba(31, 78, 121, .18);
+}
+
+/* Radio and checkbox responses as selectable rows */
+.mirtcat-app .mirtcat-card .shiny-options-group { margin-top: 6px; max-width: 640px; }
+.mirtcat-app .mirtcat-card .shiny-options-group .radio,
+.mirtcat-app .mirtcat-card .shiny-options-group .checkbox {
+    margin: 0 0 8px;
+}
+.mirtcat-app .mirtcat-card .shiny-options-group .radio label,
+.mirtcat-app .mirtcat-card .shiny-options-group .checkbox label {
+    display: block;
+    padding: 11px 16px 11px 44px;
+    border: 1px solid var(--mc-border);
+    border-radius: 8px;
+    background: var(--mc-surface);
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color .12s ease, border-color .12s ease;
+}
+.mirtcat-app .mirtcat-card .shiny-options-group .radio label:hover,
+.mirtcat-app .mirtcat-card .shiny-options-group .checkbox label:hover {
+    background: #f7f9fb;
+    border-color: #b8c4d0;
+}
+.mirtcat-app .mirtcat-card .shiny-options-group .radio label:has(input:checked),
+.mirtcat-app .mirtcat-card .shiny-options-group .checkbox label:has(input:checked) {
+    background: var(--mc-accent-soft);
+    border-color: var(--mc-accent);
+}
+.mirtcat-app .mirtcat-card .shiny-options-group input[type=radio],
+.mirtcat-app .mirtcat-card .shiny-options-group input[type=checkbox] {
+    margin-left: -28px;
+    margin-top: 5px;
+    accent-color: var(--mc-accent);
+}
+.mirtcat-app .shiny-options-group .radio-inline,
+.mirtcat-app .shiny-options-group .checkbox-inline { margin-right: 14px; }
+
+/* Validation / feedback messages */
+.mirtcat-app .mirtcat-alert {
+    margin-top: 14px;
+    padding: 10px 14px;
+    border-left: 4px solid var(--mc-danger);
+    border-radius: 6px;
+    background: #fef3f2;
+}
+
+@media (max-width: 767px) {
+    .mirtcat-app .mirtcat-header { padding: 14px 18px; margin-bottom: 18px; }
+    .mirtcat-app .mirtcat-header h1 { font-size: 20px; }
+    .mirtcat-app .mirtcat-card { padding: 20px 18px; }
+}
+
+/* On narrow screens show the item before the sidebar (and its Next button) */
+@media (max-width: 767px) {
+    .mirtcat-app .mirtcat-body { display: flex; flex-direction: column; }
+    .mirtcat-app .mirtcat-body > [role=main] { order: -1; }
+}
+.mirtcat-app .mirtcat-alert { color: var(--mc-danger) !important; }
+/* items are built with label = '', so drop the empty label's spacing */
+.mirtcat-app .mirtcat-card .shiny-input-container > .control-label:empty { display: none; }

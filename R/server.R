@@ -109,12 +109,12 @@ server <- function(input, output, session) {
                     if(nrow(.MCE[[sessionName]]$shinyGUI$password) > 1L)
                         return(list(textInput("UsErNaMe", label = "Login Name:"),
                                     passwordInput("PaSsWoRd", 'Password:'),
-                                    HTML(paste0("<p style='color:red;'> <em>", 
+                                    HTML(paste0("<p class='mirtcat-alert' style='color:red;'> <em>", 
                                                 sprintf(.MCE[[sessionName]]$shinyGUI$failpass,
                                                         attempts_remaining)), "</em> </p>")))
                     else {
                         return(list(passwordInput("PaSsWoRd", 'Password:'),
-                                    HTML(paste0("<p style='color:red;'> <em>", 
+                                    HTML(paste0("<p class='mirtcat-alert' style='color:red;'> <em>", 
                                                 sprintf(.MCE[[sessionName]]$shinyGUI$failpass,
                                                         attempts_remaining)), "</em> </p>")))
                     }
@@ -185,7 +185,7 @@ server <- function(input, output, session) {
         
         # run survey
         printDebug("Response block")
-        outmessage <- HTML(paste0("<p style='color:red;'> <em>", 
+        outmessage <- HTML(paste0("<p class='mirtcat-alert' style='color:red;'> <em>", 
                                   .MCE[[sessionName]]$shinyGUI$response_msg, "</em> </p>"))
         if(click > 2L && !.MCE[[sessionName]]$design@stop_now && !.MCE[[sessionName]]$STOP){
             if(itemclick >= 1L){
@@ -207,7 +207,7 @@ server <- function(input, output, session) {
                         else ip <- c(ip, input[[paste0(name, "_", opt)]])
                     }
                     if(length(ip) != length(unique(ip))){
-                        outmessage <- HTML("<p style='color:red;'><em>Please provide unique rankings for each response.</em></p>")
+                        outmessage <- HTML("<p class='mirtcat-alert' style='color:red;'><em>Please provide unique rankings for each response.</em></p>")
                         ip <- NULL
                     } 
                 }
@@ -239,7 +239,7 @@ server <- function(input, output, session) {
                     if(!is.null(.MCE[[sessionName]]$shinyGUI$df$Mastery)){
                         mastery <- as.logical(.MCE[[sessionName]]$shinyGUI$df$Mastery[pick])
                         if(isTRUE(mastery) && .MCE[[sessionName]]$person$responses[pick] == 0L){
-                            outmessage <- HTML(paste0("<p style='color:red;'><em>",.MCE[[sessionName]]$shinyGUI$incorrect,"</em></p>"))
+                            outmessage <- HTML(paste0("<p class='mirtcat-alert' style='color:red;'><em>",.MCE[[sessionName]]$shinyGUI$incorrect,"</em></p>"))
                             .MCE[[sessionName]]$shift_back <- .MCE[[sessionName]]$shift_back + 1L
                             .MCE[[sessionName]]$invalid_count <- .MCE[[sessionName]]$invalid_count + 1L
                             tmp <- lapply(.MCE[[sessionName]]$shinyGUI$df, function(x, pick) x[pick], pick=pick)
