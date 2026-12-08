@@ -2,6 +2,19 @@
 
 ## mirtCAT 1.15
 
+- `design` elements (e.g., `customNextItem`, `customStop`, `max_items`)
+  passed directly to
+  [`mirtCAT()`](http://philchalmers.github.io/mirtCAT/reference/mirtCAT.md)
+  rather than within `design = list(...)` now throw an informative error
+  instead of being silently ignored
+  ([\#59](https://github.com/philchalmers/mirtCAT/issues/59))
+
+- `criteria = 'seq'` now selects the lowest-numbered unadministered
+  item. Previously, using a non-sequential `start_item` (e.g.,
+  `start_item = 'MI'`) could skip items and terminate with ‘Ran out of
+  items to administer’
+  ([\#59](https://github.com/philchalmers/mirtCAT/issues/59))
+
 - [`updateDesign()`](http://philchalmers.github.io/mirtCAT/reference/updateDesign.md)
   now throws an error when `new_response` is not a valid category for
   the selected item (i.e., not an integer between 0 and K-1) (reported
