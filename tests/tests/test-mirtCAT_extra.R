@@ -116,13 +116,11 @@ test_that('extra', {
 })
 
 test_that('IKL criteria', {
-
     set.seed(1)
     nitems <- 40
     pars <- data.frame(a1 = rlnorm(nitems, .2, .3), d = rnorm(nitems))
     mo <- generate.mirt_object(pars, '2PL')
     pat <- generate_pattern(mo, Theta = 1)
-
     # IKL criteria should not reduce to sequential selection
     res_seq <- mirtCAT(mo=mo, local_pattern=pat, criteria='seq', design=list(min_SEM=.4))
     for(cr in c('IKL', 'IKLP', 'IKLn', 'IKLPn')){
@@ -139,4 +137,17 @@ test_that('IKL criteria', {
     expect_false(isTRUE(all.equal(IKL / sum(IKL), IKLP / sum(IKLP))))
     expect_false(isTRUE(all.equal(computeCriteria(CATdesign, criteria='IKLn'),
                                   computeCriteria(CATdesign, criteria='IKLPn'))))
+})
+
+test_that('sprt error rates', {
+    # sprt_alpha and sprt_beta are valid design inputs
+    pats <- generate_pattern(mo, Theta = matrix(c(-1.5, 1.5)))
+    res1 <- mirtCAT(mo=mo, local_pattern=pats, criteria='MI',
+                    design=list(sprt_lower=-.3, sprt_upper=.3))
+    res2 <- mirtCAT(mo=mo, local_pattern=pats, criteria='MI',
+                    design=list(sprt_lower=-.3, sprt_upper=.3, sprt_alpha=.01, sprt_beta=.01))
+    n1 <- sapply(res1, function(x) length(x$items_answered))
+    n2 <- sapply(res2, function(x) length(x$items_answered))
+    expect_true(all(n2 >= n1))
+    expect_true(any(n2 > n1))
 })

@@ -411,7 +411,8 @@ design_input_names <- function()
       'classify', 'classify_CI', 'exposure', 'delta_thetas', 'constraints',
       'customNextItem', 'customStop', 'customStop_only', 'test_properties',
       'person_properties', 'constr_fun', 'customUpdateThetas',
-      'allow_constrain_breaks', 'sprt_lower', 'sprt_upper')
+      'allow_constrain_breaks', 'sprt_lower', 'sprt_upper', 'sprt_alpha',
+      'sprt_beta')
 
 # catch design elements that were accidentally passed to mirtCAT(...) rather
 # than within design = list(...), which would otherwise be silently ignored (#59)
