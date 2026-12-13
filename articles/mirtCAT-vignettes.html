@@ -32,7 +32,18 @@
 <li class="active nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
-<li><a class="dropdown-item" href="../articles/mirtCAT-vignettes.html">UNKNOWN TITLE</a></li>
+<li><hr class="dropdown-divider"></li>
+    <li><h6 class="dropdown-header" data-toc-skip>Tutorials</h6></li>
+    <li><a class="dropdown-item" href="../articles/getting-started.html">1. Getting started with mirtCAT</a></li>
+    <li><a class="dropdown-item" href="../articles/selection-estimation.html">2. Item selection and ability estimation</a></li>
+    <li><a class="dropdown-item" href="../articles/stopping-rules.html">3. Stopping rules and classification</a></li>
+    <li><a class="dropdown-item" href="../articles/simulations.html">4. Monte Carlo simulations</a></li>
+    <li><a class="dropdown-item" href="../articles/constraints-exposure.html">5. Content balancing, exposure control, and constraints</a></li>
+    <li><a class="dropdown-item" href="../articles/custom-algorithms.html">6. Customizing the CAT algorithm</a></li>
+    <li><a class="dropdown-item" href="../articles/multidimensional.html">7. Multidimensional CATs</a></li>
+    <li><a class="dropdown-item" href="../articles/gui-customization.html">8. Customizing the graphical user interface</a></li>
+    <li><hr class="dropdown-divider"></li>
+    <li><a class="dropdown-item" href="../articles/index.html">More articles...</a></li>
   </ul>
 </li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
@@ -66,14 +77,36 @@
     
 <!--
 %\VignetteEngine{knitr::knitr}
-%\VignetteIndexEntry{Online Vignettes}
+%\VignetteIndexEntry{Overview of tutorials and online examples}
 -->
 <div class="section level2">
 <h2 id="mirtcat-vignette-files">
 <code>mirtCAT</code> Vignette Files<a class="anchor" aria-label="anchor" href="#mirtcat-vignette-files"></a>
 </h2>
-<p>To access examples, vignettes, and exercise files that have been
-generated with <code>knitr</code> please visit <a href="https://github.com/philchalmers/mirtCAT/wiki" class="external-link">this link</a>.</p>
+<p>The following tutorials are included with the package, and can be
+listed from R with <code>vignette(package = 'mirtCAT')</code>:</p>
+<ol style="list-style-type: decimal">
+<li>Getting started with mirtCAT
+(<code><a href="../articles/getting-started.html">vignette('getting-started', package = 'mirtCAT')</a></code>)</li>
+<li>Item selection and ability estimation
+(<code><a href="../articles/selection-estimation.html">vignette('selection-estimation', package = 'mirtCAT')</a></code>)</li>
+<li>Stopping rules and classification
+(<code><a href="../articles/stopping-rules.html">vignette('stopping-rules', package = 'mirtCAT')</a></code>)</li>
+<li>Monte Carlo simulations
+(<code><a href="../articles/simulations.html">vignette('simulations', package = 'mirtCAT')</a></code>)</li>
+<li>Content balancing, exposure control, and constraints
+(<code><a href="../articles/constraints-exposure.html">vignette('constraints-exposure', package = 'mirtCAT')</a></code>)</li>
+<li>Customizing the CAT algorithm
+(<code><a href="../articles/custom-algorithms.html">vignette('custom-algorithms', package = 'mirtCAT')</a></code>)</li>
+<li>Multidimensional CATs
+(<code><a href="../articles/multidimensional.html">vignette('multidimensional', package = 'mirtCAT')</a></code>)</li>
+<li>Customizing the graphical user interface
+(<code><a href="../articles/gui-customization.html">vignette('gui-customization', package = 'mirtCAT')</a></code>)</li>
+</ol>
+<p>Additional examples, workshop material, exercise files, and
+instructions for hosting <code>mirtCAT</code> applications that have
+been generated with <code>knitr</code> are available on the <a href="https://github.com/philchalmers/mirtCAT/wiki" class="external-link">mirtCAT
+wiki</a>.</p>
 </div>
   </main>
 </div>

@@ -2,8 +2,16 @@ pandoc: 3.8.3
 pkgdown: 2.2.1
 pkgdown_sha: ~
 articles:
+  constraints-exposure: constraints-exposure.html
+  custom-algorithms: custom-algorithms.html
+  getting-started: getting-started.html
+  gui-customization: gui-customization.html
   mirtCAT-vignettes: mirtCAT-vignettes.html
-last_built: 2026-12-13T02:22Z
+  multidimensional: multidimensional.html
+  selection-estimation: selection-estimation.html
+  simulations: simulations.html
+  stopping-rules: stopping-rules.html
+last_built: 2026-12-13T02:25Z
 urls:
   reference: http://philchalmers.github.io/mirtCAT/reference
   article: http://philchalmers.github.io/mirtCAT/articles

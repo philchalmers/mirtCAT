@@ -1,7 +1,15 @@
 <urlset xmlns = 'http://www.sitemaps.org/schemas/sitemap/0.9'>
 <url><loc>http://philchalmers.github.io/mirtCAT/404.html</loc></url>
+<url><loc>http://philchalmers.github.io/mirtCAT/articles/constraints-exposure.html</loc></url>
+<url><loc>http://philchalmers.github.io/mirtCAT/articles/custom-algorithms.html</loc></url>
+<url><loc>http://philchalmers.github.io/mirtCAT/articles/getting-started.html</loc></url>
+<url><loc>http://philchalmers.github.io/mirtCAT/articles/gui-customization.html</loc></url>
 <url><loc>http://philchalmers.github.io/mirtCAT/articles/index.html</loc></url>
 <url><loc>http://philchalmers.github.io/mirtCAT/articles/mirtCAT-vignettes.html</loc></url>
+<url><loc>http://philchalmers.github.io/mirtCAT/articles/multidimensional.html</loc></url>
+<url><loc>http://philchalmers.github.io/mirtCAT/articles/selection-estimation.html</loc></url>
+<url><loc>http://philchalmers.github.io/mirtCAT/articles/simulations.html</loc></url>
+<url><loc>http://philchalmers.github.io/mirtCAT/articles/stopping-rules.html</loc></url>
 <url><loc>http://philchalmers.github.io/mirtCAT/authors.html</loc></url>
 <url><loc>http://philchalmers.github.io/mirtCAT/index.html</loc></url>
 <url><loc>http://philchalmers.github.io/mirtCAT/news/index.html</loc></url>
