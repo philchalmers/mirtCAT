@@ -159,7 +159,11 @@ setMethod("initialize", signature(.Object = "Design"),
                       if(!mirt:::closeEnough(sum(design$content_prop)-1, -1e-6, 1e-6))
                           stop('content_prop does not sum to 1', call.=FALSE)
                       tmp <- design$content_prop
-                      tmp <- tmp[match(names(table(.Object@content)), names(tmp))]
+                      lvls <- levels(.Object@content)
+                      if(is.null(names(tmp)) || !setequal(names(tmp), lvls) || anyDuplicated(names(tmp)))
+                          stop('content_prop must be a named vector with one element for each unique ',
+                               'value in content: ', paste0(lvls, collapse = ', '), call.=FALSE)
+                      tmp <- tmp[match(lvls, names(tmp))]
                       .Object@content_prop <- tmp
                       tmp[1L:length(tmp)] <- 0
                       .Object@content_prop_empirical <- tmp
@@ -180,7 +184,12 @@ setMethod("initialize", signature(.Object = "Design"),
                       .Object@classify_type <- 'CI'
                       .Object@classify <- design$classify
                   }
-                  if(!is.null(design$sprt_lower)){
+                  if(!is.null(design$sprt_lower) || !is.null(design$sprt_upper)){
+                      if(is.null(design$sprt_lower) || is.null(design$sprt_upper))
+                          stop('sprt_lower and sprt_upper must both be supplied', call.=FALSE)
+                      if(!(length(design$sprt_lower) %in% c(1L, nfact)) ||
+                         !(length(design$sprt_upper) %in% c(1L, nfact)))
+                          stop('sprt_lower and sprt_upper must be of length 1 or nfact', call.=FALSE)
                       .Object@classify_type <- 'SPRT'
                       .Object@sprt_lower <- design$sprt_lower
                       .Object@sprt_upper <- design$sprt_upper
@@ -311,7 +320,6 @@ setMethod("initialize", signature(.Object = "Design"),
                   .Object@method <- .Object@preCAT_method
                   .Object@stage <- 1L
               }
-              .Object@min_items <- .Object@min_items + .Object@preCAT_min_items
               .Object
           }
 )
@@ -327,10 +335,16 @@ setMethod("Update.stop_now", signature(.Object = "Design"),
                       diff[is.na(diff)] <- Inf
                       if(.Object@classify_type != 'none'){
                           if(.Object@classify_type == 'SPRT'){
-                              LL0 <- personLogLik(person=person, test=test, Theta=.Object@sprt_lower)
-                              LL1 <- personLogLik(person=person, test=test, Theta=.Object@sprt_upper)
+                              # hypothesized points in the (possibly multidimensional) theta space
+                              LL0 <- personLogLik(person=person, test=test, 
+                                                  Theta=matrix(.Object@sprt_lower, 1L, test@nfact),
+                                                  not_scored=.Object@items_not_scored)
+                              LL1 <- personLogLik(person=person, test=test, 
+                                                  Theta=matrix(.Object@sprt_upper, 1L, test@nfact),
+                                                  not_scored=.Object@items_not_scored)
                               LL_diff <- LL1 - LL0
-                              if(LL_diff < .Object@sprt_ab[1L] || LL_diff > .Object@sprt_ab[2L]){
+                              if(.Object@stage > 1L &&
+                                 (LL_diff < .Object@sprt_ab[1L] || LL_diff > .Object@sprt_ab[2L])){
                                   .Object@stop_now <- TRUE
                                   .Object@met_classify <- TRUE
                                   decision <- ifelse(LL_diff < .Object@sprt_ab[1L], 'below cutoff', 'no decision')
@@ -361,13 +375,17 @@ setMethod("Update.stop_now", signature(.Object = "Design"),
                       diff2 <- abs(person$thetas_history[nrow(person$thetas_history),] - 
                                        person$thetas_history[nrow(person$thetas_history)-1L,])
                       .Object@met_delta_thetas <- as.vector(diff2 < .Object@delta_thetas)
+                      # the estimates are not updated after a not_scored item, so the
+                      # (zero) change in theta is not informative
+                      if(last_item(person$items_answered) %in% .Object@items_not_scored)
+                          .Object@met_delta_thetas[] <- FALSE
                       if(.Object@stage > 1L && all(.Object@met_delta_thetas)){
                           .Object@stop_now <- TRUE
                           person$terminated_early <- TRUE
                       }
                   }
               }
-              if(.Object@stage > 1L && nanswered == .Object@max_items) 
+              if(.Object@stage > 1L && nanswered >= .Object@max_items) 
                   .Object@stop_now <- TRUE
               if(.Object@max_time <= sum(person$item_time)) .Object@stop_now <- TRUE
               # customStop as an additional stopping rule (default)
@@ -382,20 +400,17 @@ setMethod("Update.stop_now", signature(.Object = "Design"),
               if(!.Object@allow_constrain_breaks){
                   last_item_loc <- max(which(!is.na(person$items_answered)))
                   last_item <- person$items_answered[last_item_loc]
-                  insset <- if(length(.Object@constraints))
-                      any(sapply(.Object@constraints, function(x) any(x %in% last_item))) 
-                      else FALSE
-                  if(insset && any(names(.Object@constraints) == 'ordered')){ # works for unordered too
-                      initem <- which(sapply(.Object@constraints, function(x) any(x %in% last_item)))
-                      len <- length(.Object@constraints[[initem]])
-                      if(.Object@constraints[[initem]][len] != last_item)
+                  # only (un)ordered sets matter here; unordered sets are stored as 'ordered'
+                  ordered_sets <- .Object@constraints[names(.Object@constraints) == 'ordered']
+                  for(set in ordered_sets){
+                      if(any(set == last_item) && set[length(set)] != last_item)
                           .Object@stop_now <- FALSE
                   }
               }
               # customStop as the only stopping rule (stop regardless once the item bank is exhausted)
               if(.Object@has.customStop && .Object@customStop_only)
                   .Object@stop_now <- callCustomStop(.Object, person=person, test=test) ||
-                      nanswered == test@length
+                      nanswered >= test@length - length(unique(.Object@excluded))
               .Object
           }
 )
@@ -416,7 +431,8 @@ setMethod("Next.stage", signature(.Object = "Design"),
                               .Object@criteria <- .Object@CAT_criteria
                               .Object@method <- .Object@CAT_method
                               .Object@min_items <- .Object@min_items + item
-                              .Object@max_items <- min(c(.Object@max_items + item, test@length))
+                              .Object@max_items <- min(c(.Object@max_items + item,
+                                                         test@length - length(unique(.Object@excluded))))
                               .Object@stage <- 2L
                               return(.Object)
                           }
@@ -425,7 +441,8 @@ setMethod("Next.stage", signature(.Object = "Design"),
                           .Object@criteria <- .Object@CAT_criteria
                           .Object@method <- .Object@CAT_method
                           .Object@min_items <- .Object@min_items + item
-                          .Object@max_items <- min(c(.Object@max_items + item, test@length))
+                          .Object@max_items <- min(c(.Object@max_items + item,
+                                                         test@length - length(unique(.Object@excluded))))
                           .Object@stage <- 2L
                           return(.Object)
                       }

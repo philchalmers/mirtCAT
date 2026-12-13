@@ -393,9 +393,11 @@ printDebug <- function(msg, level = 1){
     invisible(NULL)
 }
 
-personLogLik <- function(person, test, Theta){
+personLogLik <- function(person, test, Theta, not_scored = integer(0L)){
     Theta <- as.matrix(Theta)
     pick1 <- na.omit(person$items_answered)
+    pick1 <- pick1[!(pick1 %in% not_scored) & !is.na(person$responses[pick1])]
+    if(!length(pick1)) return(numeric(nrow(Theta)))
     pars <- test@mo@ParObjects$pars[c(pick1, test@length + 1)]
     itemloc <- c(0, cumsum(test@mo@Data$K[pick1])) + 1L
     ll <- log(mirt:::computeItemtrace(pars=pars, Theta=Theta, itemloc = itemloc, CUSTOM.IND=list()))

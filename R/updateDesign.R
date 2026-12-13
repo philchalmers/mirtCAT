@@ -93,5 +93,8 @@ updateDesign <- function(x, new_item, new_response, updateTheta = TRUE){
         updateThetas(design=x$design, person=x$person, test=x$test)
     x$person$Update.info_mats(design=x$design, test=x$test)
     x$design <- Update.stop_now(x$design, person=x$person, test=x$test)
+    # move from the preCAT to the CAT stage when required
+    x$design <- Next.stage(x$design, person=x$person, test=x$test,
+                           item=sum(!is.na(x$person$items_answered)))
     return(x)
 }

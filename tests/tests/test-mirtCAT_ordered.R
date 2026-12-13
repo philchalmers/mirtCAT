@@ -92,8 +92,8 @@ test_that('ordered', {
                    preCAT = list(method = 'fixed', max_items = 5, criteria = 'KL'), 
                    design = list(thetas.start = c(-0.5, 0.5)))
     so <- summary(res)
-    expect_equal((so$items_answered), c(10,61,70,56,1,4,11,31,95,15,68,39,55,18,21,92,83,19,93,48,40))
-    expect_equal(head(so$thetas_history[,1]), c(-0.5,-0.5,-0.5,-0.5,-0.5,-0.2594009),
+    expect_equal((so$items_answered), c(10,61,70,56,95,1,4,11,31,15,68,39,55,18,21,92,83,19,93,48,40))
+    expect_equal(head(so$thetas_history[,1]), c(-0.5,-0.5,-0.5,-0.5,-0.5,-0.5),
                  tolerance = 1e-4)
 
     sv <- mirt(dat, model, itemtype = 'gpcm', pars='values')

@@ -167,7 +167,7 @@
 #'   
 #'   Applicable to both unidimensional and multidimensional tests are the
 #'   \code{'KL'} and \code{'KLn'} for point-wise Kullback-Leibler divergence and 
-#'   point-wise Kullback-Leibler with a decreasing delta value (\code{delta*sqrt(n)}, 
+#'   point-wise Kullback-Leibler with a decreasing delta value (\code{delta/sqrt(n)}, 
 #'   where \code{n} is the number of items previous answered), respectively. 
 #'   The \code{delta} criteria is defined in the \code{design} object
 #'   
@@ -330,7 +330,10 @@
 #'     
 #'   \item{\code{sprt_upper}}{a numeric vector indicating upper cut-off value(s) for classification
 #'     above or below some prior threshold using the sequential probability ratio test.
-#'     Default does not use the classification scheme}
+#'     Default does not use the classification scheme. For multidimensional tests \code{sprt_lower}
+#'     and \code{sprt_upper} define the two hypothesized points in the latent trait space
+#'     (each of length 1, which is recycled, or of length \code{nfact}), and a single
+#'     classification decision is made}
 #'   
 #'   \item{\code{sprt_alpha}}{a numeric vector indicating the lower-bound error rate 
 #'     to use for SPRT. Default is .05}
@@ -356,7 +359,8 @@
 #'     control method will be implemented. In this method, an item is administered only if it 
 #'     passes a probability simulation experiment; otherwise, it is removed from the item pool.
 #'     Values closer to 1 are more likely to appear in the test, while value closer to 0 are more
-#'     likely to be randomly discarded.}
+#'     likely to be randomly discarded. If all of the remaining items in the pool have been discarded
+#'     then the discarded items are considered again so that the session can continue.}
 #'     
 #'   \item{\code{constraints}}{A named list declaring various item selection constraints for which
 #'     particular item, where each list element is a vector of item numbers. Unless otherwise stated,
@@ -675,7 +679,9 @@
 #'       Default is 0}
 #'       
 #'     \item{\code{max_items}}{max number of items to administer before the CAT session begins.
-#'       An input greater than 0 is required to run the preCAT stage}
+#'       An input greater than 0 is required to run the preCAT stage. Note that the \code{min_items}
+#'       and \code{max_items} elements in \code{design} refer to the CAT stage only, and are therefore
+#'       counted in addition to the items administered in the preCAT stage}
 #'     
 #'     \item{\code{criteria}}{selection criteria (see above). Default is 'random'}
 #'     

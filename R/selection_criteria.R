@@ -6,19 +6,18 @@ MI <- function(which_not_answered, person, test, thetas){
 }
 
 MEI <- function(which_not_answered, possible_patterns, person, test, row_loc, thetas){
+    # expected information: sum_k P_jk(theta) * I_j(theta | responses + (item j = k)),
+    # where each possible_patterns row adds one response category k for one item j
     P <- numeric(nrow(possible_patterns))
     for(i in which_not_answered){
         p <- probtrace(test@EIs[[i]], person$thetas)
         P[row_loc == i] <- p
     }
     new_thetas <- possible_pattern_thetas(possible_patterns=possible_patterns, test=test)[ ,'F1', drop=FALSE]
-    infostmp <- lapply(1:length(which_not_answered), function(x, wna, nt)
-        mirt:::ItemInfo2(test@EIs[[ wna[x] ]], Theta=nt[x, , drop=FALSE], total.info=FALSE), 
-        wna=which_not_answered, nt=new_thetas)
-    infostmp <- as.list(do.call(c, infostmp))
-    infos <- weighted_mat(P=P, mat=infostmp, row_loc=row_loc, 
-                          which_not_answered=which_not_answered)
-    crit <- do.call(c, infos)
+    infos <- numeric(nrow(possible_patterns))
+    for(r in seq_len(nrow(possible_patterns)))
+        infos[r] <- iteminfo(test@EIs[[ row_loc[r] ]], Theta=new_thetas[r, , drop=FALSE])
+    crit <- sapply(which_not_answered, function(i) sum(P[row_loc == i] * infos[row_loc == i]))
     crit
 }
 
@@ -36,16 +35,10 @@ MEPV <- function(which_not_answered, possible_patterns, person, test, design, ro
     crit
 }
 
-MLWI <- function(which_not_answered, person, test, thetas, prior = FALSE){
+MLWI <- function(which_not_answered, person, test, design, thetas, prior = FALSE){
     Theta <- test@ThetaGrid
-    pick1 <- na.omit(person$items_answered)
-    pars <- test@mo@ParObjects$pars[c(pick1, test@length + 1)]
-    itemloc <- c(0, cumsum(test@mo@Data$K[pick1])) + 1L
-    if(length(pick1)){
-        ll <- log(mirt:::computeItemtrace(pars=pars, Theta=Theta, itemloc = itemloc, CUSTOM.IND=list()))
-        pick2 <- itemloc[-length(itemloc)] + person$responses[pick1]
-        LL <- rowSums(ll[ ,pick2, drop=FALSE])
-    } else LL <- rep(1, nrow(Theta))
+    LL <- personLogLik(person=person, test=test, Theta=Theta,
+                       not_scored=design@items_not_scored)
     Is <- matrix(NA, nrow(Theta), length(which_not_answered))
     for(i in seq_len(nrow(Theta)))
         Is[i, ] <- .Call('ComputeCriteria', test@EIs, Theta[i, ,drop=FALSE], which_not_answered, 

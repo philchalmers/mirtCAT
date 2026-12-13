@@ -11,6 +11,7 @@ Person <- setRefClass("Person",
                                     demographics = 'data.frame',
                                     item_time = 'numeric',
                                     valid_item = 'logical',
+                                    exposure_rejected = 'logical',
                                     state = 'list',
                                     login_name = 'character',
                                     score = 'logical',
@@ -36,6 +37,7 @@ Person <- setRefClass("Person",
                                  raw_responses <<- as.character(rep(NA, nitems))
                                  responses <<- as.integer(rep(NA, nitems))
                                  valid_item <<- rep(TRUE, nitems)
+                                 exposure_rejected <<- rep(FALSE, nitems)
                                  items_answered <<- as.integer(rep(NA, nitems))
                                  thetas <<- matrix(numeric(nfact), nrow=1L)
                                  thetas_SE_history <<- matrix(theta_SEs, 1L)
@@ -61,7 +63,9 @@ Person$methods(
         'Update the information matrices for previous answered multidimensional IRT models'
         set <- c('Drule', 'Trule', 'Erule', 'Wrule', 'Arule', 'APrule',
                  'DPrule', 'TPrule', 'EPrule', 'WPrule', 'custom')
-        if(test@nfact > 1L && design@criteria %in% set){
+        # CAT_criteria is checked as well so that the matrices are current when the
+            # CAT stage begins after a preCAT stage
+            if(test@nfact > 1L && (design@criteria %in% set || design@CAT_criteria %in% set)){
             responses2 <- responses
             responses2[design@items_not_scored] <- NA
             pick <- which(!is.na(responses2))

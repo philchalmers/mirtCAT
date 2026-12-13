@@ -162,9 +162,9 @@ test_that('unidimensional', {
     
     res <- mirtCAT(df2, mod, local_pattern=pat, 
                    design = list(min_SEM = .4), method = 'EAP', criteria='MEI')
-    expect_equal(as.numeric(res$thetas), 0.3289015, tolerance = 1e-4)
+    expect_equal(as.numeric(res$thetas), 0.2058748, tolerance = 1e-4)
     expect_equal(as.numeric(res$thetas_SE_history[nrow(res$thetas_SE_history),]),
-                 0.3914703, tolerance = 1e-4)
+                 0.3847589, tolerance = 1e-4)
     
     res <- mirtCAT(df2, mod, local_pattern=pat, 
                    design = list(min_SEM = .4), method = 'EAP', criteria='MEPV')
@@ -193,9 +193,9 @@ test_that('unidimensional', {
     res <- mirtCAT(df2, mod, local_pattern=pat, 
                    design = list(min_SEM = .4), method = 'ML', criteria='KLn',
                    preCAT = list(max_items = 5L, criteria = 'seq', method = 'fixed'))
-    expect_equal(as.numeric(res$thetas), 0.3483048, tolerance = 1e-4)
+    expect_equal(as.numeric(res$thetas), 0.3996724, tolerance = 1e-4)
     expect_equal(as.numeric(res$thetas_SE_history[nrow(res$thetas_SE_history),]),
-                 0.3848833, tolerance = 1e-4)
+                 0.379715, tolerance = 1e-4)
     
     res <- mirtCAT(df2, mod, local_pattern=pat, criteria='IKL',
                    design = list(min_SEM = .4), method = 'MAP')

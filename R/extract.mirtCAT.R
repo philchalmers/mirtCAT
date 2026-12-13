@@ -174,7 +174,7 @@ extract.mirtCAT <- function(x, what){
                raw_responses = x$raw_responses,
                responses = x$responses,
                items_answered = x$items_answered,
-               items_in_bank = which(is.na(x$responses)[x$valid_item]),
+               items_in_bank = which(is.na(x$responses) & x$valid_item),
                thetas = x$thetas,
                thetas_history = x$thetas_history[1L:nrow(x$thetas_history), , drop=FALSE],
                thetas_SE = x$thetas_SE_history[nrow(x$thetas_SE_history), , drop=FALSE],
@@ -194,7 +194,8 @@ extract.mirtCAT <- function(x, what){
                content = x@content,
                max_time = x@max_time,
                met_SEM = x@met_SEM,
-               met_delta_theta = x@met_delta_theta,
+               met_delta_thetas = x@met_delta_thetas,
+               met_delta_theta = x@met_delta_thetas,
                met_classify = x@met_classify,
                test_properties = x@test_properties,
                person_properties = x@person_properties)
