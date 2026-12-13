@@ -2,6 +2,11 @@
 
 ## mirtCAT 1.15
 
+- `design$constraints$excluded` may now be supplied as a double vector
+  (e.g., `c(1, 2)`), and `max_items` is reduced by the number of
+  excluded items so that sessions no longer terminate with ‘Ran out of
+  items to administer’
+
 - The default GUI has a refreshed look: a header bar, card-style panels,
   a full-width primary `Next` button, response options rendered as
   selectable rows, timers shown as badges, styled validation messages,
@@ -28,11 +33,6 @@
   now throws an error when `new_response` is not a valid category for
   the selected item (i.e., not an integer between 0 and K-1) (reported
   in [\#55](https://github.com/philchalmers/mirtCAT/issues/55))
-
-- Fixed `shinyGUI$temp_file` resume for adaptive designs, which
-  previously restarted at the item in the same sequential position
-  rather than the last administered item (reported in
-  [\#58](https://github.com/philchalmers/mirtCAT/issues/58))
 
 - Added a `customStop` function support to `design` input to allow
   custom termination of the CAT session. This can be used instead of
@@ -63,6 +63,21 @@
   avoid confusion, and added `terminated_early` element to `person`
   objects to indicate whether the CAT termination criteria resulted in
   an early termination
+
+#### Fixes
+
+- Fixed the integration-based Kullback-Leibler criteria (`'IKL'`,
+  `'IKLP'`, `'IKLn'`, `'IKLPn'`), which used a single scalar from the
+  point-wise KL matrix rather than the item’s KL values over the
+  integration grid. `'IKLPn'` also now includes the prior density
+  weight, and
+  [`computeCriteria()`](http://philchalmers.github.io/mirtCAT/reference/computeCriteria.md)
+  no longer errors for these criteria after a single response
+
+- Fixed `shinyGUI$temp_file` resume for adaptive designs, which
+  previously restarted at the item in the same sequential position
+  rather than the last administered item (reported in
+  [\#58](https://github.com/philchalmers/mirtCAT/issues/58))
 
 ## mirtCAT 1.14
 
