@@ -140,6 +140,12 @@ test_that('IKL criteria', {
 })
 
 test_that('sprt error rates', {
+
+    set.seed(1)
+    nitems <- 40
+    pars <- data.frame(a1 = rlnorm(nitems, .2, .3), d = rnorm(nitems))
+    mo <- generate.mirt_object(pars, '2PL')
+
     # sprt_alpha and sprt_beta are valid design inputs
     pats <- generate_pattern(mo, Theta = matrix(c(-1.5, 1.5)))
     res1 <- mirtCAT(mo=mo, local_pattern=pats, criteria='MI',
@@ -150,4 +156,19 @@ test_that('sprt error rates', {
     n2 <- sapply(res2, function(x) length(x$items_answered))
     expect_true(all(n2 >= n1))
     expect_true(any(n2 > n1))
+})
+
+test_that('numeric excluded', {
+
+    set.seed(1)
+    nitems <- 40
+    pars <- data.frame(a1 = rlnorm(nitems, .2, .3), d = rnorm(nitems))
+    mo <- generate.mirt_object(pars, '2PL')
+    pat <- generate_pattern(mo, Theta = 1)
+
+    # excluded items may be supplied as a double vector, and shrink the bank
+    res <- mirtCAT(mo=mo, local_pattern=pat, criteria='MI', start_item='MI',
+                   design=list(constraints=list(excluded=c(1, 2))))
+    expect_false(any(res$items_answered %in% c(1, 2)))
+    expect_true(length(res$items_answered) <= nitems - 2)
 })
