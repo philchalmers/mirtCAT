@@ -5,7 +5,13 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <title>6. Customizing the CAT algorithm • mirtCAT</title>
-<script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<!-- mathjax math --><script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" integrity="sha256-MASABpB4tYktI2Oitl4t+78w/lyA+D7b/s9GEP0JOGI=" crossorigin="anonymous"></script><script>
+  window.MathJax = {
+    chtml: {
+      fontURL: "https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/output/chtml/fonts/woff-v2"
+    }
+  };
+</script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
 <script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
@@ -30,10 +36,24 @@
       <ul class="navbar-nav me-auto">
 <li class="nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
 <li class="active nav-item dropdown">
+  <button class="nav-link dropdown-toggle" type="button" id="dropdown-tutorials" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Tutorials</button>
+  <ul class="dropdown-menu" aria-labelledby="dropdown-tutorials">
+<li><a class="dropdown-item" href="../articles/tutorials.html">Overview</a></li>
+    <li><hr class="dropdown-divider"></li>
+    <li><a class="dropdown-item" href="../articles/getting-started.html">1. Getting started with mirtCAT</a></li>
+    <li><a class="dropdown-item" href="../articles/selection-estimation.html">2. Item selection and ability estimation</a></li>
+    <li><a class="dropdown-item" href="../articles/stopping-rules.html">3. Stopping rules and classification</a></li>
+    <li><a class="dropdown-item" href="../articles/simulations.html">4. Monte Carlo simulations</a></li>
+    <li><a class="dropdown-item" href="../articles/constraints-exposure.html">5. Content balancing, exposure control, and constraints</a></li>
+    <li><a class="dropdown-item" href="../articles/custom-algorithms.html">6. Customizing the CAT algorithm</a></li>
+    <li><a class="dropdown-item" href="../articles/multidimensional.html">7. Multidimensional CATs</a></li>
+    <li><a class="dropdown-item" href="../articles/gui-customization.html">8. Customizing the graphical user interface</a></li>
+  </ul>
+</li>
+<li class="nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
-<li><hr class="dropdown-divider"></li>
-    <li><h6 class="dropdown-header" data-toc-skip>Tutorials</h6></li>
+<li><a class="dropdown-item" href="../articles/tutorials.html">Tutorials</a></li>
     <li><a class="dropdown-item" href="../articles/getting-started.html">1. Getting started with mirtCAT</a></li>
     <li><a class="dropdown-item" href="../articles/selection-estimation.html">2. Item selection and ability estimation</a></li>
     <li><a class="dropdown-item" href="../articles/stopping-rules.html">3. Stopping rules and classification</a></li>
@@ -121,7 +141,7 @@ continues, select the next item (<code>customNextItem</code>, or
 <em>Stopping rules and classification</em> tutorial; this tutorial
 focuses on the other two.</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="http://philchalmers.github.io/mirtCAT/">mirtCAT</a></span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://philchalmers.github.io/mirtCAT/">mirtCAT</a></span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></span><span class="op">(</span><span class="fl">321</span><span class="op">)</span></span>
 <span><span class="va">nitems</span> <span class="op">&lt;-</span> <span class="fl">60</span></span>
@@ -349,13 +369,11 @@ return a named list; the elements of this list are stored in the
 custom functions via <code>extract.mirtCAT(person, 'state')</code>, and
 are returned in the <code>state</code> element of the final results.</p>
 <p>The example below computes EAP estimates from a slightly informative
-prior
-(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>θ</mi><mo>∼</mo><mi>N</mi><mo stretchy="false" form="prefix">(</mo><mn>0.5</mn><mo>,</mo><msup><mn>1.2</mn><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\theta \sim N(0.5, 1.2^2)</annotation></semantics></math>,
+prior (<span class="math inline">\(\theta \sim N(0.5, 1.2^2)\)</span>,
 e.g., because the population tested is known to be above average) and
-also records the posterior probability that
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>θ</mi><annotation encoding="application/x-tex">\theta</annotation></semantics></math>
-exceeds 0. A <code>customStop</code> function then uses this probability
-to stop the test once the classification is confident.</p>
+also records the posterior probability that <span class="math inline">\(\theta\)</span> exceeds 0. A
+<code>customStop</code> function then uses this probability to stop the
+test once the classification is confident.</p>
 <div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">Theta_grid</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">matrix</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq</a></span><span class="op">(</span><span class="op">-</span><span class="fl">6</span>, <span class="fl">6</span>, length.out <span class="op">=</span> <span class="fl">121</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">prior</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html" class="external-link">dnorm</a></span><span class="op">(</span><span class="va">Theta_grid</span>, mean <span class="op">=</span> <span class="fl">0.5</span>, sd <span class="op">=</span> <span class="fl">1.2</span><span class="op">)</span></span>

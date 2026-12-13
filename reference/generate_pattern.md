@@ -31,7 +31,7 @@ generate_pattern(mo, Theta, df = NULL)
 
   (optional) data.frame object containing questions, options, and
   scoring keys. See
-  [`mirtCAT`](http://philchalmers.github.io/mirtCAT/reference/mirtCAT.md)
+  [`mirtCAT`](https://philchalmers.github.io/mirtCAT/reference/mirtCAT.md)
   for details
 
 ## References
@@ -47,7 +47,7 @@ Interfaces for Multidimensional Item Response Theory Applications.
 
 ## See also
 
-[`mirtCAT`](http://philchalmers.github.io/mirtCAT/reference/mirtCAT.md)
+[`mirtCAT`](https://philchalmers.github.io/mirtCAT/reference/mirtCAT.md)
 
 ## Author
 

@@ -7,10 +7,10 @@ controlled by the `method` argument and the second by the `criteria`
 argument. This tutorial describes both, shows how to control the very
 first item(s) through `start_item` and `preCAT`, and then demonstrates
 how to step through a session manually with
-[`findNextItem()`](http://philchalmers.github.io/mirtCAT/reference/findNextItem.md),
-[`computeCriteria()`](http://philchalmers.github.io/mirtCAT/reference/computeCriteria.md),
+[`findNextItem()`](https://philchalmers.github.io/mirtCAT/reference/findNextItem.md),
+[`computeCriteria()`](https://philchalmers.github.io/mirtCAT/reference/computeCriteria.md),
 and
-[`updateDesign()`](http://philchalmers.github.io/mirtCAT/reference/updateDesign.md).
+[`updateDesign()`](https://philchalmers.github.io/mirtCAT/reference/updateDesign.md).
 
 ``` r
 
@@ -38,7 +38,7 @@ administered next. The options for unidimensional tests are
 | `'MEPV'` | Minimum expected posterior variance |
 | `'MLWI'`, `'MPWI'` | Maximum likelihood-weighted and posterior-weighted information |
 | `'MEI'` | Maximum expected information |
-| `'KL'`, `'KLn'` | Point-wise Kullback-Leibler divergence (with `KLn` widening the interval by $`\sqrt{n}`$) |
+| `'KL'`, `'KLn'` | Point-wise Kullback-Leibler divergence (with `KLn` widening the interval by \\\sqrt{n}\\) |
 | `'IKL'`, `'IKLP'`, `'IKLn'`, `'IKLPn'` | Integration-based Kullback-Leibler criteria, with (`P`) and without prior weighting |
 
 The multidimensional rules (`'Drule'`, `'Trule'`, `'Arule'`, `'Erule'`,
@@ -47,9 +47,9 @@ The multidimensional rules (`'Drule'`, `'Trule'`, `'Arule'`, `'Erule'`,
 a model, and are therefore also available for plain questionnaires.
 
 Below, the same response pattern is administered using several criteria.
-Each session stops once $`SE(\hat\theta) < 0.4`$, so the number of items
-required gives a rough sense of how efficient each criterion is for this
-simulee.
+Each session stops once \\SE(\hat\theta) \< 0.4\\, so the number of
+items required gives a rough sense of how efficient each criterion is
+for this simulee.
 
 ``` r
 
@@ -182,12 +182,12 @@ manually. Passing `design_elements = TRUE` returns the internal
 `person`, `test`, and `design` objects instead of running the session.
 These can then be passed to
 
-- [`computeCriteria()`](http://philchalmers.github.io/mirtCAT/reference/computeCriteria.md):
+- [`computeCriteria()`](https://philchalmers.github.io/mirtCAT/reference/computeCriteria.md):
   the selection criterion evaluated for every item (larger is always
   better; minimization criteria such as MEPV are negated),
-- [`findNextItem()`](http://philchalmers.github.io/mirtCAT/reference/findNextItem.md):
+- [`findNextItem()`](https://philchalmers.github.io/mirtCAT/reference/findNextItem.md):
   the next item to administer,
-- [`updateDesign()`](http://philchalmers.github.io/mirtCAT/reference/updateDesign.md):
+- [`updateDesign()`](https://philchalmers.github.io/mirtCAT/reference/updateDesign.md):
   add a response to the session and update the ability estimate.
 
 ``` r
@@ -206,8 +206,8 @@ which.max(crit)
 ```
 
 Suppose this item is answered correctly.
-[`updateDesign()`](http://philchalmers.github.io/mirtCAT/reference/updateDesign.md)
-records the response (coded from 0 to K-1) and re-estimates $`\theta`$.
+[`updateDesign()`](https://philchalmers.github.io/mirtCAT/reference/updateDesign.md)
+records the response (coded from 0 to K-1) and re-estimates \\\theta\\.
 
 ``` r
 

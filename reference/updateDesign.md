@@ -1,7 +1,7 @@
 # Update design elements
 
 A function that will update the object returned from
-[`findNextItem`](http://philchalmers.github.io/mirtCAT/reference/findNextItem.md).
+[`findNextItem`](https://philchalmers.github.io/mirtCAT/reference/findNextItem.md).
 This can be used to run the CAT session manually in a set-by-step
 manner.
 
@@ -16,7 +16,7 @@ updateDesign(x, new_item, new_response, updateTheta = TRUE)
 - x:
 
   an object of class 'mirtCAT_design' returned from the
-  [`mirtCAT`](http://philchalmers.github.io/mirtCAT/reference/mirtCAT.md)
+  [`mirtCAT`](https://philchalmers.github.io/mirtCAT/reference/mirtCAT.md)
   function when passing `design_elements = TRUE`
 
 - new_item:
@@ -52,8 +52,8 @@ Interfaces for Multidimensional Item Response Theory Applications.
 
 ## See also
 
-[`mirtCAT`](http://philchalmers.github.io/mirtCAT/reference/mirtCAT.md),
-[`findNextItem`](http://philchalmers.github.io/mirtCAT/reference/findNextItem.md)
+[`mirtCAT`](https://philchalmers.github.io/mirtCAT/reference/mirtCAT.md),
+[`findNextItem`](https://philchalmers.github.io/mirtCAT/reference/findNextItem.md)
 
 ## Author
 

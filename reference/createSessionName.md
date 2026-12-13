@@ -1,7 +1,7 @@
 # Create a unique GUI session name from a string of characters
 
 This is used in
-[`mirtCAT`](http://philchalmers.github.io/mirtCAT/reference/mirtCAT.md)
+[`mirtCAT`](https://philchalmers.github.io/mirtCAT/reference/mirtCAT.md)
 to create a random session name so that `shiny` knows which environment
 to select objects from when multiple CAT sessions have been initialized.
 

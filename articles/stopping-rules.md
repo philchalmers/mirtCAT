@@ -1,7 +1,7 @@
 # 3. Stopping rules and classification
 
 The `design` list passed to
-[`mirtCAT()`](http://philchalmers.github.io/mirtCAT/reference/mirtCAT.md)
+[`mirtCAT()`](https://philchalmers.github.io/mirtCAT/reference/mirtCAT.md)
 collects the settings that determine *when* a session ends. This
 tutorial walks through the built-in rules, the two classification
 schemes, and user-defined stopping functions.
@@ -41,7 +41,7 @@ session ends after the last item.
 
 ## Precision and length
 
-The default rule stops once $`SE(\hat\theta) < 0.3`$. Tightening or
+The default rule stops once \\SE(\hat\theta) \< 0.3\\. Tightening or
 loosening this value is the most direct way of trading test length for
 precision.
 
@@ -113,12 +113,12 @@ res <- mirtCAT(df, mo, criteria = 'MI', design = list(max_time = 20 * 60))
 
 In mastery or certification testing the goal is often to decide whether
 a respondent is above or below a cut-score rather than to estimate
-$`\theta`$ precisely. Two schemes are available.
+\\\theta\\ precisely. Two schemes are available.
 
 ### Confidence interval classification
 
 With `classify` and `classify_CI` the test stops once the confidence
-interval around $`\hat\theta`$ no longer contains the cut-score. Below,
+interval around \\\hat\theta\\ no longer contains the cut-score. Below,
 a 95% interval is used with a cut-score of 0.
 
 ``` r
@@ -172,7 +172,7 @@ sapply(res_sprt, function(x) x$classification)
 ```
 
 Items may also be selected to be informative at the cut-score rather
-than at $`\hat\theta`$ with a `customNextItem()` function, as described
+than at \\\hat\theta\\ with a `customNextItem()` function, as described
 in the *Customizing the CAT algorithm* tutorial.
 
 ## Custom stopping rules
@@ -185,10 +185,10 @@ returns `TRUE` to stop the session. By default it acts as an
 `customStop` say so, and the function is only evaluated once `min_items`
 items have been administered. The elements of the internal objects are
 accessed with
-[`extract.mirtCAT()`](http://philchalmers.github.io/mirtCAT/reference/extract.mirtCAT.md).
+[`extract.mirtCAT()`](https://philchalmers.github.io/mirtCAT/reference/extract.mirtCAT.md).
 
 Here the test stops as soon as the 90% confidence interval for
-$`\theta`$ is narrower than one logit, or if the respondent has answered
+\\\theta\\ is narrower than one logit, or if the respondent has answered
 five items in a row incorrectly.
 
 ``` r

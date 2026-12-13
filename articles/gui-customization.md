@@ -1,6 +1,6 @@
 # 8. Customizing the graphical user interface
 
-[`mirtCAT()`](http://philchalmers.github.io/mirtCAT/reference/mirtCAT.md)
+[`mirtCAT()`](https://philchalmers.github.io/mirtCAT/reference/mirtCAT.md)
 builds its interface with `shiny`, and almost every part of it can be
 changed: the item formats (through the `df` input), the surrounding
 pages, text, and styling (through the `shinyGUI` list), and, for full
@@ -141,13 +141,13 @@ res <- mirtCAT(df_scored, AnswerFuns = AnswerFuns)
 
 The `shinyGUI` list controls everything around the items. The most
 common elements are shown below; see
-[`?mirtCAT`](http://philchalmers.github.io/mirtCAT/reference/mirtCAT.md)
+[`?mirtCAT`](https://philchalmers.github.io/mirtCAT/reference/mirtCAT.md)
 for the complete list. The examples that run an adaptive test use the
 scored items above with a small stand-in IRT model; in practice `mo`
 would be a model calibrated with
 [`mirt()`](https://philchalmers.github.io/mirt/reference/mirt.html) (or
 built from known parameters with
-[`generate.mirt_object()`](http://philchalmers.github.io/mirtCAT/reference/generate.mirt_object.md)).
+[`generate.mirt_object()`](https://philchalmers.github.io/mirtCAT/reference/generate.mirt_object.md)).
 
 ``` r
 
@@ -361,16 +361,16 @@ res <- mirtCAT(df, shinyGUI = list(ui = myUI))
 
 ## Hosting the interface
 
-[`mirtCAT()`](http://philchalmers.github.io/mirtCAT/reference/mirtCAT.md)
+[`mirtCAT()`](https://philchalmers.github.io/mirtCAT/reference/mirtCAT.md)
 runs the interface locally and returns the results when the session
 ends. To serve a test to many respondents over the web (e.g., on
 shinyapps.io or a Shiny Server), the setup and the app are separated:
-[`mirtCAT_preamble()`](http://philchalmers.github.io/mirtCAT/reference/mirtCAT_preamble.md)
+[`mirtCAT_preamble()`](https://philchalmers.github.io/mirtCAT/reference/mirtCAT_preamble.md)
 takes the same arguments as
-[`mirtCAT()`](http://philchalmers.github.io/mirtCAT/reference/mirtCAT.md)
+[`mirtCAT()`](https://philchalmers.github.io/mirtCAT/reference/mirtCAT.md)
 plus a `final_fun` that is called with the results of each completed
 session (typically to save them), and
-[`createShinyGUI()`](http://philchalmers.github.io/mirtCAT/reference/createShinyGUI.md)
+[`createShinyGUI()`](https://philchalmers.github.io/mirtCAT/reference/createShinyGUI.md)
 returns the `shiny` app object.
 
 ``` r
@@ -392,7 +392,7 @@ createShinyGUI(host_server = TRUE)
 
 For a local test of the same setup, run the app with
 `host_server = FALSE` and retrieve the results with
-[`getPerson()`](http://philchalmers.github.io/mirtCAT/reference/getPerson.md).
+[`getPerson()`](https://philchalmers.github.io/mirtCAT/reference/getPerson.md).
 
 ``` r
 

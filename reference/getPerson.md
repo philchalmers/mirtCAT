@@ -2,9 +2,9 @@
 
 This function returns a suitable person object identical to the result
 returned by
-[`mirtCAT`](http://philchalmers.github.io/mirtCAT/reference/mirtCAT.md),
+[`mirtCAT`](https://philchalmers.github.io/mirtCAT/reference/mirtCAT.md),
 and is only required when the GUI is launched by the
-[`createShinyGUI`](http://philchalmers.github.io/mirtCAT/reference/createShinyGUI.md)
+[`createShinyGUI`](https://philchalmers.github.io/mirtCAT/reference/createShinyGUI.md)
 method.
 
 ## Usage
@@ -26,9 +26,9 @@ Interfaces for Multidimensional Item Response Theory Applications.
 
 ## See also
 
-[`mirtCAT`](http://philchalmers.github.io/mirtCAT/reference/mirtCAT.md),
-[`mirtCAT_preamble`](http://philchalmers.github.io/mirtCAT/reference/mirtCAT_preamble.md),
-[`createShinyGUI`](http://philchalmers.github.io/mirtCAT/reference/createShinyGUI.md)
+[`mirtCAT`](https://philchalmers.github.io/mirtCAT/reference/mirtCAT.md),
+[`mirtCAT_preamble`](https://philchalmers.github.io/mirtCAT/reference/mirtCAT_preamble.md),
+[`createShinyGUI`](https://philchalmers.github.io/mirtCAT/reference/createShinyGUI.md)
 
 ## Author
 

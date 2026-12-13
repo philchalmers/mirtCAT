@@ -3,7 +3,7 @@
 This function extracts elements, as well as builds a few convenient
 elements, from the three internal `person`, `design`, or `test` objects
 that are accessible through a `customNextItem` function definition (see
-[`mirtCAT`](http://philchalmers.github.io/mirtCAT/reference/mirtCAT.md)
+[`mirtCAT`](https://philchalmers.github.io/mirtCAT/reference/mirtCAT.md)
 for details).
 
 ## Usage
@@ -90,7 +90,7 @@ extracted.
 
   a named list of user-defined objects, such as the extra elements
   returned by a `customUpdateThetas` function (see
-  [`mirtCAT`](http://philchalmers.github.io/mirtCAT/reference/mirtCAT.md)).
+  [`mirtCAT`](https://philchalmers.github.io/mirtCAT/reference/mirtCAT.md)).
   Empty by default
 
 - `clientData`:
@@ -172,9 +172,9 @@ Interfaces for Multidimensional Item Response Theory Applications.
 ## See also
 
 [`mirt`](https://philchalmers.github.io/mirt/reference/mirt.html),
-[`mirtCAT`](http://philchalmers.github.io/mirtCAT/reference/mirtCAT.md),
+[`mirtCAT`](https://philchalmers.github.io/mirtCAT/reference/mirtCAT.md),
 [`extract.mirt`](https://philchalmers.github.io/mirt/reference/extract.mirt.html),
-[`findNextItem`](http://philchalmers.github.io/mirtCAT/reference/findNextItem.md)
+[`findNextItem`](https://philchalmers.github.io/mirtCAT/reference/findNextItem.md)
 
 ## Author
 

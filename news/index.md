@@ -25,7 +25,7 @@
   Previously the interval was multiplied by `sqrt(n)`, and therefore
   increased as more items were administered
 
-- [`findNextItem()`](http://philchalmers.github.io/mirtCAT/reference/findNextItem.md)
+- [`findNextItem()`](https://philchalmers.github.io/mirtCAT/reference/findNextItem.md)
   with an `objective` input now returns the unadministered item in the
   `lp()` solution with the largest objective value. Excluded and
   otherwise invalid items are now also constrained out of the `lp()`
@@ -48,7 +48,7 @@
 
 - `design` elements (e.g., `customNextItem`, `customStop`, `max_items`)
   passed directly to
-  [`mirtCAT()`](http://philchalmers.github.io/mirtCAT/reference/mirtCAT.md)
+  [`mirtCAT()`](https://philchalmers.github.io/mirtCAT/reference/mirtCAT.md)
   rather than within `design = list(...)` now throw an informative error
   instead of being silently ignored
   ([\#59](https://github.com/philchalmers/mirtCAT/issues/59))
@@ -75,7 +75,7 @@
   `customNextItem` returns `NA`, reproducing `criteria = 'MI'` via
   [`iteminfo()`](https://philchalmers.github.io/mirt/reference/iteminfo.html)
   in `customNextItem`, and the single object vs list return structure of
-  [`mirtCAT()`](http://philchalmers.github.io/mirtCAT/reference/mirtCAT.md)
+  [`mirtCAT()`](https://philchalmers.github.io/mirtCAT/reference/mirtCAT.md)
   ([\#59](https://github.com/philchalmers/mirtCAT/issues/59))
 
 - Changed `$terminated_sucessfully` to `$GUI_terminated_sucessfully` to
@@ -91,7 +91,7 @@
   items to administer’
   ([\#59](https://github.com/philchalmers/mirtCAT/issues/59))
 
-- [`updateDesign()`](http://philchalmers.github.io/mirtCAT/reference/updateDesign.md)
+- [`updateDesign()`](https://philchalmers.github.io/mirtCAT/reference/updateDesign.md)
   now throws an error when `new_response` is not a valid category for
   the selected item (i.e., not an integer between 0 and K-1) (reported
   in [\#55](https://github.com/philchalmers/mirtCAT/issues/55))
@@ -101,7 +101,7 @@
   point-wise KL matrix rather than the item’s KL values over the
   integration grid. `'IKLPn'` also now includes the prior density
   weight, and
-  [`computeCriteria()`](http://philchalmers.github.io/mirtCAT/reference/computeCriteria.md)
+  [`computeCriteria()`](https://philchalmers.github.io/mirtCAT/reference/computeCriteria.md)
   no longer errors for these criteria after a single response
 
 - Fixed `shinyGUI$temp_file` resume for adaptive designs, which
@@ -114,7 +114,7 @@
 CRAN release: 2024-07-12
 
 - The `shinyGUI` list’s `forced_choice` global specification in
-  [`mirtCAT()`](http://philchalmers.github.io/mirtCAT/reference/mirtCAT.md)
+  [`mirtCAT()`](https://philchalmers.github.io/mirtCAT/reference/mirtCAT.md)
   has now been deprecated in favor of including this information in the
   `df` object. This allows explicit selection of which items should be
   presented in a forced choice format (requested by Levent on the
@@ -150,7 +150,7 @@ CRAN release: 2020-07-10
   minutes of a GUI session prints the minutes and seconds remaining
 
 - Re-work the
-  [`updateDesign()`](http://philchalmers.github.io/mirtCAT/reference/updateDesign.md)
+  [`updateDesign()`](https://philchalmers.github.io/mirtCAT/reference/updateDesign.md)
   function to more naturally move through the CAT session manually.
   Previous response and selected item arguments now replaced with
   `new_response` and `new_item`, respectively, and example documentation
@@ -166,7 +166,7 @@ CRAN release: 2020-07-10
 - Up to three attempts are allowed when users are required to provide a
   password (requested by Aron Fi)
 
-- [`createShinyGUI()`](http://philchalmers.github.io/mirtCAT/reference/createShinyGUI.md)
+- [`createShinyGUI()`](https://philchalmers.github.io/mirtCAT/reference/createShinyGUI.md)
   now contains a `host_server` logical argument to indicate whether the
   GUI is hosted on a remote server or locally. This triggers whether
   [`shiny::stopApp()`](https://rdrr.io/pkg/shiny/man/stopApp.html)
@@ -190,7 +190,7 @@ CRAN release: 2019-06-28
 
 - Added a element to `person` objects and results return from GUI
   version of
-  [`mirtCAT()`](http://philchalmers.github.io/mirtCAT/reference/mirtCAT.md)
+  [`mirtCAT()`](https://philchalmers.github.io/mirtCAT/reference/mirtCAT.md)
   called `clientData`, which pertains to the character vector
   information from shiny’s `session$clientData` component (requested by
   Felix Fischer and Daniel Sommerhoff)
@@ -259,7 +259,7 @@ CRAN release: 2018-03-11
 - fix selection bug when using prior covariance matrix selection rules
   (reported by Johan Braeken)
 
-- [`computeCriteria()`](http://philchalmers.github.io/mirtCAT/reference/computeCriteria.md)
+- [`computeCriteria()`](https://philchalmers.github.io/mirtCAT/reference/computeCriteria.md)
   now respects the `subset` argument (reported by Johan Braeken)
 
 ## mirtCAT 1.5
@@ -307,7 +307,7 @@ CRAN release: 2017-03-02
   available as a slot in the `design` internal object
 
 - added `subset` and `info_mats` to
-  [`computeCriteria()`](http://philchalmers.github.io/mirtCAT/reference/computeCriteria.md)
+  [`computeCriteria()`](https://philchalmers.github.io/mirtCAT/reference/computeCriteria.md)
   to compute the desired criteria on item subsets only and to return the
   information matrices used to compute criteria such as Drule, Trule,
   etc (requested by Johan Braeken)
@@ -345,26 +345,26 @@ CRAN release: 2017-02-01
 CRAN release: 2016-11-16
 
 - `progress` logical added to
-  [`mirtCAT()`](http://philchalmers.github.io/mirtCAT/reference/mirtCAT.md)
+  [`mirtCAT()`](https://philchalmers.github.io/mirtCAT/reference/mirtCAT.md)
   to print the progress of Monte Carlo simulations with the `pbapply`
   package
 
 - Shadow testing and optimal test assembly designs supported by adding
   `constr_fun` input to
-  [`mirtCAT()`](http://philchalmers.github.io/mirtCAT/reference/mirtCAT.md)
+  [`mirtCAT()`](https://philchalmers.github.io/mirtCAT/reference/mirtCAT.md)
   and `objective` input to
-  [`findNextItem()`](http://philchalmers.github.io/mirtCAT/reference/findNextItem.md).
+  [`findNextItem()`](https://philchalmers.github.io/mirtCAT/reference/findNextItem.md).
   See the
-  [`findNextItem()`](http://philchalmers.github.io/mirtCAT/reference/findNextItem.md)
+  [`findNextItem()`](https://philchalmers.github.io/mirtCAT/reference/findNextItem.md)
   documentation for details and examples
 
-- [`computeCriteria()`](http://philchalmers.github.io/mirtCAT/reference/computeCriteria.md)
+- [`computeCriteria()`](https://philchalmers.github.io/mirtCAT/reference/computeCriteria.md)
   function added to return all the criteria values (e.g., maximum
   information) associated with each respective item
 
 - population-level Theta terms tracked internally for Monte Carlo
   simulations because
-  [`generate_pattern()`](http://philchalmers.github.io/mirtCAT/reference/generate_pattern.md)
+  [`generate_pattern()`](https://philchalmers.github.io/mirtCAT/reference/generate_pattern.md)
   now stores the respective population values as a silent attribute.
   Will now be displayed in summary/print/plot outputs, where applicable
 
@@ -372,7 +372,7 @@ CRAN release: 2016-11-16
   `customNextItem()` function
 
 - added an
-  [`extract.mirtCAT()`](http://philchalmers.github.io/mirtCAT/reference/extract.mirtCAT.md)
+  [`extract.mirtCAT()`](https://philchalmers.github.io/mirtCAT/reference/extract.mirtCAT.md)
   function to better document and extract the components of the
   `person`, `design`, and `test` objects in `customNextItem()`. Allows
   for safer and easier customization of item selection maps
@@ -427,7 +427,7 @@ CRAN release: 2016-06-24
 
 - fix MLWI/MPWI selection criteria
 
-- [`findNextItem()`](http://philchalmers.github.io/mirtCAT/reference/findNextItem.md)
+- [`findNextItem()`](https://philchalmers.github.io/mirtCAT/reference/findNextItem.md)
   is allowed to return all items given the selection criteria
 
 ## Changes in mirtCAT 0.8
@@ -465,7 +465,7 @@ CRAN release: 2016-02-24
 CRAN release: 2015-10-04
 
 - added
-  [`getPerson()`](http://philchalmers.github.io/mirtCAT/reference/getPerson.md)
+  [`getPerson()`](https://philchalmers.github.io/mirtCAT/reference/getPerson.md)
   function to assign a person object following the use of
   `createShinyGUI`
 
@@ -495,9 +495,9 @@ CRAN release: 2015-05-09
 
 - include more functions to allow easier web hosting in locations such
   as `shinyapps.io`. Namely,
-  [`mirtCAT_preamble()`](http://philchalmers.github.io/mirtCAT/reference/mirtCAT_preamble.md)
+  [`mirtCAT_preamble()`](https://philchalmers.github.io/mirtCAT/reference/mirtCAT_preamble.md)
   and
-  [`createShinyGUI()`](http://philchalmers.github.io/mirtCAT/reference/createShinyGUI.md)
+  [`createShinyGUI()`](https://philchalmers.github.io/mirtCAT/reference/createShinyGUI.md)
 
 - graphical images (png, gif, and jpeg) no longer supported. Stems
   preferably should in HTML for best results and control
@@ -548,7 +548,7 @@ CRAN release: 2015-01-25
   for running simulation designs. Returns a list of person objects
   instead of a single object
 
-- [`generate_pattern()`](http://philchalmers.github.io/mirtCAT/reference/generate_pattern.md)
+- [`generate_pattern()`](https://philchalmers.github.io/mirtCAT/reference/generate_pattern.md)
   now supports multiple Theta inputs specifically for simulation designs
 
 - `start_item` input now accepts character value inputs (in addition to
@@ -557,12 +557,12 @@ CRAN release: 2015-01-25
   selection criteria
 
 - added
-  [`generate.mirt_object()`](http://philchalmers.github.io/mirtCAT/reference/generate.mirt_object.md)
+  [`generate.mirt_object()`](https://philchalmers.github.io/mirtCAT/reference/generate.mirt_object.md)
   function to build the required `mirt_object` input given population
   parameters
 
 - new `cl` argument in
-  [`mirtCAT()`](http://philchalmers.github.io/mirtCAT/reference/mirtCAT.md)
+  [`mirtCAT()`](https://philchalmers.github.io/mirtCAT/reference/mirtCAT.md)
   for passing a parallel cluster object defined from the parallel
   package. Used to run simulation designs with parallel architecture for
   better speed
@@ -600,7 +600,7 @@ CRAN release: 2014-10-15
   via the … argument
 
 - sensitive objects are now removed from the package namespace when the
-  [`mirtCAT()`](http://philchalmers.github.io/mirtCAT/reference/mirtCAT.md)
+  [`mirtCAT()`](https://philchalmers.github.io/mirtCAT/reference/mirtCAT.md)
   finishes unsuccessfully
 
 - categories are always returned with based 1 for first response in the
@@ -611,11 +611,11 @@ CRAN release: 2014-10-15
 - various bug fixes, and update documentation
 
 - new
-  [`findNextItem()`](http://philchalmers.github.io/mirtCAT/reference/findNextItem.md)
+  [`findNextItem()`](https://philchalmers.github.io/mirtCAT/reference/findNextItem.md)
   input for users to locate the next item to administer (likely for
   custom CAT interfaces that do not use the Shiny package). Can be
   updated with the
-  [`updateDesign()`](http://philchalmers.github.io/mirtCAT/reference/updateDesign.md)
+  [`updateDesign()`](https://philchalmers.github.io/mirtCAT/reference/updateDesign.md)
   function
 
 - moved ‘Next’ button in the web interface to the left panel box so that

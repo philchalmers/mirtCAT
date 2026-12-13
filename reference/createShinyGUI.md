@@ -4,7 +4,7 @@ This function returns the GUI setup results by calling
 [`shinyApp`](https://rdrr.io/pkg/shiny/man/shinyApp.html). Primarily,
 this is only useful when hosting the application publicly, such as
 through <https://www.shinyapps.io/>. The function
-[`mirtCAT_preamble`](http://philchalmers.github.io/mirtCAT/reference/mirtCAT_preamble.md)
+[`mirtCAT_preamble`](https://philchalmers.github.io/mirtCAT/reference/mirtCAT_preamble.md)
 must be run *before* this function is called. The object is executed by
 calling [`runApp`](https://rdrr.io/pkg/shiny/man/runApp.html).
 
@@ -29,7 +29,7 @@ createShinyGUI(ui = NULL, host_server = TRUE)
   [`stopApp`](https://rdrr.io/pkg/shiny/man/stopApp.html) are suppressed
   to allow for multiple sessions to be executed. Note that `FALSE` gives
   the same behaviour as the GUI in
-  [`mirtCAT`](http://philchalmers.github.io/mirtCAT/reference/mirtCAT.md)
+  [`mirtCAT`](https://philchalmers.github.io/mirtCAT/reference/mirtCAT.md)
 
 ## References
 
@@ -44,9 +44,9 @@ Interfaces for Multidimensional Item Response Theory Applications.
 
 ## See also
 
-[`mirtCAT`](http://philchalmers.github.io/mirtCAT/reference/mirtCAT.md),
-[`mirtCAT_preamble`](http://philchalmers.github.io/mirtCAT/reference/mirtCAT_preamble.md),
-[`getPerson`](http://philchalmers.github.io/mirtCAT/reference/getPerson.md)
+[`mirtCAT`](https://philchalmers.github.io/mirtCAT/reference/mirtCAT.md),
+[`mirtCAT_preamble`](https://philchalmers.github.io/mirtCAT/reference/mirtCAT_preamble.md),
+[`getPerson`](https://philchalmers.github.io/mirtCAT/reference/getPerson.md)
 
 ## Author
 

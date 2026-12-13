@@ -212,22 +212,22 @@ res <- mirtCAT(df, mo, criteria = 'MI',
 When there are many simultaneous constraints the heuristic approach
 above becomes unworkable. An alternative is to formulate item selection
 as a 0-1 integer programming problem: each item has a binary indicator
-$`x_j`$, and the goal is to maximize $`\sum_j c_j x_j`$ (where $`c_j`$
-is, for instance, the information of item $`j`$ at $`\hat\theta`$)
-subject to a set of linear constraints
-$`\mathbf{A}\mathbf{x} \;\{\le, =, \ge\}\; \mathbf{b}`$. In *shadow
-testing* (van der Linden, 2005) this full-length test is re-assembled
-after each response, with already-administered items forced into the
-solution, and the most informative not-yet-administered item from the
-shadow test is given next. This guarantees that every completed test
-satisfies all the constraints.
+\\x_j\\, and the goal is to maximize \\\sum_j c_j x_j\\ (where \\c_j\\
+is, for instance, the information of item \\j\\ at \\\hat\theta\\)
+subject to a set of linear constraints \\\mathbf{A}\mathbf{x} \\\\\le,
+=, \ge\\\\ \mathbf{b}\\. In *shadow testing* (van der Linden, 2005) this
+full-length test is re-assembled after each response, with
+already-administered items forced into the solution, and the most
+informative not-yet-administered item from the shadow test is given
+next. This guarantees that every completed test satisfies all the
+constraints.
 
 In `mirtCAT` the constraints are supplied as a function
 `constr_fun(design, person, test)` returning a `data.frame` with one row
 per constraint: the coefficients for each item, followed by the
 direction and the right-hand side. The `lpSolve` package then solves the
 problem in
-[`findNextItem()`](http://philchalmers.github.io/mirtCAT/reference/findNextItem.md)
+[`findNextItem()`](https://philchalmers.github.io/mirtCAT/reference/findNextItem.md)
 when an `objective` vector is supplied. Below each test must
 
 1.  contain exactly 15 items,
@@ -258,7 +258,7 @@ constr_fun <- function(design, person, test){
 The selection itself is carried out within a `customNextItem()`
 function: compute the criterion for each item, pass it as the
 `objective` to
-[`findNextItem()`](http://philchalmers.github.io/mirtCAT/reference/findNextItem.md),
+[`findNextItem()`](https://philchalmers.github.io/mirtCAT/reference/findNextItem.md),
 and stop once the assembled test has been fully administered.
 
 ``` r
@@ -304,7 +304,7 @@ check
 The same machinery can be used for non-adaptive *optimal test assembly*
 by calling `findNextItem(..., all_index = TRUE)` on the object returned
 by `mirtCAT(..., design_elements = TRUE)`, which returns the full set of
-items solving the problem at the starting value of $`\theta`$.
+items solving the problem at the starting value of \\\theta\\.
 
 ``` r
 

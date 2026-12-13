@@ -27,13 +27,13 @@ computeCriteria(
 - x:
 
   an object of class 'mirtCAT_design' returned from the
-  [`mirtCAT`](http://philchalmers.github.io/mirtCAT/reference/mirtCAT.md)
+  [`mirtCAT`](https://philchalmers.github.io/mirtCAT/reference/mirtCAT.md)
   function when passing `design_elements = TRUE`
 
 - criteria:
 
   item selection criteria (see
-  [`mirtCAT`](http://philchalmers.github.io/mirtCAT/reference/mirtCAT.md)'s
+  [`mirtCAT`](https://philchalmers.github.io/mirtCAT/reference/mirtCAT.md)'s
   `criteria` input)
 
 - person:
@@ -60,7 +60,7 @@ computeCriteria(
   multi-unidimensional CAT session where unidimensional blocks should be
   clustered together for smoother presentation. Useful when using the
   `customNextItem` function in
-  [`mirtCAT`](http://philchalmers.github.io/mirtCAT/reference/mirtCAT.md)
+  [`mirtCAT`](https://philchalmers.github.io/mirtCAT/reference/mirtCAT.md)
 
 - info_mats:
 
@@ -86,10 +86,10 @@ Interfaces for Multidimensional Item Response Theory Applications.
 
 ## See also
 
-[`mirtCAT`](http://philchalmers.github.io/mirtCAT/reference/mirtCAT.md),
-[`updateDesign`](http://philchalmers.github.io/mirtCAT/reference/updateDesign.md),
-[`extract.mirtCAT`](http://philchalmers.github.io/mirtCAT/reference/extract.mirtCAT.md),
-[`findNextItem`](http://philchalmers.github.io/mirtCAT/reference/findNextItem.md)
+[`mirtCAT`](https://philchalmers.github.io/mirtCAT/reference/mirtCAT.md),
+[`updateDesign`](https://philchalmers.github.io/mirtCAT/reference/updateDesign.md),
+[`extract.mirtCAT`](https://philchalmers.github.io/mirtCAT/reference/extract.mirtCAT.md),
+[`findNextItem`](https://philchalmers.github.io/mirtCAT/reference/findNextItem.md)
 
 ## Author
 

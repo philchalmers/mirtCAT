@@ -27,7 +27,7 @@ library(mirtCAT)
 ## The three ingredients
 
 Every call to
-[`mirtCAT()`](http://philchalmers.github.io/mirtCAT/reference/mirtCAT.md)
+[`mirtCAT()`](https://philchalmers.github.io/mirtCAT/reference/mirtCAT.md)
 is built from (up to) three pieces of information:
 
 | Argument | What it describes | Required? |
@@ -47,7 +47,7 @@ data with
 or, when the population item parameters are already known (e.g., from a
 previous calibration or a technical manual), it can be built directly
 with
-[`generate.mirt_object()`](http://philchalmers.github.io/mirtCAT/reference/generate.mirt_object.md).
+[`generate.mirt_object()`](https://philchalmers.github.io/mirtCAT/reference/generate.mirt_object.md).
 The column names follow those used by `mirt` (`a1`, `d`, `g`, `u`, `d1`,
 `d2`, …).
 
@@ -103,7 +103,7 @@ columns are
 along with optional columns such as `Answer` (the scoring key),
 `Forced`, `Timer`, `Mastery`, and `Stem` (paths to external markdown or
 HTML stems). The full list is described in
-[`?mirtCAT`](http://philchalmers.github.io/mirtCAT/reference/mirtCAT.md).
+[`?mirtCAT`](https://philchalmers.github.io/mirtCAT/reference/mirtCAT.md).
 Below a set of simple arithmetic items is constructed to match the 30
 items in `mo`.
 
@@ -163,7 +163,7 @@ complete response pattern to `local_pattern` runs exactly the same CAT
 algorithm, but responses are read from the supplied pattern rather than
 from a respondent. Response patterns for a given latent trait value are
 generated with
-[`generate_pattern()`](http://philchalmers.github.io/mirtCAT/reference/generate_pattern.md).
+[`generate_pattern()`](https://philchalmers.github.io/mirtCAT/reference/generate_pattern.md).
 When `df` is supplied the patterns contain the character response
 options; otherwise they contain the integer category scores.
 
@@ -198,7 +198,7 @@ print(res_int)
 ```
 
 When the integer pattern is created by
-[`generate_pattern()`](http://philchalmers.github.io/mirtCAT/reference/generate_pattern.md)
+[`generate_pattern()`](https://philchalmers.github.io/mirtCAT/reference/generate_pattern.md)
 the generating `Theta` is stored as an attribute of the pattern, and is
 therefore reported alongside the estimates.
 
@@ -271,7 +271,7 @@ summary(res)
 ```
 
 The [`plot()`](https://rdrr.io/r/graphics/plot.default.html) method
-shows the progression of the estimates with (by default) $`\pm 1`$
+shows the progression of the estimates with (by default) \\\pm 1\\
 standard error bands, which is a useful visual check of how quickly the
 test converged.
 

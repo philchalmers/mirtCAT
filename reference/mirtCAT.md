@@ -221,7 +221,7 @@ plot(
   function. This is required if the test is to be scored adaptively or
   non-adaptively, but not required for general questionnaires. The
   object can be constructed by using the
-  [`generate.mirt_object`](http://philchalmers.github.io/mirtCAT/reference/generate.mirt_object.md)
+  [`generate.mirt_object`](https://philchalmers.github.io/mirtCAT/reference/generate.mirt_object.md)
   function if population parameters are known or by including a
   calibrated model estimated from the
   [`mirt`](https://philchalmers.github.io/mirt/reference/mirt.html)
@@ -295,7 +295,7 @@ plot(
   which corresponds to the answer key and/or options supplied in `df`.
   If the object contains an attribute `'Theta'` then these values will
   be stored within the respective returned objects. See
-  [`generate_pattern`](http://philchalmers.github.io/mirtCAT/reference/generate_pattern.md)
+  [`generate_pattern`](https://philchalmers.github.io/mirtCAT/reference/generate_pattern.md)
   to generate response patterns for Monte Carlo simulations
 
 - AnswerFuns:
@@ -319,7 +319,7 @@ plot(
 
   logical; return an object containing the test, person, and design
   elements? Primarily this is to be used with the
-  [`findNextItem`](http://philchalmers.github.io/mirtCAT/reference/findNextItem.md)
+  [`findNextItem`](https://philchalmers.github.io/mirtCAT/reference/findNextItem.md)
   function
 
 - cl:
@@ -640,11 +640,11 @@ plot(
 
       Use this if you wish to program your item selection techniques
       explicitly, though this can be combined the internal
-      [`findNextItem`](http://philchalmers.github.io/mirtCAT/reference/findNextItem.md)
+      [`findNextItem`](https://philchalmers.github.io/mirtCAT/reference/findNextItem.md)
       function with analogous inputs. Function must return a single
       integer value indicating the next item to administer or an `NA`
       value to indicate that the test should be terminated. See
-      [`extract.mirtCAT`](http://philchalmers.github.io/mirtCAT/reference/extract.mirtCAT.md)
+      [`extract.mirtCAT`](https://philchalmers.github.io/mirtCAT/reference/extract.mirtCAT.md)
       for details on how to extract and manipulate various internal
       elements from the required functional arguments.
 
@@ -727,13 +727,13 @@ plot(
       terms represent binary indicators for each respective item which
       the optimizer is searching through. Given some objective vector
       supplied to
-      [`findNextItem`](http://philchalmers.github.io/mirtCAT/reference/findNextItem.md),
+      [`findNextItem`](https://philchalmers.github.io/mirtCAT/reference/findNextItem.md),
       the most optimal 10 items will be selected which satisfy these two
       constraints, meaning that 1) exactly 10 items will be
       administered, and 2) if either item 1 or 2 were selected these two
       items would never appear in the same test form (though neither is
       forced to appear in any given test). See
-      [`findNextItem`](http://philchalmers.github.io/mirtCAT/reference/findNextItem.md)
+      [`findNextItem`](https://philchalmers.github.io/mirtCAT/reference/findNextItem.md)
       for further details and examples
 
   `test_properties`
@@ -1211,11 +1211,11 @@ Interfaces for Multidimensional Item Response Theory Applications.
 
 ## See also
 
-[`generate_pattern`](http://philchalmers.github.io/mirtCAT/reference/generate_pattern.md),
-[`generate.mirt_object`](http://philchalmers.github.io/mirtCAT/reference/generate.mirt_object.md),
-[`extract.mirtCAT`](http://philchalmers.github.io/mirtCAT/reference/extract.mirtCAT.md),
-[`findNextItem`](http://philchalmers.github.io/mirtCAT/reference/findNextItem.md),
-[`computeCriteria`](http://philchalmers.github.io/mirtCAT/reference/computeCriteria.md)
+[`generate_pattern`](https://philchalmers.github.io/mirtCAT/reference/generate_pattern.md),
+[`generate.mirt_object`](https://philchalmers.github.io/mirtCAT/reference/generate.mirt_object.md),
+[`extract.mirtCAT`](https://philchalmers.github.io/mirtCAT/reference/extract.mirtCAT.md),
+[`findNextItem`](https://philchalmers.github.io/mirtCAT/reference/findNextItem.md),
+[`computeCriteria`](https://philchalmers.github.io/mirtCAT/reference/computeCriteria.md)
 
 ## Author
 

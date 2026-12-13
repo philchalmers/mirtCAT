@@ -16,7 +16,7 @@ library(mirtCAT)
 
 ## A two-dimensional item bank
 
-The bank below measures two correlated traits ($`r = 0.5`$). Items 1-40
+The bank below measures two correlated traits (\\r = 0.5\\). Items 1-40
 measure the first trait and items 41-80 the second, while ten items in
 each half also load on the other trait.
 
@@ -142,7 +142,7 @@ scale before moving to the next, while still scoring with the
 multidimensional model so that information is shared across scales. This
 is achieved with a `customNextItem()` function that restricts the
 candidate items with the `subset` argument of
-[`findNextItem()`](http://philchalmers.github.io/mirtCAT/reference/findNextItem.md).
+[`findNextItem()`](https://philchalmers.github.io/mirtCAT/reference/findNextItem.md).
 Below, the first block of (at most) 12 items is drawn from the trait 1
 items, and the second block from the trait 2 items, each selected with
 the D-rule.
@@ -202,7 +202,7 @@ round(head(res_b$thetas_SE_history, 14), 3)
 
 As in the unidimensional case, the full set of criterion values can be
 inspected with
-[`computeCriteria()`](http://philchalmers.github.io/mirtCAT/reference/computeCriteria.md).
+[`computeCriteria()`](https://philchalmers.github.io/mirtCAT/reference/computeCriteria.md).
 For MCATs `info_mats = TRUE` returns the information matrix that each
 candidate item would produce in combination with the items already
 administered, which is helpful when writing custom selection rules.

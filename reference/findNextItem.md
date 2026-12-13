@@ -3,10 +3,10 @@
 A function that returns the next item in the computerized adaptive,
 optimal assembly, or shadow test. For direction manipulation of the
 internal objects this function should be used in conjunction with the
-[`updateDesign`](http://philchalmers.github.io/mirtCAT/reference/updateDesign.md)
+[`updateDesign`](https://philchalmers.github.io/mirtCAT/reference/updateDesign.md)
 and `customNextItem`. Finally, the raw input forms can be used when a
 `customNextItem` function has been defined in
-[`mirtCAT`](http://philchalmers.github.io/mirtCAT/reference/mirtCAT.md).
+[`mirtCAT`](https://philchalmers.github.io/mirtCAT/reference/mirtCAT.md).
 
 ## Usage
 
@@ -29,7 +29,7 @@ findNextItem(
 - x:
 
   an object of class 'mirtCAT_design' returned from the
-  [`mirtCAT`](http://philchalmers.github.io/mirtCAT/reference/mirtCAT.md)
+  [`mirtCAT`](https://philchalmers.github.io/mirtCAT/reference/mirtCAT.md)
   function when passing `design_elements = TRUE`
 
 - person:
@@ -50,7 +50,7 @@ findNextItem(
 - criteria:
 
   item selection criteria (see
-  [`mirtCAT`](http://philchalmers.github.io/mirtCAT/reference/mirtCAT.md)'s
+  [`mirtCAT`](https://philchalmers.github.io/mirtCAT/reference/mirtCAT.md)'s
   `criteria` input). If not specified the value from
   `extract.mirtCAT(design, 'criteria')` will be used
 
@@ -59,7 +59,7 @@ findNextItem(
   a vector of values used as the optimization criteria to be passed to
   `lp(objective.in)`. This is typically the vector of criteria values
   returned from
-  [`computeCriteria`](http://philchalmers.github.io/mirtCAT/reference/computeCriteria.md),
+  [`computeCriteria`](https://philchalmers.github.io/mirtCAT/reference/computeCriteria.md),
   however supplying other criteria are possible (e.g., to minimize the
   number of items administered simply pass a vector of -1's)
 
@@ -72,7 +72,7 @@ findNextItem(
   multi-unidimensional CAT session where unidimensional blocks should be
   clustered together for smoother presentation. Useful when using the
   `customNextItem` function in
-  [`mirtCAT`](http://philchalmers.github.io/mirtCAT/reference/mirtCAT.md)
+  [`mirtCAT`](https://philchalmers.github.io/mirtCAT/reference/mirtCAT.md)
 
 - all_index:
 
@@ -101,10 +101,10 @@ When a numeric `objective` is supplied the next item in the computerized
 adaptive test is found via an integer solver through searching for a
 maximum. The raw input forms can be used when a `customNextItem`
 function has been defined in
-[`mirtCAT`](http://philchalmers.github.io/mirtCAT/reference/mirtCAT.md),
+[`mirtCAT`](https://philchalmers.github.io/mirtCAT/reference/mirtCAT.md),
 and requires the definition of a `constr_fun` (see the associated
 element in
-[`mirtCAT`](http://philchalmers.github.io/mirtCAT/reference/mirtCAT.md)
+[`mirtCAT`](https://philchalmers.github.io/mirtCAT/reference/mirtCAT.md)
 for details, as well as the examples below). Can be used to for 'Optimal
 Test Assembly', as well as 'Shadow Testing' designs (van der Linden,
 2005), by using the [`lp`](https://rdrr.io/pkg/lpSolve/man/lp.html)
@@ -127,9 +127,9 @@ Springer.
 
 ## See also
 
-[`mirtCAT`](http://philchalmers.github.io/mirtCAT/reference/mirtCAT.md),
-[`updateDesign`](http://philchalmers.github.io/mirtCAT/reference/updateDesign.md),
-[`extract.mirtCAT`](http://philchalmers.github.io/mirtCAT/reference/extract.mirtCAT.md)
+[`mirtCAT`](https://philchalmers.github.io/mirtCAT/reference/mirtCAT.md),
+[`updateDesign`](https://philchalmers.github.io/mirtCAT/reference/updateDesign.md),
+[`extract.mirtCAT`](https://philchalmers.github.io/mirtCAT/reference/extract.mirtCAT.md)
 
 ## Author
 

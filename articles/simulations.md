@@ -4,7 +4,7 @@ Before a CAT is deployed it is important to know how it will behave
 across the population of intended respondents: how long the tests will
 be, how accurate the estimates are, and how often each item is used.
 Because
-[`mirtCAT()`](http://philchalmers.github.io/mirtCAT/reference/mirtCAT.md)
+[`mirtCAT()`](https://philchalmers.github.io/mirtCAT/reference/mirtCAT.md)
 can run sessions off-line from a matrix of response patterns, such
 questions can be answered with Monte Carlo simulation using exactly the
 same code that will later drive the live interface.
@@ -17,9 +17,9 @@ library(mirtCAT)
 ## The basic recipe
 
 1.  Define the item bank (`mo`).
-2.  Draw true latent trait values for $`N`$ simulees.
+2.  Draw true latent trait values for \\N\\ simulees.
 3.  Generate a complete response pattern for each simulee with
-    [`generate_pattern()`](http://philchalmers.github.io/mirtCAT/reference/generate_pattern.md).
+    [`generate_pattern()`](https://philchalmers.github.io/mirtCAT/reference/generate_pattern.md).
 4.  Pass the patterns to `mirtCAT(..., local_pattern)`; each row is run
     as an independent session.
 5.  Summarise the returned list of results.
@@ -42,7 +42,7 @@ dim(pats)
 
 The generating values are stored in the `'Theta'` attribute of the
 patterns, which
-[`mirtCAT()`](http://philchalmers.github.io/mirtCAT/reference/mirtCAT.md)
+[`mirtCAT()`](https://philchalmers.github.io/mirtCAT/reference/mirtCAT.md)
 automatically carries through to the results.
 
 ``` r
@@ -155,7 +155,7 @@ balancing, exposure control, and constraints* tutorial.
 ## Comparing designs
 
 Because each design is just a different call to
-[`mirtCAT()`](http://philchalmers.github.io/mirtCAT/reference/mirtCAT.md)
+[`mirtCAT()`](https://philchalmers.github.io/mirtCAT/reference/mirtCAT.md)
 with the same patterns, designs are compared on identical simulees.
 Below a short helper computes the summary statistics, and four designs
 are compared. To avoid every simulee receiving the same first item, the
@@ -250,7 +250,7 @@ For fully crossed simulation studies (e.g., several bank sizes,
 selection criteria, and stopping rules) it can be convenient to organise
 the replications with the `SimDesign` package, generating the patterns
 in the data-generation step, calling
-[`mirtCAT()`](http://philchalmers.github.io/mirtCAT/reference/mirtCAT.md)
+[`mirtCAT()`](https://philchalmers.github.io/mirtCAT/reference/mirtCAT.md)
 in the analysis step, and computing bias, RMSE, test length, and
 exposure statistics in the summarise step.
 

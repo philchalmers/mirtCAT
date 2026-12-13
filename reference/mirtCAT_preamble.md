@@ -1,7 +1,7 @@
 # Preamble function called by mirtCAT
 
 This is largely an internal function called by
-[`mirtCAT`](http://philchalmers.github.io/mirtCAT/reference/mirtCAT.md),
+[`mirtCAT`](https://philchalmers.github.io/mirtCAT/reference/mirtCAT.md),
 however it is made public for better use with external web-hosting
 interfaces (like shinyapps.io). For more information see
 <https://shiny.rstudio.com/articles/persistent-data-storage.html> for
@@ -18,7 +18,7 @@ mirtCAT_preamble(..., final_fun = NULL)
 - ...:
 
   arguments passed to
-  [`mirtCAT`](http://philchalmers.github.io/mirtCAT/reference/mirtCAT.md)
+  [`mirtCAT`](https://philchalmers.github.io/mirtCAT/reference/mirtCAT.md)
 
 - final_fun:
 
@@ -28,7 +28,7 @@ mirtCAT_preamble(..., final_fun = NULL)
   so on when applications are hosted on the web. The function must be of
   the form `final_fun <- function(person){...}`, where `person` is the
   standard output returned from
-  [`mirtCAT`](http://philchalmers.github.io/mirtCAT/reference/mirtCAT.md)
+  [`mirtCAT`](https://philchalmers.github.io/mirtCAT/reference/mirtCAT.md)
 
 ## References
 
@@ -43,9 +43,9 @@ Interfaces for Multidimensional Item Response Theory Applications.
 
 ## See also
 
-[`mirtCAT`](http://philchalmers.github.io/mirtCAT/reference/mirtCAT.md),
-[`createShinyGUI`](http://philchalmers.github.io/mirtCAT/reference/createShinyGUI.md),
-[`getPerson`](http://philchalmers.github.io/mirtCAT/reference/getPerson.md)
+[`mirtCAT`](https://philchalmers.github.io/mirtCAT/reference/mirtCAT.md),
+[`createShinyGUI`](https://philchalmers.github.io/mirtCAT/reference/createShinyGUI.md),
+[`getPerson`](https://philchalmers.github.io/mirtCAT/reference/getPerson.md)
 
 ## Author
 

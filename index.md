@@ -18,7 +18,9 @@ computerized adaptive tests using item response theory methodology.
 Various examples and worked help files have been compiled using the
 `knitr` package to generate HTML output, and are available on the
 [wiki](https://github.com/philchalmers/mirtCAT/wiki). User contributions
-are welcome!
+are welcome! Step-by-step tutorials and the package documentation can be
+found on the associated
+[github.io/mirtCAT](https://philchalmers.github.io/mirtCAT/) location.
 
 ![Math](articles/04-Math_stem_Question.jpg)![Table](articles/05-Table_stem_question.jpg)
 

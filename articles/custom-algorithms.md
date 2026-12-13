@@ -34,9 +34,9 @@ pats <- generate_pattern(mo, Theta = matrix(c(-1, 0.4, 1.2)))
 
 The `design`, `person`, and `test` arguments are the internal objects
 that drive the session. Their contents are obtained with
-[`extract.mirtCAT()`](http://philchalmers.github.io/mirtCAT/reference/extract.mirtCAT.md);
+[`extract.mirtCAT()`](https://philchalmers.github.io/mirtCAT/reference/extract.mirtCAT.md);
 see
-[`?extract.mirtCAT`](http://philchalmers.github.io/mirtCAT/reference/extract.mirtCAT.md)
+[`?extract.mirtCAT`](https://philchalmers.github.io/mirtCAT/reference/extract.mirtCAT.md)
 for the full list. The most useful elements are
 
 - `person`: `'thetas'`, `'thetas_SE'`, `'responses'`,
@@ -100,7 +100,7 @@ item number in the bank (as done above). Most custom selection functions
 can also delegate to the internal machinery with
 `findNextItem(person = person, design = design, test = test, ...)` and
 `computeCriteria(...)`, which accept the same `criteria` options as
-[`mirtCAT()`](http://philchalmers.github.io/mirtCAT/reference/mirtCAT.md)
+[`mirtCAT()`](https://philchalmers.github.io/mirtCAT/reference/mirtCAT.md)
 along with a `subset` argument restricting the candidate items.
 
 ### Selecting at a cut-score
@@ -168,7 +168,7 @@ res_ms[[1]]$items_answered
 ```
 
 The `subset` argument of
-[`findNextItem()`](http://philchalmers.github.io/mirtCAT/reference/findNextItem.md)
+[`findNextItem()`](https://philchalmers.github.io/mirtCAT/reference/findNextItem.md)
 is convenient for designs in which items must be administered in blocks,
 such as a multi-unidimensional test in which all the items for one scale
 are given before moving to the next (see *Multidimensional CATs*).
@@ -260,9 +260,9 @@ person object, are available to the other custom functions via
 element of the final results.
 
 The example below computes EAP estimates from a slightly informative
-prior ($`\theta \sim N(0.5, 1.2^2)`$, e.g., because the population
+prior (\\\theta \sim N(0.5, 1.2^2)\\, e.g., because the population
 tested is known to be above average) and also records the posterior
-probability that $`\theta`$ exceeds 0. A `customStop` function then uses
+probability that \\\theta\\ exceeds 0. A `customStop` function then uses
 this probability to stop the test once the classification is confident.
 
 ``` r

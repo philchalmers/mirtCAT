@@ -3,7 +3,7 @@
 This function is used to access the internal state of the mirtCAT GUI
 session. It is only useful when designing a customized GUI using the
 `shinyGUI$ui` input to
-[`mirtCAT`](http://philchalmers.github.io/mirtCAT/reference/mirtCAT.md).
+[`mirtCAT`](https://philchalmers.github.io/mirtCAT/reference/mirtCAT.md).
 
 ## Usage
 
@@ -16,7 +16,7 @@ get_mirtCAT_env(sessionName)
 - sessionName:
 
   the name of the session defined in
-  [`mirtCAT`](http://philchalmers.github.io/mirtCAT/reference/mirtCAT.md)
+  [`mirtCAT`](https://philchalmers.github.io/mirtCAT/reference/mirtCAT.md)
 
 ## Value
 

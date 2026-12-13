@@ -2,7 +2,7 @@
 
 This function generates a `mirt` object from known population
 parameters, which is then passed to
-[`mirtCAT`](http://philchalmers.github.io/mirtCAT/reference/mirtCAT.md)
+[`mirtCAT`](https://philchalmers.github.io/mirtCAT/reference/mirtCAT.md)
 for running CAT applications.
 
 ## Usage
@@ -77,8 +77,8 @@ Interfaces for Multidimensional Item Response Theory Applications.
 ## See also
 
 [`mirt`](https://philchalmers.github.io/mirt/reference/mirt.html),
-[`mirtCAT`](http://philchalmers.github.io/mirtCAT/reference/mirtCAT.md),
-[`generate_pattern`](http://philchalmers.github.io/mirtCAT/reference/generate_pattern.md)
+[`mirtCAT`](https://philchalmers.github.io/mirtCAT/reference/mirtCAT.md),
+[`generate_pattern`](https://philchalmers.github.io/mirtCAT/reference/generate_pattern.md)
 
 ## Author
 
