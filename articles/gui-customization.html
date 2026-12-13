@@ -198,8 +198,13 @@ the session moves on automatically.</p>
 </h2>
 <p>The <code>shinyGUI</code> list controls everything around the items.
 The most common elements are shown below; see <code><a href="../reference/mirtCAT.html">?mirtCAT</a></code> for
-the complete list.</p>
+the complete list. The examples that run an adaptive test use the scored
+items above with a small stand-in IRT model; in practice <code>mo</code>
+would be a model calibrated with <code><a href="https://philchalmers.github.io/mirt/reference/mirt.html" class="external-link">mirt()</a></code> (or built from
+known parameters with <code><a href="../reference/generate.mirt_object.html">generate.mirt_object()</a></code>).</p>
 <div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">mo</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/generate.mirt_object.html">generate.mirt_object</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>a1 <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">1.5</span>, <span class="fl">0.8</span><span class="op">)</span>, d <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="op">-</span><span class="fl">0.5</span>, <span class="fl">0.5</span><span class="op">)</span><span class="op">)</span>, <span class="st">'2PL'</span><span class="op">)</span></span></code></pre></div>
+<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">shinyGUI</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span>
 <span>    title <span class="op">=</span> <span class="st">'Numeracy Assessment'</span>,</span>
 <span>    authors <span class="op">=</span> <span class="st">''</span>,                             <span class="co"># '' hides the author box</span></span>
@@ -215,7 +220,7 @@ the complete list.</p>
 <span>    <span class="op">}</span>,</span>
 <span>    response_msg <span class="op">=</span> <span class="st">'Please answer this question before continuing.'</span></span>
 <span><span class="op">)</span></span>
-<span><span class="va">res</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/mirtCAT.html">mirtCAT</a></span><span class="op">(</span><span class="va">df</span>, <span class="va">mo</span>, criteria <span class="op">=</span> <span class="st">'MI'</span>, shinyGUI <span class="op">=</span> <span class="va">shinyGUI</span><span class="op">)</span></span></code></pre></div>
+<span><span class="va">res</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/mirtCAT.html">mirtCAT</a></span><span class="op">(</span><span class="va">df_scored</span>, <span class="va">mo</span>, criteria <span class="op">=</span> <span class="st">'MI'</span>, AnswerFuns <span class="op">=</span> <span class="va">AnswerFuns</span>, shinyGUI <span class="op">=</span> <span class="va">shinyGUI</span><span class="op">)</span></span></code></pre></div>
 <p><code>lastpage</code> is a function of the final <code>person</code>
 object, so the closing page can report results (for example, a score or
 a classification) to the respondent. Setting <code>firstpage</code> to
@@ -229,7 +234,7 @@ be listed in <code>demographics_inputIDs</code>, and the responses are
 returned in the <code>demographics</code> element of the results (and
 are available to custom functions through
 <code>extract.mirtCAT(person, 'demographics')</code>).</p>
-<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">shinyGUI</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span>
 <span>    demographics <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span>
 <span>        <span class="fu"><a href="https://rdrr.io/pkg/shiny/man/textInput.html" class="external-link">textInput</a></span><span class="op">(</span><span class="st">'participant'</span>, <span class="st">'Participant ID'</span><span class="op">)</span>,</span>
@@ -237,7 +242,7 @@ are available to custom functions through
 <span>        <span class="fu"><a href="https://rdrr.io/pkg/shiny/man/selectInput.html" class="external-link">selectInput</a></span><span class="op">(</span><span class="st">'language'</span>, <span class="st">'Preferred language'</span>,</span>
 <span>                    choices <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">''</span>, <span class="st">'English'</span>, <span class="st">'French'</span>, <span class="st">'Spanish'</span><span class="op">)</span><span class="op">)</span><span class="op">)</span>,</span>
 <span>    demographics_inputIDs <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">'participant'</span>, <span class="st">'age'</span>, <span class="st">'language'</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="va">res</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/mirtCAT.html">mirtCAT</a></span><span class="op">(</span><span class="va">df</span>, <span class="va">mo</span>, shinyGUI <span class="op">=</span> <span class="va">shinyGUI</span><span class="op">)</span></span>
+<span><span class="va">res</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/mirtCAT.html">mirtCAT</a></span><span class="op">(</span><span class="va">df_scored</span>, <span class="va">mo</span>, AnswerFuns <span class="op">=</span> <span class="va">AnswerFuns</span>, shinyGUI <span class="op">=</span> <span class="va">shinyGUI</span><span class="op">)</span></span>
 <span><span class="va">res</span><span class="op">$</span><span class="va">demographics</span></span></code></pre></div>
 </div>
 <div class="section level3">
@@ -248,18 +253,18 @@ either with a single shared password or with user name and password
 pairs. <code>temp_file</code> saves the session to disk after every
 response so that an interrupted session (e.g., due to a power failure)
 can be resumed by running the same call again.</p>
-<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">shinyGUI</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span>
 <span>    password <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>user <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">'alice'</span>, <span class="st">'bob'</span><span class="op">)</span>, password <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">'1234'</span>, <span class="st">'5678'</span><span class="op">)</span><span class="op">)</span>,</span>
 <span>    temp_file <span class="op">=</span> <span class="st">'session_backup.rds'</span><span class="op">)</span></span>
-<span><span class="va">res</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/mirtCAT.html">mirtCAT</a></span><span class="op">(</span><span class="va">df</span>, <span class="va">mo</span>, criteria <span class="op">=</span> <span class="st">'MI'</span>, shinyGUI <span class="op">=</span> <span class="va">shinyGUI</span><span class="op">)</span></span></code></pre></div>
+<span><span class="va">res</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/mirtCAT.html">mirtCAT</a></span><span class="op">(</span><span class="va">df_scored</span>, <span class="va">mo</span>, criteria <span class="op">=</span> <span class="st">'MI'</span>, AnswerFuns <span class="op">=</span> <span class="va">AnswerFuns</span>, shinyGUI <span class="op">=</span> <span class="va">shinyGUI</span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level3">
 <h3 id="translating-the-interface">Translating the interface<a class="anchor" aria-label="anchor" href="#translating-the-interface"></a>
 </h3>
 <p>All fixed text in the interface can be replaced, which makes it
 straightforward to present the test in another language.</p>
-<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">shinyGUI</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span>
 <span>    title <span class="op">=</span> <span class="st">'Évaluation'</span>,</span>
 <span>    instructions <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">'Cliquez sur le bouton pour continuer.'</span>, <span class="st">'Suivant'</span><span class="op">)</span>,</span>
@@ -288,7 +293,7 @@ earlier <code>mirtCAT</code> versions, and</li>
 <code>'flatly'</code>, <code>'cerulean'</code>, <code>'united'</code>),
 which must be installed.</li>
 </ul>
-<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">res</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/mirtCAT.html">mirtCAT</a></span><span class="op">(</span><span class="va">df</span>, shinyGUI <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>theme <span class="op">=</span> <span class="st">'classic'</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">res</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/mirtCAT.html">mirtCAT</a></span><span class="op">(</span><span class="va">df</span>, shinyGUI <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>theme <span class="op">=</span> <span class="st">'flatly'</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 </div>
@@ -301,7 +306,7 @@ of it. The default theme is built on a small set of CSS custom
 properties, so changing the colour scheme only requires redefining these
 variables. The full default stylesheet can be read with
 <code>readLines(system.file('css', 'mirtCAT.css', package = 'mirtCAT'))</code>.</p>
-<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">css</span> <span class="op">&lt;-</span> <span class="st">'</span></span>
 <span><span class="st">.mirtcat-app {</span></span>
 <span><span class="st">    --mc-accent: #7a1f3d;        /* header, buttons, and selected options */</span></span>
@@ -331,7 +336,7 @@ given <code>inputId</code>. The function is passed in the
 to the item’s row of <code>df</code>, so the same function can be reused
 with item-specific content. Each item must use a unique type name, even
 when the same function is recycled.</p>
-<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># a horizontal visual analogue scale with labelled end points</span></span>
 <span><span class="va">VAS</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">inputId</span>, <span class="va">df_row</span><span class="op">)</span><span class="op">{</span></span>
 <span>    <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="fu"><a href="https://rstudio.github.io/htmltools/reference/builder.html" class="external-link">div</a></span><span class="op">(</span>style <span class="op">=</span> <span class="st">'display:flex; justify-content:space-between;'</span>,</span>
@@ -363,7 +368,7 @@ when the same function is recycled.</p>
 <span>No pain</span>
 <span>Worst imaginable</span>
 </div>
-<div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">res</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/mirtCAT.html">mirtCAT</a></span><span class="op">(</span><span class="va">df_dogs</span>, customTypes <span class="op">=</span> <span class="va">customTypes</span><span class="op">)</span></span></code></pre></div>
 <p>When such items are to be scored, the raw input returned by the
 custom widget must be mapped to a response category, which is most
@@ -380,7 +385,7 @@ starting point, since a custom layout must keep the same output and
 input identifiers (e.g., the <code>"Next"</code> action button and the
 <code>"Main"</code> and <code>"item_stem_html"</code> outputs) for the
 server logic to work.</p>
-<div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="fu">mirtCAT</span><span class="fu">:::</span><span class="va">default_UI</span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">myUI</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="op">)</span><span class="op">{</span></span>
@@ -405,7 +410,7 @@ as <code><a href="../reference/mirtCAT.html">mirtCAT()</a></code> plus a <code>f
 with the results of each completed session (typically to save them), and
 <code><a href="../reference/createShinyGUI.html">createShinyGUI()</a></code> returns the <code>shiny</code> app
 object.</p>
-<div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb18"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># app.R</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="http://philchalmers.github.io/mirtCAT/">mirtCAT</a></span><span class="op">)</span></span>
 <span><span class="va">mo</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/readRDS.html" class="external-link">readRDS</a></span><span class="op">(</span><span class="st">'mo.rds'</span><span class="op">)</span></span>
@@ -422,7 +427,7 @@ object.</p>
 <p>For a local test of the same setup, run the app with
 <code>host_server = FALSE</code> and retrieve the results with
 <code><a href="../reference/getPerson.html">getPerson()</a></code>.</p>
-<div class="sourceCode" id="cb18"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb19"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/mirtCAT_preamble.html">mirtCAT_preamble</a></span><span class="op">(</span>df <span class="op">=</span> <span class="va">df</span>, mo <span class="op">=</span> <span class="va">mo</span>, criteria <span class="op">=</span> <span class="st">'MI'</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/pkg/shiny/man/runApp.html" class="external-link">runApp</a></span><span class="op">(</span><span class="fu"><a href="../reference/createShinyGUI.html">createShinyGUI</a></span><span class="op">(</span>host_server <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span>, port <span class="op">=</span> <span class="fl">8000</span><span class="op">)</span></span>
 <span><span class="va">person</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/getPerson.html">getPerson</a></span><span class="op">(</span><span class="op">)</span></span>

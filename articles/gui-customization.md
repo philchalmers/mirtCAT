@@ -142,7 +142,17 @@ res <- mirtCAT(df_scored, AnswerFuns = AnswerFuns)
 The `shinyGUI` list controls everything around the items. The most
 common elements are shown below; see
 [`?mirtCAT`](http://philchalmers.github.io/mirtCAT/reference/mirtCAT.md)
-for the complete list.
+for the complete list. The examples that run an adaptive test use the
+scored items above with a small stand-in IRT model; in practice `mo`
+would be a model calibrated with
+[`mirt()`](https://philchalmers.github.io/mirt/reference/mirt.html) (or
+built from known parameters with
+[`generate.mirt_object()`](http://philchalmers.github.io/mirtCAT/reference/generate.mirt_object.md)).
+
+``` r
+
+mo <- generate.mirt_object(data.frame(a1 = c(1, 1.5, 0.8), d = c(0, -0.5, 0.5)), '2PL')
+```
 
 ``` r
 
@@ -161,7 +171,7 @@ shinyGUI <- list(
     },
     response_msg = 'Please answer this question before continuing.'
 )
-res <- mirtCAT(df, mo, criteria = 'MI', shinyGUI = shinyGUI)
+res <- mirtCAT(df_scored, mo, criteria = 'MI', AnswerFuns = AnswerFuns, shinyGUI = shinyGUI)
 ```
 
 `lastpage` is a function of the final `person` object, so the closing
@@ -186,7 +196,7 @@ shinyGUI <- list(
         selectInput('language', 'Preferred language',
                     choices = c('', 'English', 'French', 'Spanish'))),
     demographics_inputIDs = c('participant', 'age', 'language'))
-res <- mirtCAT(df, mo, shinyGUI = shinyGUI)
+res <- mirtCAT(df_scored, mo, AnswerFuns = AnswerFuns, shinyGUI = shinyGUI)
 res$demographics
 ```
 
@@ -203,7 +213,7 @@ again.
 shinyGUI <- list(
     password = data.frame(user = c('alice', 'bob'), password = c('1234', '5678')),
     temp_file = 'session_backup.rds')
-res <- mirtCAT(df, mo, criteria = 'MI', shinyGUI = shinyGUI)
+res <- mirtCAT(df_scored, mo, criteria = 'MI', AnswerFuns = AnswerFuns, shinyGUI = shinyGUI)
 ```
 
 ### Translating the interface
