@@ -229,8 +229,11 @@ setMethod("initialize", signature(.Object = "Design"),
                               c("independent", "unordered", "ordered", "not_scored", "excluded")))
                           stop('Named element in constraints list not supported', call.=FALSE)
                   if(!is.null(design$constraints$excluded)){
-                      .Object@excluded <- design$constraints$excluded
+                      .Object@excluded <- as.integer(design$constraints$excluded)
                       design$constraints$excluded <- NULL
+                      # excluded items can never be administered, so the bank is smaller
+                      .Object@max_items <- min(.Object@max_items,
+                                               nitems - length(unique(.Object@excluded)))
                   }
                   if(!is.null(design$constraints)){
                       if(any(names(design$constraints) == 'not_scored')){

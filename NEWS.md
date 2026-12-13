@@ -1,5 +1,9 @@
 # mirtCAT 1.15
 
+- `design$constraints$excluded` may now be supplied as a double vector (e.g., `c(1, 2)`),
+  and `max_items` is reduced by the number of excluded items so that sessions no longer
+  terminate with 'Ran out of items to administer'
+
 - The default GUI has a refreshed look: a header bar, card-style panels, a full-width
   primary `Next` button, response options rendered as selectable rows, timers shown as
   badges, styled validation messages, and a mobile layout that places the item above the
