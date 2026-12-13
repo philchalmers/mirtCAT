@@ -2,3 +2,19 @@ url: http://philchalmers.github.io/mirtCAT/
 template:
   bootstrap: 5
 
+
+articles:
+- title: Tutorials
+  navbar: Tutorials
+  contents:
+  - getting-started
+  - selection-estimation
+  - stopping-rules
+  - simulations
+  - constraints-exposure
+  - custom-algorithms
+  - multidimensional
+  - gui-customization
+- title: Other resources
+  contents:
+  - mirtCAT-vignettes
