@@ -1,12 +1,40 @@
-url: http://philchalmers.github.io/mirtCAT/
+url: https://philchalmers.github.io/mirtCAT/
 template:
   bootstrap: 5
+  math-rendering: mathjax
 
+navbar:
+  structure:
+    left: [intro, reference, tutorials, articles, news]
+  components:
+    tutorials:
+      text: Tutorials
+      menu:
+      - text: Overview
+        href: articles/tutorials.html
+      - text: -------
+      - text: "1. Getting started with mirtCAT"
+        href: articles/getting-started.html
+      - text: "2. Item selection and ability estimation"
+        href: articles/selection-estimation.html
+      - text: "3. Stopping rules and classification"
+        href: articles/stopping-rules.html
+      - text: "4. Monte Carlo simulations"
+        href: articles/simulations.html
+      - text: "5. Content balancing, exposure control, and constraints"
+        href: articles/constraints-exposure.html
+      - text: "6. Customizing the CAT algorithm"
+        href: articles/custom-algorithms.html
+      - text: "7. Multidimensional CATs"
+        href: articles/multidimensional.html
+      - text: "8. Customizing the graphical user interface"
+        href: articles/gui-customization.html
 
 articles:
 - title: Tutorials
-  navbar: Tutorials
+  navbar: ~
   contents:
+  - articles/tutorials
   - getting-started
   - selection-estimation
   - stopping-rules
@@ -15,6 +43,6 @@ articles:
   - custom-algorithms
   - multidimensional
   - gui-customization
-- title: Other resources
+- title: Other
   contents:
   - mirtCAT-vignettes

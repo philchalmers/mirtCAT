@@ -12,3 +12,4 @@ extras/
 ^docs$
 ^pkgdown$
 ^\.github$
+^vignettes/articles$
