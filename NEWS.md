@@ -18,10 +18,6 @@
 - `updateDesign()` now throws an error when `new_response` is not a valid category
   for the selected item (i.e., not an integer between 0 and K-1) (reported in #55)
 
-- Fixed `shinyGUI$temp_file` resume for adaptive designs, which previously restarted
-  at the item in the same sequential position rather than the last administered
-  item (reported in #58)
-
 - Added a `customStop` function support to `design` input to allow custom termination
   of the CAT session. This can be used instead of returning NA in the `customNextItem` approach
   (requested by @jian-an-chen and Johan Braeken; see also #59). By default `customStop` is an additional
@@ -41,6 +37,17 @@
 - Changed `$terminated_sucessfully` to `$GUI_terminated_sucessfully` to avoid
   confusion, and added `terminated_early` element to `person` objects to indicate
   whether the CAT termination criteria resulted in an early termination
+  
+### Fixes
+
+- Fixed the integration-based Kullback-Leibler criteria (`'IKL'`, `'IKLP'`, `'IKLn'`,
+  `'IKLPn'`), which used a single scalar from the point-wise KL matrix rather than the
+  item's KL values over the integration grid. `'IKLPn'` also now includes the prior density weight,
+  and `computeCriteria()` no longer errors for these criteria after a single response
+
+- Fixed `shinyGUI$temp_file` resume for adaptive designs, which previously restarted
+  at the item in the same sequential position rather than the last administered
+  item (reported in #58)
 
 # mirtCAT 1.14
 

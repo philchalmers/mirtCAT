@@ -299,7 +299,7 @@ findNextCATItem <- function(person, test, design, subset = NULL, start = TRUE,
             delta=design@KL_delta*sqrt(sum(!is.na(person$responses))))
     } else if(criteria == 'IKLPn'){
         IKL(which_not_answered=which_not_answered, possible_patterns=possible_patterns,
-            person=person, test=test, row_loc=row_loc, thetas=thetas,
+            person=person, test=test, row_loc=row_loc, thetas=thetas, den=TRUE,
             delta=design@KL_delta*sqrt(sum(!is.na(person$responses))))
     } else if(criteria == 'MI'){
         MI(which_not_answered=which_not_answered, person=person, test=test, thetas=thetas)

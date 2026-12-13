@@ -199,15 +199,15 @@ test_that('unidimensional', {
     
     res <- mirtCAT(df2, mod, local_pattern=pat, criteria='IKL',
                    design = list(min_SEM = .4), method = 'MAP')
-    expect_equal(as.numeric(res$thetas), 0.1837357, tolerance = 1e-4)
+    expect_equal(as.numeric(res$thetas), 0.3893575, tolerance = 1e-4)
     expect_equal(as.numeric(res$thetas_SE_history[nrow(res$thetas_SE_history),]),
-                 0.388536, tolerance = 1e-4)
+                 0.3923375, tolerance = 1e-4)
     
     res <- mirtCAT(df2, mod, local_pattern=pat, criteria='IKLPn',
                    design = list(min_SEM = .4), method = 'MAP')
-    expect_equal(as.numeric(res$thetas), 0.1837357, tolerance = 1e-4)
+    expect_equal(as.numeric(res$thetas), 0.3893575, tolerance = 1e-4)
     expect_equal(as.numeric(res$thetas_SE_history[nrow(res$thetas_SE_history),]),
-                 0.388536, tolerance = 1e-4)
+                 0.3923375, tolerance = 1e-4)
     
     # content balancing
     set.seed(1)

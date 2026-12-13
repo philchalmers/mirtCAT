@@ -114,3 +114,29 @@ test_that('extra', {
     expect_equal(res[[2]]$items_answered[1], 23)
     
 })
+
+test_that('IKL criteria', {
+
+    set.seed(1)
+    nitems <- 40
+    pars <- data.frame(a1 = rlnorm(nitems, .2, .3), d = rnorm(nitems))
+    mo <- generate.mirt_object(pars, '2PL')
+    pat <- generate_pattern(mo, Theta = 1)
+
+    # IKL criteria should not reduce to sequential selection
+    res_seq <- mirtCAT(mo=mo, local_pattern=pat, criteria='seq', design=list(min_SEM=.4))
+    for(cr in c('IKL', 'IKLP', 'IKLn', 'IKLPn')){
+        res <- mirtCAT(mo=mo, local_pattern=pat, criteria=cr, design=list(min_SEM=.4))
+        expect_false(identical(head(res$items_answered, 5), head(res_seq$items_answered, 5)))
+    }
+
+    # criteria values can be computed after a single response; prior weighting matters
+    CATdesign <- mirtCAT(mo=mo, criteria='IKL', design_elements=TRUE)
+    CATdesign <- updateDesign(CATdesign, new_item=1, new_response=1)
+    IKL <- computeCriteria(CATdesign, criteria='IKL')
+    IKLP <- computeCriteria(CATdesign, criteria='IKLP')
+    expect_equal(length(IKL), nitems)
+    expect_false(isTRUE(all.equal(IKL / sum(IKL), IKLP / sum(IKLP))))
+    expect_false(isTRUE(all.equal(computeCriteria(CATdesign, criteria='IKLn'),
+                                  computeCriteria(CATdesign, criteria='IKLPn'))))
+})

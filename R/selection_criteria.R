@@ -125,19 +125,18 @@ IKL <- function(which_not_answered, possible_patterns, person, test, row_loc, de
     for(i in seq_len(nrow(possible_patterns))){
         pick <- !is.na(possible_patterns[i,])
         tmp <- test@itemloc2[pick] + possible_patterns[i, pick]
-        LL[[i]] <- exp(rowSums(ll[,tmp]))
+        LL[[i]] <- exp(rowSums(ll[,tmp, drop=FALSE]))
     }
     KLcrit <- KL(which_not_answered=which_not_answered, person=person, 
                  test=test, thetas=thetas, thetas2=Theta, delta=NA)
-    uniq <- unique(row_loc)
-    count <- 1L
     dd <- if(den){
         mirt:::mirt_dmvnorm(Theta, test@gp$gmeans, test@gp$gcov)
     } else 1
-    for(i in uniq){
-        LL[i == row_loc] <- lapply(LL[i == row_loc], function(x, C, dd)
-            return(x * C * dd), C=KLcrit[[count]], dd=dd)
-        count <- count + 1L
+    # KLcrit has one column (over the Theta grid) per element of which_not_answered
+    for(j in seq_along(which_not_answered)){
+        pick <- row_loc == which_not_answered[j]
+        LL[pick] <- lapply(LL[pick], function(x, C, dd)
+            return(x * C * dd), C=KLcrit[, j], dd=dd)
     }
     infos <- weighted_mat(mat=LL, row_loc=row_loc, which_not_answered=which_not_answered)
     crit <- do.call(c, lapply(infos, function(y, x) integrate.xy(x, y), x=Theta))
