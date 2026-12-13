@@ -1,10 +1,23 @@
 <!--
 %\VignetteEngine{knitr::knitr}
-%\VignetteIndexEntry{Online Vignettes}
+%\VignetteIndexEntry{Overview of tutorials and online examples}
 -->
 
 `mirtCAT` Vignette Files
 ========================
 
-To access examples, vignettes, and exercise files that have been generated with `knitr` please
-visit [this link](https://github.com/philchalmers/mirtCAT/wiki).
+The following tutorials are included with the package, and can be listed from R with
+`vignette(package = 'mirtCAT')`:
+
+1. Getting started with mirtCAT (`vignette('getting-started', package = 'mirtCAT')`)
+2. Item selection and ability estimation (`vignette('selection-estimation', package = 'mirtCAT')`)
+3. Stopping rules and classification (`vignette('stopping-rules', package = 'mirtCAT')`)
+4. Monte Carlo simulations (`vignette('simulations', package = 'mirtCAT')`)
+5. Content balancing, exposure control, and constraints (`vignette('constraints-exposure', package = 'mirtCAT')`)
+6. Customizing the CAT algorithm (`vignette('custom-algorithms', package = 'mirtCAT')`)
+7. Multidimensional CATs (`vignette('multidimensional', package = 'mirtCAT')`)
+8. Customizing the graphical user interface (`vignette('gui-customization', package = 'mirtCAT')`)
+
+Additional examples, workshop material, exercise files, and instructions for hosting
+`mirtCAT` applications that have been generated with `knitr` are available on the
+[mirtCAT wiki](https://github.com/philchalmers/mirtCAT/wiki).

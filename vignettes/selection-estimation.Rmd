@@ -1,0 +1,224 @@
+---
+title: "2. Item selection and ability estimation"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{2. Item selection and ability estimation}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 6, fig.height = 4)
+```
+
+An adaptive test alternates between two steps: estimate the respondent's latent trait from
+the responses collected so far, then select the item that is most useful given that
+estimate. In `mirtCAT` the first step is controlled by the `method` argument and the second
+by the `criteria` argument. This tutorial describes both, shows how to control the very
+first item(s) through `start_item` and `preCAT`, and then demonstrates how to step through a
+session manually with `findNextItem()`, `computeCriteria()`, and `updateDesign()`.
+
+```{r, message = FALSE}
+library(mirtCAT)
+
+set.seed(1)
+nitems <- 40
+pars <- data.frame(a1 = rlnorm(nitems, .2, .3), d = rnorm(nitems))
+mo <- generate.mirt_object(pars, itemtype = '2PL')
+
+# a single simulee with true theta = 1
+pat <- generate_pattern(mo, Theta = 1)
+```
+
+## Item selection criteria
+
+The `criteria` argument determines which of the remaining items is administered next. The
+options for unidimensional tests are
+
+| `criteria` | Description |
+|------------|-------------|
+| `'seq'`    | Administer items in the order they appear in the bank (default) |
+| `'random'` | Randomly select from the remaining items |
+| `'MI'`     | Maximum Fisher information at the current estimate |
+| `'MEPV'`   | Minimum expected posterior variance |
+| `'MLWI'`, `'MPWI'` | Maximum likelihood-weighted and posterior-weighted information |
+| `'MEI'`    | Maximum expected information |
+| `'KL'`, `'KLn'` | Point-wise Kullback-Leibler divergence (with `KLn` widening the interval by $\sqrt{n}$) |
+| `'IKL'`, `'IKLP'`, `'IKLn'`, `'IKLPn'` | Integration-based Kullback-Leibler criteria, with (`P`) and without prior weighting |
+
+The multidimensional rules (`'Drule'`, `'Trule'`, `'Arule'`, `'Erule'`, `'Wrule'`, and
+their posterior-weighted versions) are covered in the *Multidimensional CATs* tutorial.
+`'seq'` and `'random'` do not require a model, and are therefore also available for plain
+questionnaires.
+
+Below, the same response pattern is administered using several criteria. Each session stops
+once $SE(\hat\theta) < 0.4$, so the number of items required gives a rough sense of how
+efficient each criterion is for this simulee.
+
+```{r}
+crits <- c('seq', 'random', 'MI', 'MEPV', 'MLWI', 'MPWI', 'MEI', 'KL')
+out <- t(sapply(crits, function(cr){
+    res <- mirtCAT(mo = mo, local_pattern = pat, criteria = cr,
+                   design = list(min_SEM = 0.4))
+    c(n_items = length(res$items_answered), theta = res$thetas,
+      SE = res$SE_thetas)
+}))
+round(out, 3)
+```
+
+The adaptive criteria all require far fewer items than the non-adaptive orderings. Of
+course, a single simulee says little about the general behaviour of a criterion; the
+*Monte Carlo simulations* tutorial shows how to compare designs over many simulees.
+
+## Ability estimation methods
+
+After each response the latent trait estimate is updated with `mirt::fscores()`, using the
+estimator given in `method`:
+
+- `'MAP'` (default): maximum a posteriori
+- `'EAP'`: expected a posteriori
+- `'ML'`: maximum likelihood
+- `'WLE'`: weighted likelihood estimation
+- `'fixed'`: keep the estimate fixed at the starting value (useful in pre-test blocks)
+
+Maximum likelihood estimates do not exist when all responses are in the lowest or highest
+category, which is always the case after the first response. When `method = 'ML'` the
+estimator therefore temporarily falls back to MAP until the response pattern shows some
+variability. Additional arguments to `fscores()`, such as a different number of quadrature
+points or theta limits, can be passed through `mirtCAT(...)` or the `design` list
+(`quadpts`, `theta_range`).
+
+```{r}
+methods <- c('MAP', 'EAP', 'ML', 'WLE')
+hist <- lapply(methods, function(m){
+    res <- mirtCAT(mo = mo, local_pattern = pat, criteria = 'MI', method = m,
+                   design = list(min_SEM = 0.4))
+    data.frame(method = m, item = seq_len(nrow(res$thetas_history)) - 1,
+               theta = res$thetas_history[,1])
+})
+hist <- do.call(rbind, hist)
+lattice::xyplot(theta ~ item, groups = method, data = hist, type = 'b',
+                auto.key = list(space = 'right'), abline = list(h = 1, lty = 2),
+                xlab = 'Items administered', ylab = expression(hat(theta)))
+```
+
+Because the Bayesian estimators shrink toward the prior mean they tend to move more slowly
+early in the test, while ML and WLE are less biased but more variable with few items.
+
+## The first item(s)
+
+### `start_item`
+
+By default the first item in the bank is administered first. A different item can be given
+by number, or a selection criterion can be supplied as a character string, in which case the
+first item is selected using that criterion at the starting value
+`design$thetas.start` (default 0).
+
+```{r}
+res1 <- mirtCAT(mo = mo, local_pattern = pat, criteria = 'MI', start_item = 'MI',
+                design = list(min_SEM = 0.4))
+res2 <- mirtCAT(mo = mo, local_pattern = pat, criteria = 'MI', start_item = 'MI',
+                design = list(min_SEM = 0.4, thetas.start = 1.5))
+head(res1$items_answered)
+head(res2$items_answered)
+```
+
+Note that using `start_item = 'MI'` with a common starting value means every respondent
+receives the same first item; the `random` option (`start_item = 'random'`) or the exposure
+control methods in the *Content balancing, exposure control, and constraints* tutorial can
+be used to avoid this. For off-line runs with several response patterns, a vector of
+starting items may be supplied, one per row of `local_pattern`.
+
+### Pre-CAT blocks
+
+A `preCAT` list defines an initial block of items administered with its own selection
+criterion and estimator before the main CAT begins. A common choice is to administer a few
+random items scored with EAP, and then switch to ML estimation once the response pattern
+contains both correct and incorrect responses.
+
+```{r}
+res_pre <- mirtCAT(mo = mo, local_pattern = pat, criteria = 'MI', method = 'ML',
+                   preCAT = list(min_items = 2, max_items = 5, criteria = 'random',
+                                 method = 'EAP', response_variance = TRUE),
+                   design = list(min_SEM = 0.4))
+print(res_pre)
+head(res_pre$items_answered)
+```
+
+With `response_variance = TRUE` the pre-CAT block terminates as soon as there is variability
+in the responses (but only after `min_items` items, and never after more than `max_items`).
+
+## Under the hood: stepping through a CAT
+
+To understand (or debug) a design it is often useful to run a session manually. Passing
+`design_elements = TRUE` returns the internal `person`, `test`, and `design` objects instead
+of running the session. These can then be passed to
+
+- `computeCriteria()`: the selection criterion evaluated for every item (larger is always
+  better; minimization criteria such as MEPV are negated),
+- `findNextItem()`: the next item to administer,
+- `updateDesign()`: add a response to the session and update the ability estimate.
+
+```{r}
+CATdesign <- mirtCAT(mo = mo, criteria = 'MI', start_item = 'MI',
+                     design_elements = TRUE)
+crit <- computeCriteria(CATdesign, criteria = 'MI')
+head(round(crit, 3))
+(item <- findNextItem(CATdesign))
+which.max(crit)
+```
+
+Suppose this item is answered correctly. `updateDesign()` records the response (coded from
+0 to K-1) and re-estimates $\theta$.
+
+```{r}
+CATdesign <- updateDesign(CATdesign, new_item = item, new_response = 1)
+extract.mirtCAT(CATdesign$person, 'thetas')
+findNextItem(CATdesign)
+```
+
+The `all_index = TRUE` input returns all candidate items ordered from best to worst, and the
+`criteria` input can be used to see what an alternative criterion would choose at the same
+point in the session.
+
+```{r}
+head(findNextItem(CATdesign, all_index = TRUE))
+findNextItem(CATdesign, criteria = 'MEPV')
+```
+
+Continuing the process, the history of the session is stored in the `person` object
+(`items_answered` is padded with `NA`s for the items not yet administered).
+
+```{r}
+CATdesign <- updateDesign(CATdesign, new_item = findNextItem(CATdesign),
+                          new_response = 0)
+na.omit(extract.mirtCAT(CATdesign$person, 'items_answered'))
+extract.mirtCAT(CATdesign$person, 'thetas_history')
+extract.mirtCAT(CATdesign$person, 'thetas_SE_history')
+```
+
+This manual interface is also useful when the CAT engine should be embedded in some other
+software, where `mirtCAT` only needs to report the next item and the current estimates. The
+same functions are used inside the `customNextItem()` functions described in the
+*Customizing the CAT algorithm* tutorial.
+
+## Polytomous items
+
+Nothing changes for polytomous models other than the model object itself. Below a graded
+response model bank is defined from population parameters (note that the intercepts must be
+decreasing), and administered using MEPV with EAP scoring.
+
+```{r}
+set.seed(2)
+nitems_gr <- 20
+d <- t(apply(matrix(rnorm(nitems_gr * 3), nitems_gr), 1, sort, decreasing = TRUE))
+gpars <- data.frame(a1 = rlnorm(nitems_gr, .2, .3), d1 = d[,1] + 1,
+                    d2 = d[,2], d3 = d[,3] - 1)
+mo_gr <- generate.mirt_object(gpars, itemtype = 'graded')
+pat_gr <- generate_pattern(mo_gr, Theta = -0.5)
+pat_gr[1:10]
+
+res_gr <- mirtCAT(mo = mo_gr, local_pattern = pat_gr, criteria = 'MEPV',
+                  start_item = 'MI', method = 'EAP', design = list(min_SEM = 0.4))
+print(res_gr)
+```
