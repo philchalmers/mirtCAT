@@ -277,7 +277,7 @@ sufficient response variability is present. Default is 'MAP'</p></dd>
   <code>'APrule'</code>, <code>'EPrule'</code>, and <code>'WPrule'</code>, respectively.</p>
 <p>Applicable to both unidimensional and multidimensional tests are the
   <code>'KL'</code> and <code>'KLn'</code> for point-wise Kullback-Leibler divergence and
-  point-wise Kullback-Leibler with a decreasing delta value (<code>delta*sqrt(n)</code>,
+  point-wise Kullback-Leibler with a decreasing delta value (<code>delta/sqrt(n)</code>,
   where <code>n</code> is the number of items previous answered), respectively.
   The <code>delta</code> criteria is defined in the <code>design</code> object</p>
 <p>Non-adaptive methods applicable even when no <code>mo</code> object is passed
@@ -475,7 +475,10 @@ were to use the <code>good_dog</code> function then <code>df</code> should be de
   <dt><code>sprt_upper</code></dt>
 <dd><p>a numeric vector indicating upper cut-off value(s) for classification
     above or below some prior threshold using the sequential probability ratio test.
-    Default does not use the classification scheme</p></dd>
+    Default does not use the classification scheme. For multidimensional tests <code>sprt_lower</code>
+    and <code>sprt_upper</code> define the two hypothesized points in the latent trait space
+    (each of length 1, which is recycled, or of length <code>nfact</code>), and a single
+    classification decision is made</p></dd>
 
 
   <dt><code>sprt_alpha</code></dt>
@@ -505,7 +508,8 @@ were to use the <code>good_dog</code> function then <code>df</code> should be de
     control method will be implemented. In this method, an item is administered only if it
     passes a probability simulation experiment; otherwise, it is removed from the item pool.
     Values closer to 1 are more likely to appear in the test, while value closer to 0 are more
-    likely to be randomly discarded.</p></dd>
+    likely to be randomly discarded. If all of the remaining items in the pool have been discarded
+    then the discarded items are considered again so that the session can continue.</p></dd>
 
 
   <dt><code>constraints</code></dt>
@@ -872,7 +876,9 @@ were to use the <code>good_dog</code> function then <code>df</code> should be de
 
     <dt><code>max_items</code></dt>
 <dd><p>max number of items to administer before the CAT session begins.
-      An input greater than 0 is required to run the preCAT stage</p></dd>
+      An input greater than 0 is required to run the preCAT stage. Note that the <code>min_items</code>
+      and <code>max_items</code> elements in <code>design</code> refer to the CAT stage only, and are therefore
+      counted in addition to the items administered in the preCAT stage</p></dd>
 
 
     <dt><code>criteria</code></dt>

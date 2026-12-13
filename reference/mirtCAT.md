@@ -266,7 +266,7 @@ plot(
   Applicable to both unidimensional and multidimensional tests are the
   `'KL'` and `'KLn'` for point-wise Kullback-Leibler divergence and
   point-wise Kullback-Leibler with a decreasing delta value
-  (`delta*sqrt(n)`, where `n` is the number of items previous answered),
+  (`delta/sqrt(n)`, where `n` is the number of items previous answered),
   respectively. The `delta` criteria is defined in the `design` object
 
   Non-adaptive methods applicable even when no `mo` object is passed
@@ -500,7 +500,10 @@ plot(
   :   a numeric vector indicating upper cut-off value(s) for
       classification above or below some prior threshold using the
       sequential probability ratio test. Default does not use the
-      classification scheme
+      classification scheme. For multidimensional tests `sprt_lower` and
+      `sprt_upper` define the two hypothesized points in the latent
+      trait space (each of length 1, which is recycled, or of length
+      `nfact`), and a single classification decision is made
 
   `sprt_alpha`
 
@@ -535,7 +538,9 @@ plot(
       probability simulation experiment; otherwise, it is removed from
       the item pool. Values closer to 1 are more likely to appear in the
       test, while value closer to 0 are more likely to be randomly
-      discarded.
+      discarded. If all of the remaining items in the pool have been
+      discarded then the discarded items are considered again so that
+      the session can continue.
 
   `constraints`
 
@@ -975,7 +980,10 @@ plot(
   `max_items`
 
   :   max number of items to administer before the CAT session begins.
-      An input greater than 0 is required to run the preCAT stage
+      An input greater than 0 is required to run the preCAT stage. Note
+      that the `min_items` and `max_items` elements in `design` refer to
+      the CAT stage only, and are therefore counted in addition to the
+      items administered in the preCAT stage
 
   `criteria`
 
