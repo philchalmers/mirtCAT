@@ -23,7 +23,7 @@ object may be omitted."></head><body>
 
     <a class="navbar-brand me-2" href="../index.html">mirtCAT</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.14.4</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.15</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -495,8 +495,20 @@ were to use the <code>good_dog</code> function then <code>df</code> should be de
     above or below some prior threshold using the sequential probability ratio test.
     Default does not use the classification scheme. For multidimensional tests <code>sprt_lower</code>
     and <code>sprt_upper</code> define the two hypothesized points in the latent trait space
-    (each of length 1, which is recycled, or of length <code>nfact</code>), and a single
-    classification decision is made</p></dd>
+    (each of length 1, which is recycled, or of length <code>nfact</code>), and the type of
+    decision(s) made is controlled by <code>sprt_type</code></p></dd>
+
+
+  <dt><code>sprt_type</code></dt>
+<dd><p>a character string indicating how the SPRT classification
+    is applied to multidimensional tests. The default, <code>'composite'</code>, makes one
+    whole-test decision by comparing the likelihood at the two hypothesized points
+    defined by <code>sprt_lower</code> and <code>sprt_upper</code>. Using <code>'dimension'</code> instead
+    performs a separate SPRT for each dimension, where only the respective dimension is
+    set to its <code>sprt_lower</code> and <code>sprt_upper</code> values while the remaining
+    dimensions are fixed at their current estimates. Decisions for each dimension are
+    retained once made, and the session terminates once a decision has been made for
+    all dimensions. Has no effect for unidimensional tests</p></dd>
 
 
   <dt><code>sprt_alpha</code></dt>
@@ -543,7 +555,9 @@ were to use the <code>good_dog</code> function then <code>df</code> should be de
          <dt><code>excluded</code></dt>
 <dd><p>items which should not actually appear in the session
            (useful when re-testing participants who have already seen some of the items).
-           Only one vector of <code>excluded</code> elements can be supplied</p></dd>
+           Only one vector of <code>excluded</code> elements can be supplied. A numeric
+           <code>start_item</code> may not be an excluded item, though when the default
+           <code>start_item = 1</code> is excluded the first non-excluded item is used instead</p></dd>
 
          <dt><code>independent</code></dt>
 <dd><p>declaring which items should never appear in the same CAT session.

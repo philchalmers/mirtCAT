@@ -37,6 +37,12 @@
   or `sprt_upper`, or inputs whose length is not 1 or the number of
   factors, now throws an informative error
 
+- New `design$sprt_type` input for multidimensional SPRT classification.
+  The default, `'composite'`, makes one whole-test decision, while
+  `'dimension'` performs a separate SPRT for each dimension (varying
+  only that dimension, with the others fixed at their current estimates)
+  and terminates once every dimension has been classified
+
 - Items discarded by the Sympson-Hetter exposure control
   (`design$exposure` values between 0 and 1) are now considered again
   once all other items in the pool have been discarded

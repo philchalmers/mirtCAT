@@ -13,7 +13,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">mirtCAT</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.14.4</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.15</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -73,6 +73,7 @@
 <li><p><code>criteria = 'KLn'</code>, <code>'IKLn'</code>, and <code>'IKLPn'</code> now use the decreasing interval <code>KL_delta / sqrt(n)</code> (Chang and Ying, 1996), as documented. Previously the interval was multiplied by <code>sqrt(n)</code>, and therefore increased as more items were administered</p></li>
 <li><p><code><a href="../reference/findNextItem.html">findNextItem()</a></code> with an <code>objective</code> input now returns the unadministered item in the <code>lp()</code> solution with the largest objective value. Excluded and otherwise invalid items are now also constrained out of the <code>lp()</code> solution</p></li>
 <li><p>SPRT classification (<code>sprt_lower</code>/<code>sprt_upper</code>) now supports multidimensional tests, where the inputs define two hypothesized points in the latent trait space. Supplying only one of <code>sprt_lower</code> or <code>sprt_upper</code>, or inputs whose length is not 1 or the number of factors, now throws an informative error</p></li>
+<li><p>New <code>design$sprt_type</code> input for multidimensional SPRT classification. The default, <code>'composite'</code>, makes one whole-test decision, while <code>'dimension'</code> performs a separate SPRT for each dimension (varying only that dimension, with the others fixed at their current estimates) and terminates once every dimension has been classified</p></li>
 <li><p>Items discarded by the Sympson-Hetter exposure control (<code>design$exposure</code> values between 0 and 1) are now considered again once all other items in the pool have been discarded</p></li>
 <li><p><code>design$constraints$excluded</code> may now be supplied as a double vector (e.g., <code>c(1, 2)</code>), and <code>max_items</code> is reduced by the number of excluded items so that sessions no longer terminate with ‘Ran out of items to administer’</p></li>
 <li><p><code>design</code> elements (e.g., <code>customNextItem</code>, <code>customStop</code>, <code>max_items</code>) passed directly to <code><a href="../reference/mirtCAT.html">mirtCAT()</a></code> rather than within <code>design = list(...)</code> now throw an informative error instead of being silently ignored (<a href="https://github.com/philchalmers/mirtCAT/issues/59" class="external-link">#59</a>)</p></li>

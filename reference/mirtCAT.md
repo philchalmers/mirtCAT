@@ -503,7 +503,22 @@ plot(
       classification scheme. For multidimensional tests `sprt_lower` and
       `sprt_upper` define the two hypothesized points in the latent
       trait space (each of length 1, which is recycled, or of length
-      `nfact`), and a single classification decision is made
+      `nfact`), and the type of decision(s) made is controlled by
+      `sprt_type`
+
+  `sprt_type`
+
+  :   a character string indicating how the SPRT classification is
+      applied to multidimensional tests. The default, `'composite'`,
+      makes one whole-test decision by comparing the likelihood at the
+      two hypothesized points defined by `sprt_lower` and `sprt_upper`.
+      Using `'dimension'` instead performs a separate SPRT for each
+      dimension, where only the respective dimension is set to its
+      `sprt_lower` and `sprt_upper` values while the remaining
+      dimensions are fixed at their current estimates. Decisions for
+      each dimension are retained once made, and the session terminates
+      once a decision has been made for all dimensions. Has no effect
+      for unidimensional tests
 
   `sprt_alpha`
 
@@ -561,7 +576,10 @@ plot(
 
       :   items which should not actually appear in the session (useful
           when re-testing participants who have already seen some of the
-          items). Only one vector of `excluded` elements can be supplied
+          items). Only one vector of `excluded` elements can be
+          supplied. A numeric `start_item` may not be an excluded item,
+          though when the default `start_item = 1` is excluded the first
+          non-excluded item is used instead
 
       `independent`
 
