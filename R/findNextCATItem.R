@@ -268,6 +268,10 @@ findNextCATItem <- function(person, test, design, subset = NULL, start = TRUE,
         if(length(which_not_answered) == 1L) item <- which_not_answered
         else item <- sample(which_not_answered, 1L)
         if(design@use_content){
+            if(sum(!is.na(person$responses)) > 0){
+                tmp <- table(design@content[!is.na(person$responses)])
+                design@content_prop_empirical <- as.numeric(tmp/sum(tmp))
+            }
             dif <- design@content_prop - design@content_prop_empirical
             tmp <- names(dif)[which.max(dif)]
             if(length(tmp) > 1L) tmp <- tmp[sample(1L:length(tmp), 1L)]
