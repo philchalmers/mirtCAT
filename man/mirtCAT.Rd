@@ -356,8 +356,18 @@ were to use the \code{good_dog} function then \code{df} should be defined as som
     above or below some prior threshold using the sequential probability ratio test.
     Default does not use the classification scheme. For multidimensional tests \code{sprt_lower}
     and \code{sprt_upper} define the two hypothesized points in the latent trait space
-    (each of length 1, which is recycled, or of length \code{nfact}), and a single
-    classification decision is made}
+    (each of length 1, which is recycled, or of length \code{nfact}), and the type of
+    decision(s) made is controlled by \code{sprt_type}}
+
+  \item{\code{sprt_type}}{a character string indicating how the SPRT classification
+    is applied to multidimensional tests. The default, \code{'composite'}, makes one
+    whole-test decision by comparing the likelihood at the two hypothesized points
+    defined by \code{sprt_lower} and \code{sprt_upper}. Using \code{'dimension'} instead
+    performs a separate SPRT for each dimension, where only the respective dimension is
+    set to its \code{sprt_lower} and \code{sprt_upper} values while the remaining
+    dimensions are fixed at their current estimates. Decisions for each dimension are
+    retained once made, and the session terminates once a decision has been made for
+    all dimensions. Has no effect for unidimensional tests}
   
   \item{\code{sprt_alpha}}{a numeric vector indicating the lower-bound error rate 
     to use for SPRT. Default is .05}

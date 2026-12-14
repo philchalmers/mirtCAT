@@ -11,6 +11,7 @@ Design <- setClass(Class = "Design",
                              sprt_lower = 'numeric',
                              sprt_upper = 'numeric',
                              sprt_ab = 'numeric',
+                             sprt_type = 'character',
                              delta_thetas = 'numeric',
                              min_SEM = 'numeric',
                              met_SEM = 'logical',
@@ -145,6 +146,7 @@ setMethod("initialize", signature(.Object = "Design"),
               .Object@allow_constrain_breaks <- FALSE
               .Object@sprt_alpha <- .05
               .Object@sprt_beta <- .05
+              .Object@sprt_type <- 'composite'
               .Object@has.customStop <- FALSE
               .Object@customStop_only <- FALSE
               if(length(design)){
@@ -198,6 +200,12 @@ setMethod("initialize", signature(.Object = "Design"),
                       .Object@sprt_alpha <- design$sprt_alpha
                   if(!is.null(design$sprt_beta))
                       .Object@sprt_beta <- design$sprt_beta
+                  if(!is.null(design$sprt_type)){
+                      if(length(design$sprt_type) != 1L || 
+                         !(design$sprt_type %in% c('composite', 'dimension')))
+                          stop('sprt_type must be either \'composite\' or \'dimension\'', call.=FALSE)
+                      .Object@sprt_type <- design$sprt_type
+                  }
                   if(!is.null(design$constr_fun))
                       .Object@constr_fun <- design$constr_fun
                   if(!is.null(design$max_time))
@@ -335,22 +343,53 @@ setMethod("Update.stop_now", signature(.Object = "Design"),
                       diff[is.na(diff)] <- Inf
                       if(.Object@classify_type != 'none'){
                           if(.Object@classify_type == 'SPRT'){
-                              # hypothesized points in the (possibly multidimensional) theta space
-                              LL0 <- personLogLik(person=person, test=test, 
-                                                  Theta=matrix(.Object@sprt_lower, 1L, test@nfact),
-                                                  not_scored=.Object@items_not_scored)
-                              LL1 <- personLogLik(person=person, test=test, 
-                                                  Theta=matrix(.Object@sprt_upper, 1L, test@nfact),
-                                                  not_scored=.Object@items_not_scored)
-                              LL_diff <- LL1 - LL0
-                              if(.Object@stage > 1L &&
-                                 (LL_diff < .Object@sprt_ab[1L] || LL_diff > .Object@sprt_ab[2L])){
-                                  .Object@stop_now <- TRUE
-                                  .Object@met_classify <- TRUE
-                                  decision <- ifelse(LL_diff < .Object@sprt_ab[1L], 'below cutoff', 'no decision')
-                                  decision <- ifelse(LL_diff > .Object@sprt_ab[2L], 'above cutoff', decision)
+                              if(.Object@sprt_type == 'dimension' && test@nfact > 1L){
+                                  # separate SPRT for each dimension, varying only that dimension
+                                  # while the remaining dimensions are fixed at their current
+                                  # estimates. Decisions are retained once made
+                                  lower <- rep_len(.Object@sprt_lower, test@nfact)
+                                  upper <- rep_len(.Object@sprt_upper, test@nfact)
+                                  decision <- person$classify_decision
+                                  for(d in which(!.Object@met_classify)){
+                                      Theta0 <- Theta1 <- matrix(person$thetas, 1L, test@nfact)
+                                      Theta0[1L, d] <- lower[d]
+                                      Theta1[1L, d] <- upper[d]
+                                      LL_diff <- 
+                                          personLogLik(person=person, test=test, Theta=Theta1,
+                                                       not_scored=.Object@items_not_scored) - 
+                                          personLogLik(person=person, test=test, Theta=Theta0,
+                                                       not_scored=.Object@items_not_scored)
+                                      if(.Object@stage > 1L && LL_diff < .Object@sprt_ab[1L]){
+                                          .Object@met_classify[d] <- TRUE
+                                          decision[d] <- 'below cutoff'
+                                      } else if(.Object@stage > 1L && LL_diff > .Object@sprt_ab[2L]){
+                                          .Object@met_classify[d] <- TRUE
+                                          decision[d] <- 'above cutoff'
+                                      }
+                                  }
                                   person$classify_decision <- decision
-                                  person$terminated_early <- TRUE
+                                  if(all(.Object@met_classify)){
+                                      .Object@stop_now <- TRUE
+                                      person$terminated_early <- TRUE
+                                  }
+                              } else {
+                                  # hypothesized points in the (possibly multidimensional) theta space
+                                  LL0 <- personLogLik(person=person, test=test, 
+                                                      Theta=matrix(.Object@sprt_lower, 1L, test@nfact),
+                                                      not_scored=.Object@items_not_scored)
+                                  LL1 <- personLogLik(person=person, test=test, 
+                                                      Theta=matrix(.Object@sprt_upper, 1L, test@nfact),
+                                                      not_scored=.Object@items_not_scored)
+                                  LL_diff <- LL1 - LL0
+                                  if(.Object@stage > 1L &&
+                                     (LL_diff < .Object@sprt_ab[1L] || LL_diff > .Object@sprt_ab[2L])){
+                                      .Object@stop_now <- TRUE
+                                      .Object@met_classify <- TRUE
+                                      decision <- ifelse(LL_diff < .Object@sprt_ab[1L], 'below cutoff', 'no decision')
+                                      decision <- ifelse(LL_diff > .Object@sprt_ab[2L], 'above cutoff', decision)
+                                      person$classify_decision <- decision
+                                      person$terminated_early <- TRUE
+                                  }
                               }
                           } else if(.Object@classify_type == 'CI'){
                               z <- -abs(person$thetas - .Object@classify) / diff
