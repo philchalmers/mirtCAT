@@ -407,7 +407,9 @@ were to use the \code{good_dog} function then \code{df} should be defined as som
            future CATs. Only one vector of \code{not_scored} elements can be supplied}
          \item{\code{excluded}}{items which should not actually appear in the session 
            (useful when re-testing participants who have already seen some of the items). 
-           Only one vector of \code{excluded} elements can be supplied}
+           Only one vector of \code{excluded} elements can be supplied. A numeric 
+           \code{start_item} may not be an excluded item, though when the default
+           \code{start_item = 1} is excluded the first non-excluded item is used instead}
          \item{\code{independent}}{declaring which items should never appear in the same CAT session.
            Use this if, for example, item 1 and item 10 have very similar questions 
            types and therefore should not appear within the same session}

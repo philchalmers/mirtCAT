@@ -251,6 +251,18 @@ setMethod("initialize", signature(.Object = "Design"),
                       # excluded items can never be administered, so the bank is smaller
                       .Object@max_items <- min(.Object@max_items,
                                                nitems - length(unique(.Object@excluded)))
+                      # a numeric start_item can not be an excluded item. The default
+                      # (start_item = 1) moves to the first item that is not excluded
+                      is_excluded <- !is.nan(start_item) & start_item %in% .Object@excluded
+                      if(any(is_excluded)){
+                          if(!all(start_item[is_excluded] == 1L))
+                              stop('start_item can not be an item in constraints$excluded',
+                                   call.=FALSE)
+                          available <- setdiff(seq_len(nitems), .Object@excluded)
+                          if(!length(available))
+                              stop('All items have been excluded', call.=FALSE)
+                          .Object@start_item[is_excluded] <- as.integer(min(available))
+                      }
                   }
                   if(!is.null(design$constraints)){
                       if(any(names(design$constraints) == 'not_scored')){
