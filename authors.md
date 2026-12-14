@@ -11,7 +11,7 @@
 ## Citation
 
 Source:
-[`inst/CITATION`](https://github.com/philchalmers/mirtCAT/blob/main/inst/CITATION)
+[`inst/CITATION`](https://github.com/philchalmers/mirtCAT/blob/v1.15/inst/CITATION)
 
 R. Philip Chalmers (2016). Generating Adaptive and Non-Adaptive Test
 Interfaces for Multidimensional Item Response Theory Applications.
