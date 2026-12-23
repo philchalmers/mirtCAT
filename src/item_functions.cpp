@@ -347,13 +347,63 @@ void I_nominal(arma::mat &info_mat, const S4 &item,
 void I_comp(arma::mat &info_mat, const S4 &item, 
 	const vector<double> &par, const vector<double> &Theta, const int &nfact)
 {
-	Rprintf("Information for partcomp models not implemented yet\n");
+    // P = g + (u - g) * prod_j P_j, where P_j = 1 / (1 + exp(-(a_j * theta_j + d_j)))
+    const double gtmp = par[nfact*2];
+    const double utmp = par[nfact*2 + 1];
+    const double g = antilogit(&gtmp);
+    const double u = antilogit(&utmp);
+    vector<double> dlog(nfact);
+    double Pstar = 1.0;
+    for(int j = 0; j < nfact; ++j){
+        double z = par[j] * Theta[j] + par[j+nfact];
+        if(z > ABS_MAX_Z) z = ABS_MAX_Z;
+        else if(z < -ABS_MAX_Z) z = -ABS_MAX_Z;
+        const double Pj = 1.0 / (1.0 + exp(-z));
+        Pstar *= Pj;
+        dlog[j] = par[j] * (1.0 - Pj);
+    }
+    const double P = g + (u - g) * Pstar;
+    const double PQ = P * (1.0 - P);
+    if(PQ <= 0.0) return;
+    const double con = (u - g) * Pstar;
+    for(int i = 0; i < nfact; ++i)
+        for(int j = 0; j < nfact; ++j)
+            info_mat(i,j) = con * dlog[i] * con * dlog[j] / PQ;
 }
 
 void I_nested(arma::mat &info_mat, const S4 &item, 
 	const vector<double> &par, const vector<double> &Theta, const int &nfact)
 {
-	Rprintf("Information for nested-logit models not implemented yet.\nUse nominal model instead.\n");
+    // P(correct) = Pd and P(distractor k) = (1 - Pd) * Pn_k, where Pd is the dichotomous
+    // model and Pn_k the nominal model for the distractors (unit slopes on each trait)
+    const int ndist = as<int>(item.slot("ncat")) - 1;
+    vector<double> a(nfact), npar(nfact + 2*ndist, 1.0);
+    for(int i = 0; i < nfact; ++i) a[i] = par[i];
+    for(int i = 0; i < 2*ndist; ++i) npar[i + nfact] = par[i + nfact + 3];
+    const double d = par[nfact];
+    const double g = antilogit(&par[nfact+1]);
+    const double u = antilogit(&par[nfact+2]);
+    double P = 0.0, Ps = 0.0;
+    itemTrace(P, Ps, a, &d, Theta, nfact, &g, &u);
+    const double Q = 1.0 - P;
+    if(P <= 0.0 || Q <= 0.0) return;
+    const double con = (u - g) * Ps * (1.0 - Ps);
+    vector<double> Pn(ndist);
+    P_nominal(Pn, npar, Theta, nfact, ndist, 0, 0);
+    double mean_ak = 0.0;
+    for(int k = 0; k < ndist; ++k) mean_ak += npar[k + nfact] * Pn[k];
+    for(int i = 0; i < nfact; ++i){
+        for(int j = 0; j < nfact; ++j){
+            const double dPi = con * a[i], dPj = con * a[j];
+            double info = dPi * dPj / P;
+            for(int k = 0; k < ndist; ++k){
+                if(Pn[k] <= 0.0) continue;
+                const double dn = Q * (npar[k + nfact] - mean_ak);
+                info += Pn[k] * (dn - dPi) * (dn - dPj) / Q;
+            }
+            info_mat(i,j) = info;
+        }
+    }
 }
 
 arma::mat Info(const S4 &item, const vector<double> &Theta){
