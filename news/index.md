@@ -2,6 +2,8 @@
 
 ## mirtCAT 1.15
 
+CRAN release: 2026-12-14
+
 - The default GUI has a refreshed look: a header bar, card-style panels,
   a full-width primary `Next` button, response options rendered as
   selectable rows, timers shown as badges, styled validation messages,
