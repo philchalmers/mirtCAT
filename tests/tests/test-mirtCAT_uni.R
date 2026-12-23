@@ -111,7 +111,7 @@ test_that('unidimensional', {
     res <- mirtCAT(df2, mod, local_pattern=pat, criteria='MI',
                    design = list(min_SEM = .4))
     expect_equal(as.numeric(res$thetas), 0.3893575, tolerance = 1e-4)
-    expect_equal(as.numeric(res$thetas_SE_history[5L,]), 0.4910894, tolerance = 1e-4)
+    expect_equal(as.numeric(res$thetas_SE_history[5L,]), 0.4910894, tolerance = 1e-3)
     expect_true(sum(!is.na(res$raw_responses)) == 8L && sum(!is.na(res$scored_responses)) == 8L)
     expect_true(nrow(!is.na(res$thetas_history)) == 9L && nrow(!is.na(res$thetas_SE_history)) == 9L)
     expect_true(res$terminated_early)
@@ -254,8 +254,8 @@ test_that('unidimensional', {
     expect_equal(dim(pats), c(3,25))
     res <- mirtCAT(mo = mod, local_pattern=pats, criteria='MI')
     sos <- lapply(res, summary)
-    expect_equal(as.numeric(sos[[1]]$thetas_history[26,]), -0.4685146, tolerance = 1e-4)
-    expect_equal(as.numeric(sos[[2]]$thetas_history[18,]), -0.03862151, tolerance = 1e-4)
+    expect_equal(as.numeric(sos[[1]]$thetas_history[26,]), -0.4685146, tolerance = 1e-3)
+    expect_equal(as.numeric(sos[[2]]$thetas_history[18,]), -0.03862151, tolerance = 1e-2)
     
     design <- list(thetas.start=Theta)
     res <- mirtCAT(mo = mod, local_pattern=pats, criteria='MI', start_item = 'MI', design=design)

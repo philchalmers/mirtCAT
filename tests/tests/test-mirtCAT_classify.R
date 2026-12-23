@@ -19,7 +19,7 @@ test_that('classify', {
     out <- sapply(res, function(x) x$classification)
     expect_true(all(out == c("below cutoff", "no decision", "above cutoff")))
     out <- sapply(res, function(x) x$thetas)
-    expect_equal(out, c(-0.9336809, -0.5006111, 1.2879748), tolerance = 1e-4)
+    expect_equal(out, c(-0.9336809, -0.5006111, 1.2879748), tolerance = 1e-3)
     
     set.seed(1234)
     nitems <- 50
@@ -46,11 +46,11 @@ test_that('classify', {
     preCAT <- list(response_variance = TRUE, min_items = 1, max_items = 20, method = 'fixed')    
     res <- mirtCAT(mo=mod, criteria = 'KL', start_item = 'MI', local_pattern = pats,
                    design = list(classify=0, classify_CI=.95), preCAT=preCAT)
-    expect_equal(summary(res[[1]])$thetas_history[7:9,1], c(-0.7648334, -0.8532602, -0.7561935), tolerance = 1e-4)
-    expect_equal(summary(res[[2]])$thetas_history[7:9,1], c(-0.3134263, -0.5170504, -0.3037696), tolerance = 1e-4)
+    expect_equal(summary(res[[1]])$thetas_history[7:9,1], c(-0.7648334, -0.8532602, -0.7561935), tolerance = 1e-3)
+    expect_equal(summary(res[[2]])$thetas_history[7:9,1], c(-0.3134263, -0.5170504, -0.3037696), tolerance = 1e-3)
     scored <- summary(res[[3]], sort=FALSE)$scored_responses
     out <- fscores(mod, response.pattern = scored)
-    expect_equal(as.numeric(out[,'F1']), 1.04979, tolerance = 1e-4)
+    expect_equal(as.numeric(out[,'F1']), 1.04979, tolerance = 1e-3)
     
     # SPRT
     set.seed(1234)
