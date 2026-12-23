@@ -127,22 +127,24 @@ generate.mirt_object <- function(parameters, itemtype, latent_means = NULL,
         model[i] <- paste0('F', i, ' = 1-', ncol(dat))
     model <- mirt.model(paste0(model, collapse = '\n'))
     sv <- mirt(dat, model, itemtype=itemtype, key=key, technical=list(customK=K), pars='values')
+    # column is called 'parname' in newer versions of mirt, and 'name' in older versions
+    parname <- if('parname' %in% colnames(sv)) sv$parname else sv$name
     for(i in seq_len(nitems)){
         pick <- parameters[i, !is.na(parameters[i,]), drop=FALSE]
         nms <- colnames(pick)
         wch <- which(sv$item == dnames[i])
         for(j in seq_len(ncol(pick))){
-            wch2 <- which(sv[wch, ]$name == nms[j])
+            wch2 <- which(parname[wch] == nms[j])
             sv[wch[wch2], ]$value <- pick[,j]
         }
     }
     if(!is.null(latent_means))
-        sv$value[sv$item == 'GROUP' & grepl('MEAN', sv$name)] <- as.numeric(latent_means)
+        sv$value[sv$item == 'GROUP' & grepl('MEAN', parname)] <- as.numeric(latent_means)
     if(!is.null(latent_covariance)){
         if(!is.matrix(latent_covariance))
             stop('latent_covariance input must be a matrix', call.=FALSE)
         vals <- latent_covariance[lower.tri(latent_covariance, TRUE)]
-        sv$value[sv$item == 'GROUP' & grepl('COV', sv$name)] <- vals
+        sv$value[sv$item == 'GROUP' & grepl('COV', parname)] <- vals
     }
     dat <- t(t(dat) + min_category)
     ret <- mirt(dat, model, itemtype=itemtype, technical=list(customK=K, warn=FALSE, message=FALSE), 
