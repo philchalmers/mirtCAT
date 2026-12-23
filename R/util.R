@@ -369,6 +369,53 @@ updateThetas <- function(design, person, test){
     invisible()
 }
 
+# items that can not be administered because an item from the same 'independent' set
+# has already been administered. Constraints are ignored for customNextItem() functions
+enemyItems <- function(person, design){
+    if(!length(design@constraints) || design@criteria == 'custom') return(integer(0L))
+    administered <- as.integer(na.omit(person$items_answered))
+    sets <- design@constraints[names(design@constraints) == 'independent']
+    sets <- sets[vapply(sets, function(x) any(x %in% administered), logical(1L))]
+    as.integer(setdiff(unlist(sets), administered))
+}
+
+# logical vector indicating which items can still be administered
+availableItems <- function(person, design){
+    ret <- person$valid_item
+    ret[as.integer(na.omit(person$items_answered))] <- FALSE
+    ret[design@excluded] <- FALSE
+    ret[enemyItems(person=person, design=design)] <- FALSE
+    ret
+}
+
+# next available item in an ordered set following the last administered item. Returns NA
+# if the item is not in the set or nothing remains after it
+nextOrdered <- function(set, last, available){
+    loc <- match(last, set)
+    if(is.na(loc)) return(NA_integer_)
+    rest <- set[seq_along(set) > loc]
+    rest <- rest[available[rest]]
+    if(length(rest)) as.integer(rest[1L]) else NA_integer_
+}
+
+# modify the selected item to respect the (un)ordered sets. Note that unordered sets are
+# stored as 'ordered' after being shuffled
+constrainItem <- function(item, person, design){
+    sets <- design@constraints[names(design@constraints) == 'ordered']
+    if(!length(sets)) return(item)
+    available <- availableItems(person=person, design=design)
+    # continue the current set
+    last <- last_item(person$items_answered)
+    for(set in sets){
+        nxt <- nextOrdered(set, last=last, available=available)
+        if(!is.na(nxt)) return(nxt)
+    }
+    # start a new set from its first available item
+    for(set in sets)
+        if(item %in% set) return(as.integer(set[available[set]][1L]))
+    item
+}
+
 deepCopyPerson <- function(ref){
     copy <- ref$copy()
     copy

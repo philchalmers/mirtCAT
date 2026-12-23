@@ -214,6 +214,7 @@ findNextCATItem <- function(person, test, design, subset = NULL, start = TRUE,
     if(all(is.na(person$responses)) && start)
         return(design@start_item)
     lastitem <- sum(!is.na(person$items_answered))
+    person$valid_item[enemyItems(person=person, design=design)] <- FALSE
     not_answered <- is.na(person$raw_responses)
     not_answered[!person$valid_item] <- FALSE
     not_answered[design@excluded] <- FALSE
@@ -282,7 +283,7 @@ findNextCATItem <- function(person, test, design, subset = NULL, start = TRUE,
                 item <- which_not_answered[cpick == tmp]
             #otherwise 0, item does not change
         }
-        return(as.integer(item))
+        return(as.integer(constrainItem(item, person=person, design=design)))
     } else if(criteria == 'custom'){
         tmp <- try(design@customNextItem(person=person, design=design, test=test), TRUE)
         if(is(tmp, 'try-error'))
@@ -399,30 +400,7 @@ findNextCATItem <- function(person, test, design, subset = NULL, start = TRUE,
             }
         }
     } else item <- index[which.max(crit)][1L]
-    if(length(design@constraints)){
-        pick <- sapply(design@constraints, function(x, item){
-            any(item == x)
-        }, item=item)
-        constr <- design@constraints[pick]
-        if(any(names(constr) == 'independent')){
-            pick2 <- sapply(constr, c)[, 1L]
-            person$valid_item[pick2[pick2 != item]] <- FALSE
-        } else if(any(names(constr) == 'ordered')){
-            item <- constr[[1L]][1L]
-        }
-        prev <- last_item(person$items_answered)
-        pick <- sapply(design@constraints, function(x, item){
-            any(item == x)
-        }, item=prev)
-        tmp <- design@constraints[pick]$ordered
-        constr <- design@constraints[pick]
-        if(any(names(constr) == 'ordered')){
-            if(any(prev == tmp)){
-                tmp2 <- which(tmp == prev) + 1L
-                if(tmp2 <= length(tmp)) item <- tmp[tmp2]
-            }
-        }
-    }
+    item <- constrainItem(item, person=person, design=design)
     return(as.integer(item))
 }
 

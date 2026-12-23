@@ -438,6 +438,7 @@ setMethod("Update.stop_now", signature(.Object = "Design"),
               }
               if(.Object@stage > 1L && nanswered >= .Object@max_items) 
                   .Object@stop_now <- TRUE
+              available <- availableItems(person=person, design=.Object)
               if(.Object@max_time <= sum(person$item_time)) .Object@stop_now <- TRUE
               # customStop as an additional stopping rule (default)
               if(.Object@has.customStop && !.Object@customStop_only &&
@@ -454,14 +455,15 @@ setMethod("Update.stop_now", signature(.Object = "Design"),
                   # only (un)ordered sets matter here; unordered sets are stored as 'ordered'
                   ordered_sets <- .Object@constraints[names(.Object@constraints) == 'ordered']
                   for(set in ordered_sets){
-                      if(any(set == last_item) && set[length(set)] != last_item)
+                      if(!is.na(nextOrdered(set, last=last_item, available=available)))
                           .Object@stop_now <- FALSE
                   }
               }
+              # nothing left to administer (e.g., due to excluded or independent items)
+              if(!any(available)) .Object@stop_now <- TRUE
               # customStop as the only stopping rule (stop regardless once the item bank is exhausted)
               if(.Object@has.customStop && .Object@customStop_only)
-                  .Object@stop_now <- callCustomStop(.Object, person=person, test=test) ||
-                      nanswered >= test@length - length(unique(.Object@excluded))
+                  .Object@stop_now <- callCustomStop(.Object, person=person, test=test) || !any(available)
               .Object
           }
 )
