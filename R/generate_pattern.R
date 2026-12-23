@@ -73,7 +73,7 @@ generate_pattern <- function(mo, Theta, df = NULL){
         }
         choices <- df[,grepl('Option', colnames(df))]
         item_answers <- df[,grepl('Answer', colnames(df))]
-        if(is.matrix(item_answers))
+        if(is.data.frame(item_answers) && ncol(item_answers) > 1L)
             stop('Only one correct answer is supported when drawing data', call.=FALSE)
     }
     ret <- character(nitems)

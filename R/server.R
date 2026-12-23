@@ -230,7 +230,7 @@ server <- function(input, output, session) {
                     if(.MCE[[sessionName]]$test@item_class[pick] != 'nestlogit'){
                         if(is.function(.MCE[[sessionName]]$test@AnswerFuns[[pick]])){
                             .MCE[[sessionName]]$person$responses[pick] <- as.integer(.MCE[[sessionName]]$test@AnswerFuns[[pick]](ip))
-                        } else if(!is.na(.MCE[[sessionName]]$test@item_answers[[pick]])){
+                        } else if(!all(is.na(.MCE[[sessionName]]$test@item_answers[[pick]]))){
                             if(nanswers > 1L)
                                 .MCE[[sessionName]]$person$responses[pick] <- as.integer(sum(ip %in% .MCE[[sessionName]]$test@item_answers[[pick]]))
                             else .MCE[[sessionName]]$person$responses[pick] <- as.integer(ip %in% .MCE[[sessionName]]$test@item_answers[[pick]])
