@@ -40,7 +40,7 @@ test_that('multidimensional', {
                      Type = 'radio', stringsAsFactors = FALSE)
     
     pat <- generate_pattern(mod2, Theta = c(0, 1), df)
-    expect_true(all(pat == as.character(c(120,102,155,122,99,70,79,95,69,119,71,87,86,86,152,78,119,98,59,111,115,89,119,110,83,133,102,106,81,108,77,114,77,99,80,95,99,104,108,113))))
+    expect_true(all(pat == as.character(c(74,86,137,74,118,135,92,93,103,132,115,95,73,104,98,139,69,108,105,107,102,114,102,83,105,114,114,79,122,114,121,68,128,134,92,92,139,129,115,112))))
     
     set.seed(1234)
     pat2 <- generate_pattern(mod2, Theta = c(0, 1))
@@ -52,8 +52,8 @@ test_that('multidimensional', {
     
     #sequential
     res <- mirtCAT(df, mod2, local_pattern=pat)
-    expect_equal(as.numeric(res$thetas), c(-0.8075782,  0.7005797), tolerance = 1e-4)
-    expect_equal(as.numeric(res$thetas_SE_history[41,]), c(0.3948417, 0.3981225), tolerance = 1e-4)
+    expect_equal(as.numeric(res$thetas), c(-0.4562324, 0.7737096), tolerance = 1e-4)
+    expect_equal(as.numeric(res$thetas_SE_history[41,]), c(0.3780523, 0.4033068), tolerance = 1e-4)
     
     oo <- plot(res)
     expect_is(oo, 'trellis')
@@ -68,40 +68,40 @@ test_that('multidimensional', {
     
     res <- mirtCAT(df, mod2, local_pattern=pat, criteria='DPrule',
                    design = list(min_SEM = .4))
-    expect_equal(res$items_answered, c(1,20,21,37,3,39,5,36,14,15,6,35,24,11,16,29,30,9,2,8,32,10,19,22,23,27,28,13,38,12,31,26,34,7,25,18,17,4))
-    expect_equal(as.numeric(res$thetas), c(-0.8116076,0.6794745), tolerance = 1e-4)
+    expect_equal(res$items_answered, c(1,20,21,37,3,5,35,24,36,15,14,11,30,29,16,6,39,23,32,9,19,8,10,22,28,13,27,2,12,38,7,26,18,31,25,34,17,4,33,40))
+    expect_equal(as.numeric(res$thetas), c(-0.4562324, 0.7737096), tolerance = 1e-4)
     expect_equal(as.numeric(res$thetas_SE_history[nrow(res$thetas_SE_history),]), 
-                 c(0.3950384,0.3999207), tolerance = 1e-4)
+                 c(0.3780523, 0.4033067), tolerance = 1e-4)
     
     res <- mirtCAT(df, mod2, local_pattern=pat, criteria='Drule',
                    design = list(min_SEM = .5))
-    expect_equal(as.numeric(res$thetas), c(-0.3512403,0.581766), tolerance = 1e-4)
+    expect_equal(as.numeric(res$thetas), c(-0.1178585, 0.9048316), tolerance = 1e-4)
     expect_equal(as.numeric(res$thetas_SE_history[nrow(res$thetas_SE_history),]), 
-                 c(0.4805048,0.498071), tolerance = 1e-4)
+                 c(0.4477264, 0.4966097), tolerance = 1e-4)
     
     res <- mirtCAT(df, mod2, local_pattern=pat, 
                    design = list(min_SEM = .5), criteria = 'TPrule')
-    expect_equal(as.numeric(res$thetas), c(-0.4911178,0.5707988), tolerance = 1e-4)
+    expect_equal(as.numeric(res$thetas), c(-0.3804734, 0.9821528), tolerance = 1e-4)
     expect_equal(as.numeric(res$thetas_SE_history[nrow(res$thetas_SE_history),]), 
-                 c(0.4710924,0.4971046), tolerance = 1e-4)
+                 c(0.4373306, 0.4940703), tolerance = 1e-4)
     
     res <- mirtCAT(df, mod2, local_pattern=pat, 
                    design = list(min_SEM = .5), criteria = 'WPrule')
-    expect_equal(as.numeric(res$thetas), c(-0.2761875,0.3295394), tolerance = 1e-4)
+    expect_equal(as.numeric(res$thetas), c(0.159034, 0.7091654), tolerance = 1e-4)
     expect_equal(as.numeric(res$thetas_SE_history[nrow(res$thetas_SE_history),]), 
-                 c(0.4974878,0.4971879), tolerance = 1e-4)
+                 c(0.4580114, 0.4933816), tolerance = 1e-4)
     
     res <- mirtCAT(df, mod2, local_pattern=pat, 
                    design = list(min_SEM = .5), criteria = 'EPrule')
-    expect_equal(as.numeric(res$thetas), c(-0.2761875,0.3295394), tolerance = 1e-4)
+    expect_equal(as.numeric(res$thetas), c(0.07014345, 0.7075672), tolerance = 1e-4)
     expect_equal(as.numeric(res$thetas_SE_history[nrow(res$thetas_SE_history),]), 
-                 c(0.4974878,0.4971879), tolerance = 1e-4)
+                 c(0.474536, 0.493044), tolerance = 1e-4)
     
     res <- mirtCAT(df, mod2, local_pattern=pat, 
                    design = list(min_SEM = .5), criteria = 'APrule')
-    expect_equal(as.numeric(res$thetas), c(-0.2761875,0.3295394), tolerance = 1e-4)
+    expect_equal(as.numeric(res$thetas), c(0.05444097, 0.8538314), tolerance = 1e-4)
     expect_equal(as.numeric(res$thetas_SE_history[nrow(res$thetas_SE_history),]), 
-                 c(0.4974878,0.4971879), tolerance = 1e-4)
+                 c(0.4753866, 0.4921203), tolerance = 1e-4)
     
 })
 

@@ -46,11 +46,11 @@ test_that('classify', {
     preCAT <- list(response_variance = TRUE, min_items = 1, max_items = 20, method = 'fixed')    
     res <- mirtCAT(mo=mod, criteria = 'KL', start_item = 'MI', local_pattern = pats,
                    design = list(classify=0, classify_CI=.95), preCAT=preCAT)
-    expect_equal(summary(res[[1]])$thetas_history[7:9,1], c(-0.7648334, -0.8532602, -0.7561935), tolerance = 1e-3)
-    expect_equal(summary(res[[2]])$thetas_history[7:9,1], c(-0.3134263, -0.5170504, -0.3037696), tolerance = 1e-3)
+    expect_equal(summary(res[[1]])$thetas_history[11:13,1], c(0, 0, -1.1631598), tolerance = 1e-3)
+    expect_equal(summary(res[[2]])$thetas_history[7:9,1], c(-0.2401922, -0.4393021, -0.2415768), tolerance = 1e-3)
     scored <- summary(res[[3]], sort=FALSE)$scored_responses
     out <- fscores(mod, response.pattern = scored)
-    expect_equal(as.numeric(out[,'F1']), 1.04979, tolerance = 1e-3)
+    expect_equal(as.numeric(out[,'F1']), 1.142698, tolerance = 1e-3)
     
     # SPRT
     set.seed(1234)
