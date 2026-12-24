@@ -10,19 +10,31 @@ generate.mirt_object(
   latent_means = NULL,
   latent_covariance = NULL,
   key = NULL,
-  min_category = rep(0L, length(itemtype))
+  min_category = rep(0L, length(itemtype)),
+  K = NULL,
+  item_args = list(),
+  spline_args = list(),
+  customItems = NULL
 )
 }
 \arguments{
 \item{parameters}{a matrix or data.frame of parameters corresponding to the model definitions
 listed in \code{\link[mirt]{mirt}}. Each row represents a unique item, while the 
 column names correspond to the respective parameter names. If a parameter is not relevant
-for a particular item/row then use \code{NA}'s as placeholders}
+for a particular item/row then use \code{NA}'s as placeholders.
+
+The names are those used by \code{mirt} for the respective \code{itemtype}, which can be 
+seen with \code{mirt(..., pars = 'values')} or \code{coef()} (e.g., \code{'grsm'} 
+uses \code{a1, b1, b2, ..., c}). Slopes that are missing for 
+an item are set to 0 if the item has other slopes, \code{g}, \code{u}, \code{c}, 
+and \code{logS} are set to values where they have no effect, and parameters that \code{mirt} 
+fixes for identification (e.g., the \code{ak} values in \code{'gpcm'}) are left as they are. 
+An error is thrown if any other parameter is missing}
 
 \item{itemtype}{a character vector indicating the type of item with which the parameters 
-refer. See the \code{itemtype} argument in \code{\link[mirt]{mirt}}. Note that this input 
-is only used to determine the relevant item class for the rows in \code{parameters}, 
-therefore many inputs are interchangeable (e.g., '2PL' generates the same internal model object as '3PL').
+refer. See the \code{itemtype} argument in \code{\link[mirt]{mirt}}. All itemtypes are 
+supported except for \code{'lca'} and \code{'crm'}, though note that \code{\link{mirtCAT}} 
+does not accept all of the remaining types (e.g., \code{'ULL'} and the count models).
 If only a single value is provided then all items types will be assumed identical}
 
 \item{latent_means}{(optional) a numeric vector used to define the population latent mean
@@ -32,11 +44,29 @@ structure. By default the mean structure is centered at a 0 vector}
 variance-covariance structure between the latent traits. By default the relationship is 
 assumed to be orthogonal standard normal (i.e., an identity matrix)}
 
-\item{key}{scoring key required for nested-logit models. See \code{\link[mirt]{mirt}} for details}
+\item{key}{scoring key required for nested-logit models, and used by \code{'mcm'} items. The values 
+refer to the observed responses, and therefore start at \code{min_category}. 
+See \code{\link[mirt]{mirt}} for details}
 
 \item{min_category}{the value representing the lowest category index. By default this is 0,
 therefore the response suitable for the first category is 0, second is 1, and so on up to 
 \code{K - 1}}
+
+\item{K}{(optional) an integer vector, or single value, indicating the number of response categories 
+for each item. By default this is determined from the names of the supplied parameters, 
+and is therefore only required when these do not depend on the number of categories 
+(e.g., \code{'btm'}, count, and user-defined items). \code{NA}s can be used for the other items}
+
+\item{item_args}{a list of additional options for the items, passed to \code{\link[mirt]{mirt}} 
+(e.g., \code{list(monopoly.k = 2)}). Items are named \code{'Item.1'}, \code{'Item.2'}, 
+and so on. Rating scale items are placed in their own blocks unless \code{grsm.block} or 
+\code{rsm.block} are supplied}
+
+\item{spline_args}{a named list of options for the spline items, passed to \code{\link[mirt]{mirt}}.
+Uses the same item names as \code{item_args}}
+
+\item{customItems}{a named list of items created by \code{\link[mirt]{createItem}}, where the names are 
+used in \code{itemtype}. Parameters that are not supplied use the values stored in these objects}
 }
 \description{
 This function generates a \code{mirt} object from known population parameters, which is  
@@ -82,6 +112,13 @@ obj <- generate.mirt_object(pars3, itemtype = c(rep('2PL', 50), rep('graded', 30
 coef(obj)
 itemplot(obj, 51)
 itemplot(obj, 1, drop.zeros=TRUE)
+
+### graded rating scale items with different numbers of categories
+
+pars4 <- data.frame(a1 = c(1, 1.2, .8), b1 = c(1, .5, 1.5), b2 = c(-1, -.5, 0), 
+                    b3 = c(NA, NA, -1))
+obj <- generate.mirt_object(pars4, itemtype = 'grsm')
+coef(obj)
 
 }
 }

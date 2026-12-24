@@ -114,7 +114,7 @@ IKL <- function(which_not_answered, possible_patterns, person, test, row_loc, de
     ll <- log(mirt:::computeItemtrace(pars = test@mo@ParObjects$pars,
                                       Theta=Theta, 
                                       itemloc = test@mo@Model$itemloc,
-                                      CUSTOM.IND=list()))
+                                      CUSTOM.IND=test@mo@Internals$CUSTOM.IND))
     for(i in seq_len(nrow(possible_patterns))){
         pick <- !is.na(possible_patterns[i,])
         tmp <- test@itemloc2[pick] + possible_patterns[i, pick]

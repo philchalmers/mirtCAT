@@ -162,7 +162,9 @@ mirtCAT(
 if the test is to be scored adaptively or non-adaptively, but not required for general 
 questionnaires. The object can be constructed by using the 
 \code{\link{generate.mirt_object}} function if population parameters are known or by
-including a calibrated model estimated from the \code{\link[mirt]{mirt}} function with real data.}
+including a calibrated model estimated from the \code{\link[mirt]{mirt}} function with real data.
+Any \code{itemtype} with a fixed set of response categories is supported, except for
+\code{'ULL'}, \code{'lca'}, and user-defined items}
 
 \item{method}{argument passed to \code{mirt::fscores()} for computing new scores in the CAT 
 stage, with the addition of a \code{'fixed'} input to keep the latent trait estimates

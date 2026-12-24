@@ -37,6 +37,41 @@ FI <- function(mirt_item, Theta){
     .Call('ItemInfo', mirt_item, Theta)
 }
 
+# stop if any item can not be used in a CAT. Rather than listing the supported classes, items
+# with a fixed set of response categories are accepted whenever mirt can evaluate their trace
+# lines and information, so that new itemtypes work without modification
+checkItemSupport <- function(mo){
+    pars <- mo@ParObjects$pars
+    nitems <- length(mo@Data$K)
+    cls <- vapply(pars[seq_len(nitems)], function(x) class(x)[1L], character(1L))
+    bail <- function(pick, reason)
+        stop(sprintf("Item %s (class '%s') is not supported in mirtCAT: %s",
+                     colnames(mo@Data$data)[pick[1L]], cls[pick[1L]], reason), call.=FALSE)
+    unsupported <- list(
+        'responses do not have a fixed set of categories' =
+            c('poisson', 'negbin', 'cmp', 'ibm', 'crm'),
+        'the latent trait must be continuous' = 'lca',
+        'the latent trait must be positive' = 'ull',
+        'user-defined items are not available' = 'custom')
+    for(i in seq_along(unsupported)){
+        pick <- which(cls %in% unsupported[[i]])
+        if(length(pick)) bail(pick, names(unsupported)[i])
+    }
+    # classes with compiled information functions do not require checking
+    nfact <- mo@Model$nfact
+    means <- mirt:::ExtractGroupPars(pars[[nitems + 1L]])$gmeans
+    Theta <- matrix(means, 3L, nfact, byrow=TRUE) + c(-1, 0, 1)
+    for(i in which(!(cls %in% c('dich', 'graded', 'gpcm', 'nominal', 'partcomp', 'nestlogit')))){
+        P <- try(probtrace(pars[[i]], Theta), silent=TRUE)
+        if(is(P, 'try-error') || ncol(P) != mo@Data$K[i] || !any(is.finite(rowSums(P))))
+            bail(i, 'trace lines could not be computed')
+        info <- try(iteminfo(pars[[i]], Theta, multidim_matrix=TRUE), silent=TRUE)
+        if(is(info, 'try-error') || !any(vapply(info, function(x) all(is.finite(x)), logical(1L))))
+            bail(i, 'item information could not be computed')
+    }
+    invisible(NULL)
+}
+
 getAcovs <- function(possible_patterns, thetas, method, test, design){
     ret <- fscores(test@mo, return.acov = TRUE, 
                    method = method, response.pattern = possible_patterns, mirtCAT=TRUE, verbose=FALSE,
@@ -447,7 +482,9 @@ personLogLik <- function(person, test, Theta, not_scored = integer(0L)){
     if(!length(pick1)) return(numeric(nrow(Theta)))
     pars <- test@mo@ParObjects$pars[c(pick1, test@length + 1)]
     itemloc <- c(0, cumsum(test@mo@Data$K[pick1])) + 1L
-    ll <- log(mirt:::computeItemtrace(pars=pars, Theta=Theta, itemloc = itemloc, CUSTOM.IND=list()))
+    # items whose trace lines mirt evaluates in R rather than C++
+    CUSTOM.IND <- which(pick1 %in% test@mo@Internals$CUSTOM.IND)
+    ll <- log(mirt:::computeItemtrace(pars=pars, Theta=Theta, itemloc = itemloc, CUSTOM.IND=CUSTOM.IND))
     pick2 <- itemloc[-length(itemloc)] + person$responses[pick1]
     LL <- rowSums(ll[ ,pick2, drop=FALSE])
     LL

@@ -47,43 +47,12 @@ void itemTrace(double &P, double &Pstar, const vector<double> &a, const double *
     }
 }
 
-void P_dich(vector<double> &P, const vector<double> &par, const vector<double> &Theta,
-    const int &nfact)
-{
-    const int len = par.size();
-    const double utmp = par[len-1];
-    const double gtmp = par[len-2];
-    const double g = antilogit(&gtmp);
-    const double u = antilogit(&utmp);
-    const double d = par[len-3];
-
-    if((u - g) > 0){
-        double z = d;
-        for (int j = 0; j < nfact; ++j)
-            z += par[j] * Theta[j];
-        if(z > ABS_MAX_Z) z = ABS_MAX_Z;
-        else if(z < -ABS_MAX_Z) z = -ABS_MAX_Z;
-        P[1] = g + (u - g) /(1.0 + exp(-z));
-        P[0] = 1.0 - P[1];
-    }
-}
-
 void P_graded(vector<double> &P, const vector<double> &par,
-    const vector<double> &Theta, 
-    const int &nfact, const int &nint, const int &israting)
+    const vector<double> &Theta, const int &nfact, const int &nint)
 {
-    const int parsize = par.size();
-    vector<double> a(nfact);
+    vector<double> a(nfact), d(nint);
     for(int i = 0; i < nfact; ++i) a[i] = par[i];
-    vector<double> d(nint, 0.0);
-    if(israting){
-        const double t = par[parsize-1];
-        for(int i = nfact; i < parsize - 1; ++i)
-            d[i - nfact] = par[i] + t;
-    } else {
-        for(int i = nfact; i < parsize; ++i)
-            d[i - nfact] = par[i];
-    }
+    for(int i = 0; i < nint; ++i) d[i] = par[i + nfact];
     const double nullzero = 0.0, nullone = 1.0;
     vector<double> Pk(nint + 2);
     const int Pk_size = Pk.size();
@@ -102,144 +71,19 @@ void P_graded(vector<double> &P, const vector<double> &par,
     }
 }
 
-void P_nominal(vector<double> &P, const vector<double> &par,
-    const vector<double> &Theta, const int &nfact, const int &ncat,
-    const int &israting, const int &returnNum)
+// divide-by-total probabilities given the linear predictors
+void P_softmax(vector<double> &P, vector<double> z)
 {
-    vector<double> a(nfact), ak(ncat), d(ncat);
-    for(int i = 0; i < nfact; ++i)
-        a[i] = par[i];
-    for(int i = 0; i < ncat; ++i){
-        ak[i] = par[i + nfact];
-        if(israting){
-            if(i)
-                d[i] = par[i + nfact + ncat] + par[par.size()-1];
-        } else {
-            d[i] = par[i + nfact + ncat];
-        }
-    }
-    vector<double> Num(ncat);
-    vector<double> z(ncat);
+    const int ncat = z.size();
+    const double maxz = *std::max_element(z.begin(), z.end());
     double Den = 0.0;
-    double innerprod = 0.0;
-    
-    for(int j = 0; j < nfact; ++j)
-        innerprod += Theta[j] * a[j];
-    for(int j = 0; j < ncat; ++j)
-        z[j] = ak[j] * innerprod + d[j];
-    double maxz = *std::max_element(z.begin(), z.end());
     for(int j = 0; j < ncat; ++j){
-        z[j] = z[j] - maxz;
+        z[j] -= maxz;
         if(z[j] < -ABS_MAX_Z) z[j] = -ABS_MAX_Z;
-        Num[j] = exp(z[j]);
-        Den += Num[j];
+        P[j] = exp(z[j]);
+        Den += P[j];
     }
-    if(returnNum){
-    	for(int j = 0; j < ncat; ++j)
-	        P[j] = Num[j];
-    } else {
-	    for(int j = 0; j < ncat; ++j)
-	        P[j] = Num[j] / Den;
-	}
-}
-
-void P_nested(vector<double> &P, const vector<double> &par,
-    const vector<double> &Theta, const int &nfact, const int &ncat,
-    const int &correct)
-{
-	const int par_size = par.size();
-    vector<double> dpar(nfact+3), npar(par_size - nfact - 3, 1.0);
-    for(int i = 0; i < nfact+3; ++i)
-        dpar[i] = par[i];
-    for(int i = nfact+3; i < par_size; ++i)
-        npar[i - (nfact+3) + nfact] = par[i];
-    vector<double> Pd(2), Pn(ncat-1);
-    P_dich(Pd, dpar, Theta, nfact);
-    P_nominal(Pn, npar, Theta, nfact, ncat-1, 0, 0);
-    int k = 0;
-    for(int i = 0; i < ncat; ++i){
-        if((i+1) == correct){
-            P[k] = Pd[1];
-            --k;
-        } else {
-            P[k] = Pd[0] * Pn[k];
-        }
-        ++k;
-    }
-}
-
-void P_comp(vector<double> &P, const vector<double> &par,
-    const vector<double> &Theta, const int &nfact)
-{
-    vector<double> a(nfact), d(nfact);
-    for(int j = 0; j < nfact; ++j){
-        a[j] = par[j];
-        d[j] = par[j+nfact];
-    }
-    const double gtmp = par[nfact*2];
-    const double g = antilogit(&gtmp);
-    P[1] = 1.0;
-    for(int j = 0; j < nfact; ++j)
-        P[1] = P[1] * (1.0 / (1.0 + exp(-(a[j] * Theta[j] + d[j]))));
-    P[1] = g + (1.0 - g) * P[1];
-    if(P[1] < 1e-20) P[1] = 1e-50;
-    else if (P[1] > 1.0 - 1e-50) P[1] = 1.0 - 1e-50;
-    P[0] = 1.0 - P[1];
-}
-
-vector<double> ProbTrace(const S4 &item, const vector<double> &Theta)
-{
-    const int nfact = Theta.size();
-    int itemclass = as<int>(item.slot("itemclass"));
-    int correct = 0;
-    if(itemclass == 8) correct = as<int>(item.slot("correctcat"));
-    int ncat = as<int>(item.slot("ncat"));
-    vector<double> par = as< vector<double> >(item.slot("par"));
-    vector<double> P(ncat);
-
-    /*
-        1 = dich
-        2 = graded
-        3 = gpcm
-        4 = nominal
-        5 = grsm
-        6 = rsm
-        7 = partcomp
-        8 = nestlogit
-    */
-    switch(itemclass){
-        case 1 :
-            P_dich(P, par, Theta, nfact);
-            break;
-        case 2 :
-            P_graded(P, par, Theta, nfact, ncat-1, 0);
-            break;
-        case 3 :
-            P_nominal(P, par, Theta, nfact, ncat, 0, 0);
-            break;
-        case 4 :
-            P_nominal(P, par, Theta, nfact, ncat, 0, 0);
-            break;
-        case 5 :
-            P_graded(P, par, Theta, nfact, ncat-1, 1);
-            break;
-        case 6 :
-            P_nominal(P, par, Theta, nfact, ncat, 1, 0);
-            break;
-        case 7 :
-            P_comp(P, par, Theta, nfact);
-            break;
-        case 8 :
-            P_nested(P, par, Theta, nfact, ncat, correct);
-            break;
-        case 9 :
-            break;
-        default :
-            Rprintf("Traceline function not supported.\n");
-            break;
-    }
-
-    return(P);
+    for(int j = 0; j < ncat; ++j) P[j] /= Den;
 }
 
 void I_dich(arma::mat &info_mat, const S4 &item, 
@@ -275,8 +119,9 @@ void I_dich(arma::mat &info_mat, const S4 &item,
 void I_graded(arma::mat &info_mat, const S4 &item, 
 	const vector<double> &par, const vector<double> &Theta, const int &nfact)
 {
-    vector<double> P = ProbTrace(item, Theta);
-    const int ncat = P.size();
+    const int ncat = as<int>(item.slot("ncat"));
+    vector<double> P(ncat);
+    P_graded(P, par, Theta, nfact, ncat-1);
     vector<double> Pstar(ncat+1);
     double accum = 0.0;
     for(int c = ncat-1; c >= 0; --c){
@@ -301,53 +146,39 @@ void I_graded(arma::mat &info_mat, const S4 &item,
 
 void I_nominal(arma::mat &info_mat, const S4 &item, 
 	const vector<double> &par, const vector<double> &Theta, const int &nfact,
-	const int &israting)
+	const bool &has_mat)
 {
-	const int ncat = as<int>(item.slot("ncat"));
-	vector<double> a(nfact), ak(ncat), d(ncat);
+    // linear predictors are z_c = sum_j a_j * ak_cj * theta_j + d_c. The scoring values ak_cj 
+    // are the same for every trait unless a scoring matrix (gpcm_mats) was supplied
+    const int ncat = as<int>(item.slot("ncat"));
+    const int dloc = nfact + ncat * (has_mat ? nfact : 1);
+    arma::mat slopes(ncat, nfact);
+    vector<double> z(ncat), P(ncat);
+    for(int c = 0; c < ncat; ++c){
+        z[c] = par[dloc + c];
+        for(int j = 0; j < nfact; ++j){
+            slopes(c,j) = par[j] * par[nfact + c + (has_mat ? j*ncat : 0)];
+            z[c] += slopes(c,j) * Theta[j];
+        }
+    }
+    P_softmax(P, z);
+    // information is the covariance matrix of the category slopes
+    vector<double> mean(nfact, 0.0);
+    for(int j = 0; j < nfact; ++j)
+        for(int c = 0; c < ncat; ++c)
+            mean[j] += P[c] * slopes(c,j);
     for(int i = 0; i < nfact; ++i)
-        a[i] = par[i];
-    for(int i = 0; i < ncat; ++i)
-        ak[i] = par[i + nfact];
-    vector<double> Num(ncat), P(ncat);
-    double Den = 0.0;
-    P_nominal(Num, par, Theta, nfact, ncat, israting, 1);
-    for(int i = 0; i < ncat; ++i) Den += Num[i];
-    for(int i = 0; i < ncat; ++i) P[i] = Num[i]/Den;
-    for(int k = 0; k < nfact; ++k){
-	    for(int j = 0; j < nfact; ++j){
-	    	if(k <= j){
-		    	double I2 = 0.0;
-		    	vector<double> dP1(ncat);
-		    	double inner = 0.0;
-		    	for(int i = 0; i < ncat; ++i)
-		    		inner += Num[i] * ak[i] * a[j];
-		    	for(int i = 0; i < ncat; ++i)
-		    		dP1[i] = ak[i] * a[j] * P[i] - P[i] * inner / Den;
-		    	if(k != j){
-		    		vector<double> dP2(ncat);
-		    		for(int i = 0; i < ncat; ++i)
-		    			inner += Num[i] * ak[i] * a[k];
-			    	for(int i = 0; i < ncat; ++i)
-			    		dP2[i] = ak[i] * a[k] * P[i] - P[i] * inner / Den;
-			    	for(int i = 0; i < ncat; ++i)
-			    		I2 += dP1[i] * dP2[i] / P[i];
-			    	info_mat(j, k) = I2;
-			    	info_mat(k, j) = I2;
-		    	} else {
-		    		for(int i = 0; i < ncat; ++i)
-			    		I2 += dP1[i] * dP1[i] / P[i];
-			    	info_mat(j, j) = I2;
-		    	}
-		    }
-	    }
-	}
+        for(int j = 0; j < nfact; ++j)
+            for(int c = 0; c < ncat; ++c)
+                info_mat(i,j) += P[c] * (slopes(c,i) - mean[i]) * (slopes(c,j) - mean[j]);
 }
 
 void I_comp(arma::mat &info_mat, const S4 &item, 
 	const vector<double> &par, const vector<double> &Theta, const int &nfact)
 {
-    // P = g + (u - g) * prod_j P_j, where P_j = 1 / (1 + exp(-(a_j * theta_j + d_j)))
+    // P = g + (u - g) * prod_j P_j, where P_j = 1 / (1 + exp(-(a_j * theta_j + d_j))).
+    // Traits that the item does not load on (cpow = 0) are not part of the product
+    const vector<int> cpow = as< vector<int> >(item.slot("cpow"));
     const double gtmp = par[nfact*2];
     const double utmp = par[nfact*2 + 1];
     const double g = antilogit(&gtmp);
@@ -355,6 +186,7 @@ void I_comp(arma::mat &info_mat, const S4 &item,
     vector<double> dlog(nfact);
     double Pstar = 1.0;
     for(int j = 0; j < nfact; ++j){
+        if(cpow[j] == 0) continue;
         double z = par[j] * Theta[j] + par[j+nfact];
         if(z > ABS_MAX_Z) z = ABS_MAX_Z;
         else if(z < -ABS_MAX_Z) z = -ABS_MAX_Z;
@@ -377,9 +209,16 @@ void I_nested(arma::mat &info_mat, const S4 &item,
     // P(correct) = Pd and P(distractor k) = (1 - Pd) * Pn_k, where Pd is the dichotomous
     // model and Pn_k the nominal model for the distractors (unit slopes on each trait)
     const int ndist = as<int>(item.slot("ncat")) - 1;
-    vector<double> a(nfact), npar(nfact + 2*ndist, 1.0);
-    for(int i = 0; i < nfact; ++i) a[i] = par[i];
-    for(int i = 0; i < 2*ndist; ++i) npar[i + nfact] = par[i + nfact + 3];
+    vector<double> a(nfact), ak(ndist), z(ndist);
+    double theta_sum = 0.0;
+    for(int i = 0; i < nfact; ++i){
+        a[i] = par[i];
+        theta_sum += Theta[i];
+    }
+    for(int k = 0; k < ndist; ++k){
+        ak[k] = par[nfact + 3 + k];
+        z[k] = ak[k] * theta_sum + par[nfact + 3 + ndist + k];
+    }
     const double d = par[nfact];
     const double g = antilogit(&par[nfact+1]);
     const double u = antilogit(&par[nfact+2]);
@@ -389,16 +228,16 @@ void I_nested(arma::mat &info_mat, const S4 &item,
     if(P <= 0.0 || Q <= 0.0) return;
     const double con = (u - g) * Ps * (1.0 - Ps);
     vector<double> Pn(ndist);
-    P_nominal(Pn, npar, Theta, nfact, ndist, 0, 0);
+    P_softmax(Pn, z);
     double mean_ak = 0.0;
-    for(int k = 0; k < ndist; ++k) mean_ak += npar[k + nfact] * Pn[k];
+    for(int k = 0; k < ndist; ++k) mean_ak += ak[k] * Pn[k];
     for(int i = 0; i < nfact; ++i){
         for(int j = 0; j < nfact; ++j){
             const double dPi = con * a[i], dPj = con * a[j];
             double info = dPi * dPj / P;
             for(int k = 0; k < ndist; ++k){
                 if(Pn[k] <= 0.0) continue;
-                const double dn = Q * (npar[k + nfact] - mean_ak);
+                const double dn = Q * (ak[k] - mean_ak);
                 info += Pn[k] * (dn - dPi) * (dn - dPj) / Q;
             }
             info_mat(i,j) = info;
@@ -406,49 +245,48 @@ void I_nested(arma::mat &info_mat, const S4 &item,
     }
 }
 
+// information from mirt for the classes without a compiled version above
+void I_mirt(arma::mat &info_mat, const S4 &item, const vector<double> &Theta)
+{
+    const int nfact = Theta.size();
+    Function iteminfo = Environment::namespace_env("mirt")["iteminfo"];
+    NumericMatrix theta(1, nfact);
+    for(int i = 0; i < nfact; ++i) theta(0,i) = Theta[i];
+    info_mat = as<arma::mat>(iteminfo(_["x"] = item, _["Theta"] = theta, 
+                                      _["multidim_matrix"] = true));
+    // 0/0 when a category probability underflows, which only happens far from the item 
+    // location, where there is no information
+    if(!info_mat.is_finite()) info_mat.zeros();
+}
+
 arma::mat Info(const S4 &item, const vector<double> &Theta){
     const int nfact = Theta.size();
     arma::mat info_mat = arma::zeros<arma::mat>(nfact, nfact); 
-    int itemclass = as<int>(item.slot("itemclass")); 
-    vector<double> par = as< vector<double> >(item.slot("par"));
+    const vector<double> par = as< vector<double> >(item.slot("par"));
+    // the class name is used because mirt reuses the integer itemclass codes
+    const std::string cls = as<std::string>(item.attr("class"));
 
-    switch(itemclass){
-    	case 1 :
-            I_dich(info_mat, item, par, Theta, nfact);
-            break;
-        case 2 :
-            I_graded(info_mat, item, par, Theta, nfact);
-            break;
-        case 3 :
-            I_nominal(info_mat, item, par, Theta, nfact, 0);
-            break;
-        case 4 :
-            I_nominal(info_mat, item, par, Theta, nfact, 0);
-            break;
-        case 5 :
-            I_graded(info_mat, item, par, Theta, nfact);
-            break;
-        case 6 :
-            I_nominal(info_mat, item, par, Theta, nfact, 1);
-            break;
-        case 7 :
-            I_comp(info_mat, item, par, Theta, nfact);
-            break;
-        case 8 :
-            I_nested(info_mat, item, par, Theta, nfact);
-            break;
-        case 9 :
-            break;
-        default :
-            Rprintf("Infomation function not supported.\n");
-            break;
-    }
+    if(cls == "dich")
+        I_dich(info_mat, item, par, Theta, nfact);
+    else if(cls == "graded")
+        I_graded(info_mat, item, par, Theta, nfact);
+    else if(cls == "gpcm" || cls == "nominal")
+        I_nominal(info_mat, item, par, Theta, nfact, as<bool>(item.slot("mat")));
+    else if(cls == "partcomp")
+        I_comp(info_mat, item, par, Theta, nfact);
+    else if(cls == "nestlogit")
+        I_nested(info_mat, item, par, Theta, nfact);
+    else 
+        I_mirt(info_mat, item, Theta);
     return(info_mat);
 }
 
 RcppExport SEXP ItemInfo(SEXP Ritem, SEXP RTheta){
+    BEGIN_RCPP
+
     const S4 item(Ritem);
     const vector<double> Theta = as< vector<double> >(RTheta);
     arma::mat ret = Info(item, Theta);
     return(wrap(ret));
+    END_RCPP
 }
