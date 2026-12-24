@@ -13,10 +13,10 @@ test_that('multidimensional', {
     
     #use population values for model
     sv <- mirt(dat, 2, pars = 'values')
-    sv$value[sv$name == 'a1'] <- a[,1]
-    sv$value[sv$name == 'a2'] <- a[,2]
-    sv$value[sv$name == 'd'] <- d[,1]
-    sv$value[sv$name == 'COV_21'] <- 0.5
+    sv$value[sv$parname == 'a1'] <- a[,1]
+    sv$value[sv$parname == 'a2'] <- a[,2]
+    sv$value[sv$parname == 'd'] <- d[,1]
+    sv$value[sv$parname == 'COV_21'] <- 0.5
     mod2 <- mirt(dat, 2, pars = sv, TOL = NaN)
     mod2@Options$exploratory <- FALSE
     

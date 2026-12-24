@@ -77,9 +77,9 @@ test_that('ordered', {
     model <- mirt.model('F1 = 1-50
                         F2 = 51-100')
     sv <- mirt(dat, model, pars='values')
-    sv$value[sv$name == 'a1'] <- a[,1]
-    sv$value[sv$name == 'a2'] <- a[,2]
-    sv$value[sv$name %in% c('d1', 'd2', 'd3', 'd4')] <- as.numeric(t(d))
+    sv$value[sv$parname == 'a1'] <- a[,1]
+    sv$value[sv$parname == 'a2'] <- a[,2]
+    sv$value[sv$parname %in% c('d1', 'd2', 'd3', 'd4')] <- as.numeric(t(d))
     mod <- mirt(dat, model, pars = sv, TOL=NaN)
     
     pat <- generate_pattern(mod, Theta = c(-0.5, 0.5))
@@ -97,9 +97,9 @@ test_that('ordered', {
                  tolerance = 1e-4)
 
     sv <- mirt(dat, model, itemtype = 'gpcm', pars='values')
-    sv$value[sv$name == 'a1'] <- a[,1]
-    sv$value[sv$name == 'a2'] <- a[,2]
-    sv$value[sv$name %in% c('d1', 'd2', 'd3', 'd4')] <- as.numeric(t(d))
+    sv$value[sv$parname == 'a1'] <- a[,1]
+    sv$value[sv$parname == 'a2'] <- a[,2]
+    sv$value[sv$parname %in% c('d1', 'd2', 'd3', 'd4')] <- as.numeric(t(d))
     mod <- mirt(dat, model, itemtype = 'gpcm', pars = sv, TOL=NaN)
         
     set.seed(1234)

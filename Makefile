@@ -16,7 +16,13 @@ check:
 	Rscript -e "devtools::check(document = FALSE)"
 
 test:
-	Rscript -e "library('testthat',quietly=TRUE);library('mirtCAT',quietly=TRUE);options(warn=2);test_dir('tests/tests')"
+	Rscript -e "library('testthat',quietly=TRUE);library('mirtCAT',quietly=TRUE);options(warn=2);test_dir('tests/testthat')"
+
+extratest:
+	Rscript -e "library('testthat',quietly=TRUE);library('mirtCAT',quietly=TRUE);options(warn=2);test_dir('tests/testthat/extratests')"
+
+longtest:
+	Rscript -e "library('testthat',quietly=TRUE);library('mirtCAT',quietly=TRUE);options(warn=2);test_dir('tests/testthat/longtests')"
 
 clean:
 	$(RM) src/*.o
