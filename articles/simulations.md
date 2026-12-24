@@ -194,10 +194,10 @@ out <- t(sapply(designs, function(d){
 }))
 round(out, 3)
 #>            RMSE   bias length max_exposure
-#> random_20 0.479 -0.052  20.00         0.29
-#> MI_20     0.343  0.029  20.00         0.83
-#> MI_SE.3   0.320  0.013  30.16         0.91
-#> KL_SE.3   0.313  0.018  30.06         0.89
+#> random_20 0.496 -0.024  20.00         0.32
+#> MI_20     0.338  0.050  20.00         0.85
+#> MI_SE.3   0.312  0.014  30.14         0.86
+#> KL_SE.3   0.308  0.018  30.11         0.85
 ```
 
 A fixed-length random test is clearly less accurate than an adaptive

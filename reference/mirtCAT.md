@@ -225,7 +225,9 @@ plot(
   function if population parameters are known or by including a
   calibrated model estimated from the
   [`mirt`](https://philchalmers.github.io/mirt/reference/mirt.html)
-  function with real data.
+  function with real data. Any `itemtype` with a fixed set of response
+  categories is supported, except for `'ULL'`, `'lca'`, and user-defined
+  items
 
 - method:
 

@@ -194,7 +194,7 @@ for this simulee.</p>
 <span><span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="va">out</span>, <span class="fl">3</span><span class="op">)</span></span>
 <span><span class="co">#&gt;        n_items theta    SE</span></span>
 <span><span class="co">#&gt; seq         26 1.074 0.374</span></span>
-<span><span class="co">#&gt; random      23 1.034 0.398</span></span>
+<span><span class="co">#&gt; random      29 1.474 0.396</span></span>
 <span><span class="co">#&gt; MI          22 1.304 0.379</span></span>
 <span><span class="co">#&gt; MEPV        22 1.304 0.379</span></span>
 <span><span class="co">#&gt; MLWI        23 1.307 0.379</span></span>
@@ -295,9 +295,9 @@ pattern contains both correct and incorrect responses.</p>
 <span>                   design <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>min_SEM <span class="op">=</span> <span class="fl">0.4</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">res_pre</span><span class="op">)</span></span>
 <span><span class="co">#&gt;  n.items.answered  Theta_1 SE.Theta_1 True.Theta_1</span></span>
-<span><span class="co">#&gt;                26 1.306228  0.3942078            1</span></span>
+<span><span class="co">#&gt;                27 1.394584  0.3981843            1</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">res_pre</span><span class="op">$</span><span class="va">items_answered</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1]  1 14 28  4 11 18</span></span></code></pre></div>
+<span><span class="co">#&gt; [1]  1 39 11 18 25 27</span></span></code></pre></div>
 <p>With <code>response_variance = TRUE</code> the pre-CAT block
 terminates as soon as there is variability in the responses (but only
 after <code>min_items</code> items, and never after more than

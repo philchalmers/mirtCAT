@@ -63,7 +63,7 @@ out <- t(sapply(crits, function(cr){
 round(out, 3)
 #>        n_items theta    SE
 #> seq         26 1.074 0.374
-#> random      23 1.034 0.398
+#> random      29 1.474 0.396
 #> MI          22 1.304 0.379
 #> MEPV        22 1.304 0.379
 #> MLWI        23 1.307 0.379
@@ -166,9 +166,9 @@ res_pre <- mirtCAT(mo = mo, local_pattern = pat, criteria = 'MI', method = 'ML',
                    design = list(min_SEM = 0.4))
 print(res_pre)
 #>  n.items.answered  Theta_1 SE.Theta_1 True.Theta_1
-#>                26 1.306228  0.3942078            1
+#>                27 1.394584  0.3981843            1
 head(res_pre$items_answered)
-#> [1]  1 14 28  4 11 18
+#> [1]  1 39 11 18 25 27
 ```
 
 With `response_variance = TRUE` the pre-CAT block terminates as soon as

@@ -127,9 +127,9 @@ rbind(max = apply(rates, 2, max),
       unused = colMeans(rates == 0),
       sd = apply(rates, 2, sd))
 #>             none randomesque sympson_hetter
-#> max    1.0000000   0.8800000      0.5600000
-#> unused 0.3333333   0.3444444      0.1222222
-#> sd     0.2687707   0.2673792      0.1841212
+#> max    1.0000000   0.9000000      0.6400000
+#> unused 0.3333333   0.3222222      0.2000000
+#> sd     0.2687707   0.2679836      0.1941954
 boxplot(rates, ylab = 'Exposure rate')
 ```
 

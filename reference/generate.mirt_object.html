@@ -81,7 +81,11 @@ then passed to <code><a href="mirtCAT.html">mirtCAT</a></code> for running CAT a
 <span>  latent_means <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  latent_covariance <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  key <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>  min_category <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/rep.html" class="external-link">rep</a></span><span class="op">(</span><span class="fl">0L</span>, <span class="fu"><a href="https://rdrr.io/r/base/length.html" class="external-link">length</a></span><span class="op">(</span><span class="va">itemtype</span><span class="op">)</span><span class="op">)</span></span>
+<span>  min_category <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/rep.html" class="external-link">rep</a></span><span class="op">(</span><span class="fl">0L</span>, <span class="fu"><a href="https://rdrr.io/r/base/length.html" class="external-link">length</a></span><span class="op">(</span><span class="va">itemtype</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>  K <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  item_args <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="op">)</span>,</span>
+<span>  spline_args <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="op">)</span>,</span>
+<span>  customItems <span class="op">=</span> <span class="cn">NULL</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -93,14 +97,21 @@ then passed to <code><a href="mirtCAT.html">mirtCAT</a></code> for running CAT a
 <dd><p>a matrix or data.frame of parameters corresponding to the model definitions
 listed in <code><a href="https://philchalmers.github.io/mirt/reference/mirt.html" class="external-link">mirt</a></code>. Each row represents a unique item, while the
 column names correspond to the respective parameter names. If a parameter is not relevant
-for a particular item/row then use <code>NA</code>'s as placeholders</p></dd>
+for a particular item/row then use <code>NA</code>'s as placeholders.</p>
+<p>The names are those used by <code>mirt</code> for the respective <code>itemtype</code>, which can be
+seen with <code>mirt(..., pars = 'values')</code> or <code><a href="https://rdrr.io/r/stats/coef.html" class="external-link">coef()</a></code> (e.g., <code>'grsm'</code>
+uses <code>a1, b1, b2, ..., c</code>). Slopes that are missing for
+an item are set to 0 if the item has other slopes, <code>g</code>, <code>u</code>, <code>c</code>,
+and <code>logS</code> are set to values where they have no effect, and parameters that <code>mirt</code>
+fixes for identification (e.g., the <code>ak</code> values in <code>'gpcm'</code>) are left as they are.
+An error is thrown if any other parameter is missing</p></dd>
 
 
 <dt id="arg-itemtype">itemtype<a class="anchor" aria-label="anchor" href="#arg-itemtype"></a></dt>
 <dd><p>a character vector indicating the type of item with which the parameters
-refer. See the <code>itemtype</code> argument in <code><a href="https://philchalmers.github.io/mirt/reference/mirt.html" class="external-link">mirt</a></code>. Note that this input
-is only used to determine the relevant item class for the rows in <code>parameters</code>,
-therefore many inputs are interchangeable (e.g., '2PL' generates the same internal model object as '3PL').
+refer. See the <code>itemtype</code> argument in <code><a href="https://philchalmers.github.io/mirt/reference/mirt.html" class="external-link">mirt</a></code>. All itemtypes are
+supported except for <code>'lca'</code> and <code>'crm'</code>, though note that <code><a href="mirtCAT.html">mirtCAT</a></code>
+does not accept all of the remaining types (e.g., <code>'ULL'</code> and the count models).
 If only a single value is provided then all items types will be assumed identical</p></dd>
 
 
@@ -116,13 +127,39 @@ assumed to be orthogonal standard normal (i.e., an identity matrix)</p></dd>
 
 
 <dt id="arg-key">key<a class="anchor" aria-label="anchor" href="#arg-key"></a></dt>
-<dd><p>scoring key required for nested-logit models. See <code><a href="https://philchalmers.github.io/mirt/reference/mirt.html" class="external-link">mirt</a></code> for details</p></dd>
+<dd><p>scoring key required for nested-logit models, and used by <code>'mcm'</code> items. The values
+refer to the observed responses, and therefore start at <code>min_category</code>.
+See <code><a href="https://philchalmers.github.io/mirt/reference/mirt.html" class="external-link">mirt</a></code> for details</p></dd>
 
 
 <dt id="arg-min-category">min_category<a class="anchor" aria-label="anchor" href="#arg-min-category"></a></dt>
 <dd><p>the value representing the lowest category index. By default this is 0,
 therefore the response suitable for the first category is 0, second is 1, and so on up to
 <code>K - 1</code></p></dd>
+
+
+<dt id="arg-k">K<a class="anchor" aria-label="anchor" href="#arg-k"></a></dt>
+<dd><p>(optional) an integer vector, or single value, indicating the number of response categories
+for each item. By default this is determined from the names of the supplied parameters,
+and is therefore only required when these do not depend on the number of categories
+(e.g., <code>'btm'</code>, count, and user-defined items). <code>NA</code>s can be used for the other items</p></dd>
+
+
+<dt id="arg-item-args">item_args<a class="anchor" aria-label="anchor" href="#arg-item-args"></a></dt>
+<dd><p>a list of additional options for the items, passed to <code><a href="https://philchalmers.github.io/mirt/reference/mirt.html" class="external-link">mirt</a></code>
+(e.g., <code>list(monopoly.k = 2)</code>). Items are named <code>'Item.1'</code>, <code>'Item.2'</code>,
+and so on. Rating scale items are placed in their own blocks unless <code>grsm.block</code> or
+<code>rsm.block</code> are supplied</p></dd>
+
+
+<dt id="arg-spline-args">spline_args<a class="anchor" aria-label="anchor" href="#arg-spline-args"></a></dt>
+<dd><p>a named list of options for the spline items, passed to <code><a href="https://philchalmers.github.io/mirt/reference/mirt.html" class="external-link">mirt</a></code>.
+Uses the same item names as <code>item_args</code></p></dd>
+
+
+<dt id="arg-customitems">customItems<a class="anchor" aria-label="anchor" href="#arg-customitems"></a></dt>
+<dd><p>a named list of items created by <code><a href="https://philchalmers.github.io/mirt/reference/createItem.html" class="external-link">createItem</a></code>, where the names are
+used in <code>itemtype</code>. Parameters that are not supplied use the values stored in these objects</p></dd>
 
 </dl></div>
     <div class="section level2">
@@ -184,6 +221,13 @@ Multidimensional Item Response Theory Applications. <em>Journal of Statistical S
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/stats/coef.html" class="external-link">coef</a></span><span class="op">(</span><span class="va">obj</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://philchalmers.github.io/mirt/reference/itemplot.html" class="external-link">itemplot</a></span><span class="op">(</span><span class="va">obj</span>, <span class="fl">51</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://philchalmers.github.io/mirt/reference/itemplot.html" class="external-link">itemplot</a></span><span class="op">(</span><span class="va">obj</span>, <span class="fl">1</span>, drop.zeros<span class="op">=</span><span class="cn">TRUE</span><span class="op">)</span></span></span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co">### graded rating scale items with different numbers of categories</span></span></span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="va">pars4</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>a1 <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">1.2</span>, <span class="fl">.8</span><span class="op">)</span>, b1 <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">.5</span>, <span class="fl">1.5</span><span class="op">)</span>, b2 <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="op">-</span><span class="fl">1</span>, <span class="op">-</span><span class="fl">.5</span>, <span class="fl">0</span><span class="op">)</span>, </span></span>
+<span class="r-in"><span>                    b3 <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="cn">NA</span>, <span class="cn">NA</span>, <span class="op">-</span><span class="fl">1</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">obj</span> <span class="op">&lt;-</span> <span class="fu">generate.mirt_object</span><span class="op">(</span><span class="va">pars4</span>, itemtype <span class="op">=</span> <span class="st">'grsm'</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/stats/coef.html" class="external-link">coef</a></span><span class="op">(</span><span class="va">obj</span><span class="op">)</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="op">}</span> <span class="co"># }</span></span></span>
 </code></pre></div>

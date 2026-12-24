@@ -164,7 +164,7 @@ multistage <- function(design, person, test){
 res_ms <- mirtCAT(mo = mo, local_pattern = pats, start_item = sample(routing, 1),
                   design = list(customNextItem = multistage), progress = FALSE)
 res_ms[[1]]$items_answered
-#>  [1] 54 29 57 22 38  1 14 48 33 19 23 17  9 12 49
+#>  [1] 19 39 16 32 53 14 38  1 48 33 23 17  9 12 49
 ```
 
 The `subset` argument of
