@@ -51,6 +51,8 @@ mirtCAT_preamble_internal <-
     {
         sessionName <- 'MASTER'
         check_dots_design(...)
+        if(missing(start_item) && !is.null(design$shadow) && !identical(design$shadow, FALSE))
+            start_item <- criteria
         if(!is.null(.MCE$currentSessionName)) .MCE$currentSessionName <- NULL
         is_adaptive <- !is.null(mo)
         Names <- if(!is.null(mo)) colnames(mo@Data$data) else NULL
@@ -196,7 +198,17 @@ mirtCAT_preamble_internal <-
                 start_item <- rep(start_item, nrow(local_pattern))
             stopifnot(length(start_item) == nrow(local_pattern))
         }
-        if(is.character(start_item)){
+        if(useShadow(design_object)){
+            if(is.null(local_pattern) && !is.null(design_object@shadow$exposure_max))
+                stop('exposure_max in shadow is only available for off-line runs. Supply the ',
+                     'eligibility probabilities to exposure instead', call.=FALSE)
+            checkShadow(person=person_object, design=design_object, test=test_object,
+                        start_item=design_object@start_item)
+        }
+        if(is.character(start_item) && useShadow(design_object) && !design_elements){
+            # depends on each examinee's eligible items, so selected when their session begins
+            design_object@shadow$start_criteria <- start_item
+        } else if(is.character(start_item)){
             tmp <- design_object@criteria
             tmp2 <- integer(length(design_object@start_item))
             for(i in seq_len(length(design_object@start_item))){
@@ -267,6 +279,8 @@ mirtCAT_post_internal <- function(person, design, has_answers = FALSE, GUI = FAL
                     clientData = if(GUI) person[[i]]$clientData)
         if(length(person[[i]]$state))
             ret$state <- person[[i]]$state
+        if(length(person[[i]]$shadow))
+            ret$shadow <- person[[i]]$shadow
         if(length(person[[i]]$true_thetas))
             ret$true_thetas <- person[[i]]$true_thetas
         if(design@classify_type == 'CI'){

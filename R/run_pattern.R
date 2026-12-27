@@ -9,6 +9,11 @@ run_local <- function(responses, nfact, start_item, nitems, thetas.start_in,
                                              else thetas.start_in, 
                              score=score, Info_thetas_cov=Info_thetas_cov, ID=n)
         item <- design@start_item[n]
+        if(useShadow(design)){
+            drawEligibility(person, design=design, nitems=nitems)
+            # the first item is selected from the first shadow test
+            if(is.na(item)) item <- startShadowItem(person=person, test=test, design=design, n=n)
+        }
         person$items_answered[1L] <- item
         
         for(i in 2L:(ncol(responses)+1L)){
@@ -38,12 +43,19 @@ run_local <- function(responses, nfact, start_item, nitems, thetas.start_in,
             if(!is.null(attr(item, 'design'))) design <- attr(item, 'design')
             person$items_answered[i] <- as.integer(item)
         }
+        if(useShadow(design)) updateShadowCounter(person, design=design)
         return(person)
     }
     if(length(design@person_properties)){
         if(nrow(design@person_properties) != nrow(responses))
             stop('person_properties does not have the same number of rows as the local_pattern input',
                  call.=FALSE)
+    }
+    if(!is.null(design@shadow$exposure_max)){
+        # eligibility depends on the previous examinees
+        if(!is.null(cl) && nrow(responses) > 1L)
+            stop('exposure_max in shadow can not be used in parallel (cl)', call.=FALSE)
+        design@shadow$counter <- shadowCounter(nitems)
     }
     Info_thetas_cov <- solve(test@gp$gcov)
     if(is.null(cl) || nrow(responses) == 1L){

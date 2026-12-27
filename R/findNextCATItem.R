@@ -197,7 +197,11 @@ findNextItem <- function(x, person = NULL, test = NULL, design = NULL, criteria 
         design@criteria <- criteria
     if(design@criteria == 'custom' && is.null(objective))
         stop('Please specify a valid selection criteria in findNextItem()', call.=FALSE)
-    ret <- if(!is.null(objective)){
+    ret <- if(!is.null(objective) && useShadow(design)){
+        stopifnot(is.numeric(objective) && length(objective) == test@length)
+        findNextShadowItem(person=person, test=test, design=design, subset=subset,
+                           all_index=all_index, objective=objective, ...)
+    } else if(!is.null(objective)){
         findNextItem.lp(objective, person=person, design=design,
                         test=test, all_index=all_index, ...)
     } else {
@@ -213,6 +217,9 @@ findNextCATItem <- function(person, test, design, subset = NULL, start = TRUE,
     #heavy lifting CAT stuff just to find new item
     if(all(is.na(person$responses)) && start)
         return(design@start_item)
+    if(useShadow(design) && !values)
+        return(findNextShadowItem(person=person, test=test, design=design, subset=subset,
+                                  all_index=all_index))
     lastitem <- sum(!is.na(person$items_answered))
     person$valid_item[enemyItems(person=person, design=design)] <- FALSE
     not_answered <- is.na(person$raw_responses)

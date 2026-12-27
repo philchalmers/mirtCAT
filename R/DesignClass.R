@@ -49,7 +49,8 @@ Design <- setClass(Class = "Design",
                              Update.thetas = 'function',
                              constr_fun = 'function',
                              stage = 'integer',
-                             allow_constrain_breaks = 'logical'),
+                             allow_constrain_breaks = 'logical',
+                             shadow = 'list'),
                    validity = function(object) return(TRUE)
 )
 
@@ -155,9 +156,17 @@ setMethod("initialize", signature(.Object = "Design"),
                   if(!all(dnames %in% gnames))
                       stop('The following inputs to design are invalid: ',
                            paste0(dnames[!(dnames %in% gnames)], ' '), call.=FALSE)
-                  if(!is.null(design$content)){
-                      .Object@use_content <- TRUE
+                  .Object@shadow <- shadowSetup(design, criteria=criteria, preCAT=preCAT,
+                                                nitems=nitems)
+                  if(!is.null(design$content) && length(design$content) != nitems &&
+                     useShadow(.Object))
+                      stop('content vector length not equal to number of items', call.=FALSE)
+                  if(!is.null(design$content))
                       .Object@content <- factor(design$content)
+                  # content_prop is not required when shadow tests use content_bounds
+                  if(!is.null(design$content) && is.null(.Object@shadow$content_bounds)){
+                      # content is balanced by the shadow tests rather than the heuristic
+                      .Object@use_content <- !useShadow(.Object)
                       if(!mirt:::closeEnough(sum(design$content_prop)-1, -1e-6, 1e-6))
                           stop('content_prop does not sum to 1', call.=FALSE)
                       tmp <- design$content_prop
@@ -182,6 +191,9 @@ setMethod("initialize", signature(.Object = "Design"),
                       .Object@min_items <- as.integer(design$min_items)
                   if(!is.null(design$max_items))
                       .Object@max_items <- as.integer(design$max_items)
+                  # the constraints are only guaranteed to hold for the complete shadow test
+                  if(useShadow(.Object) && is.null(design$min_items))
+                      .Object@min_items <- .Object@max_items
                   if(!is.null(design$classify)){
                       .Object@classify_type <- 'CI'
                       .Object@classify <- design$classify

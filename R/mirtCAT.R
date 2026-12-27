@@ -519,6 +519,48 @@
 #'     See \code{\link{findNextItem}} for further details and examples
 #'   }
 #'   
+#'   \item{\code{shadow}}{either \code{TRUE} or a list, used to select items with the shadow
+#'     testing approach (van der Linden, 2005). Default does not use shadow testing. 
+#'     
+#'     Before each item is selected a complete test with \code{max_items} items (which must be 
+#'     supplied) is assembled via \code{\link[lpSolve]{lp}}. This test contains all previously 
+#'     administered items, satisfies all of the constraints below, and maximizes the sum of the 
+#'     \code{criteria} values over the remaining items. The best remaining item in this test 
+#'     is then administered. The following design elements are treated as constraints:
+#'     
+#'     \describe{
+#'       \item{\code{content}}{the number of items in each content domain. By default this is
+#'         \code{content_prop * max_items}, rounded down for the minimum and up for the maximum.
+#'         Alternatively, \code{shadow = list(content_bounds = ...)} accepts a two-column matrix with 
+#'         the minimum and maximum number of items, and one named row per content domain, in which
+#'         case \code{content_prop} is not required}
+#'       \item{\code{constraints}}{at most one item from each \code{independent} set (i.e., enemy 
+#'         items) is included, \code{ordered} and \code{unordered} sets are included completely
+#'         or not at all, and \code{excluded} items are never included}
+#'       \item{\code{exposure}}{values between 0 and 1 are the probabilities that each item is
+#'         eligible for a given examinee, determined once before the first item. Alternatively, 
+#'         \code{shadow = list(exposure_max = ...)} accepts a target maximum exposure rate for all items, 
+#'         where the probabilities are updated after each examinee in an off-line run (van der Linden 
+#'         and Veldkamp, 2004). Observed rates can be slightly above the target. Eligibility is ignored 
+#'         for an examinee if no shadow test exists without the ineligible items. Integer values of 
+#'         \code{exposure} sample from the best items in the shadow test}
+#'       \item{\code{constr_fun}}{any further constraints, which are added to those above}
+#'     }
+#'     
+#'     The first item is also selected from a shadow test unless \code{start_item} is specified.
+#'     Because constraints such as minimum content counts only hold for the complete test, 
+#'     \code{min_items} defaults to \code{max_items}; use a smaller value to allow the other 
+#'     stopping rules to terminate the test early. For multidimensional tests criteria which 
+#'     include the prior information (e.g., \code{'DPrule'}) are recommended because
+#'     the information matrix is singular for the first few items otherwise. 
+#'     
+#'     The returned object contains a \code{shadow} list with the \code{eligible} items, their 
+#'     \code{eligibility_prob}, whether eligibility was ignored (\code{relaxed}), and the 
+#'     assembled shadow \code{tests}. For multiple examinees the \code{eligibility_prob} vector of the last
+#'     one can be supplied to \code{exposure} in a live session. Not available with 
+#'     \code{preCAT}, \code{customNextItem}, or \code{customStop_only}
+#'   }
+#'   
 #'   \item{\code{test_properties}}{a user-defined \code{data.frame} object to be used
 #'     with a supplied \code{customNextItem} function. This should be used to define particular
 #'     properties inherent to the test items (e.g., whether they are experimental, have a particular
@@ -797,6 +839,12 @@
 #' Multidimensional Item Response Theory Applications. \emph{Journal of Statistical Software, 71}(5), 
 #' 1-39. \doi{10.18637/jss.v071.i05}
 #' 
+#' van der Linden, W. J. (2005). \emph{Linear models for optimal test design}. Springer.
+#'
+#' van der Linden, W. J., & Veldkamp, B. P. (2004). Constraining item exposure in computerized 
+#' adaptive testing with shadow tests. \emph{Journal of Educational and Behavioral Statistics, 29}(3), 
+#' 273-291.
+#'
 #' @keywords computerized adaptive testing
 #' 
 #' @examples
@@ -914,6 +962,8 @@ mirtCAT <- function(df = NULL, mo = NULL, method = 'MAP', criteria = 'seq',
                     progress = FALSE, primeCluster = TRUE, customTypes = list(), 
                     design = list(), shinyGUI = list(), preCAT = list(), ...)
 {   
+    if(missing(start_item) && !is.null(design$shadow) && !identical(design$shadow, FALSE))
+        start_item <- criteria
     sessionName <- 'MASTER' 
     .MCE[[sessionName]]$complete <- TRUE
     .MCE[[sessionName]]$prevClick <- as.integer(NA)

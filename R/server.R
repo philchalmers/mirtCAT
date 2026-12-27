@@ -322,7 +322,12 @@ server <- function(input, output, session) {
             
             if(!.MCE[[sessionName]]$design@stop_now){
                 printDebug("Find next item", level = 2)
-                item <- if(all(is.na(.MCE[[sessionName]]$person$items_answered))) .MCE[[sessionName]]$design@start_item
+                item <- if(all(is.na(.MCE[[sessionName]]$person$items_answered))){
+                    if(useShadow(.MCE[[sessionName]]$design) && is.na(.MCE[[sessionName]]$design@start_item))
+                        startShadowItem(person=.MCE[[sessionName]]$person, test=.MCE[[sessionName]]$test, 
+                                        design=.MCE[[sessionName]]$design)
+                    else .MCE[[sessionName]]$design@start_item
+                }
                     else findNextCATItem(person=.MCE[[sessionName]]$person, test=.MCE[[sessionName]]$test, 
                                         design=.MCE[[sessionName]]$design, start=FALSE)
                 .MCE[[sessionName]]$item <- item
