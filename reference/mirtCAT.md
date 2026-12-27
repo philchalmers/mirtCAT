@@ -756,6 +756,71 @@ plot(
       [`findNextItem`](https://philchalmers.github.io/mirtCAT/reference/findNextItem.md)
       for further details and examples
 
+  `shadow`
+
+  :   either `TRUE` or a list, used to select items with the shadow
+      testing approach (van der Linden, 2005). Default does not use
+      shadow testing.
+
+      Before each item is selected a complete test with `max_items`
+      items (which must be supplied) is assembled via
+      [`lp`](https://rdrr.io/pkg/lpSolve/man/lp.html). This test
+      contains all previously administered items, satisfies all of the
+      constraints below, and maximizes the sum of the `criteria` values
+      over the remaining items. The best remaining item in this test is
+      then administered. The following design elements are treated as
+      constraints:
+
+      `content`
+
+      :   the number of items in each content domain. By default this is
+          `content_prop * max_items`, rounded down for the minimum and
+          up for the maximum. Alternatively,
+          `shadow = list(content_bounds = ...)` accepts a two-column
+          matrix with the minimum and maximum number of items, and one
+          named row per content domain, in which case `content_prop` is
+          not required
+
+      `constraints`
+
+      :   at most one item from each `independent` set (i.e., enemy
+          items) is included, `ordered` and `unordered` sets are
+          included completely or not at all, and `excluded` items are
+          never included
+
+      `exposure`
+
+      :   values between 0 and 1 are the probabilities that each item is
+          eligible for a given examinee, determined once before the
+          first item. Alternatively, `shadow = list(exposure_max = ...)`
+          accepts a target maximum exposure rate for all items, where
+          the probabilities are updated after each examinee in an
+          off-line run (van der Linden and Veldkamp, 2004). Observed
+          rates can be slightly above the target. Eligibility is ignored
+          for an examinee if no shadow test exists without the
+          ineligible items. Integer values of `exposure` sample from the
+          best items in the shadow test
+
+      `constr_fun`
+
+      :   any further constraints, which are added to those above
+
+      The first item is also selected from a shadow test unless
+      `start_item` is specified. Because constraints such as minimum
+      content counts only hold for the complete test, `min_items`
+      defaults to `max_items`; use a smaller value to allow the other
+      stopping rules to terminate the test early. For multidimensional
+      tests criteria which include the prior information (e.g.,
+      `'DPrule'`) are recommended because the information matrix is
+      singular for the first few items otherwise.
+
+      The returned object contains a `shadow` list with the `eligible`
+      items, their `eligibility_prob`, whether eligibility was ignored
+      (`relaxed`), and the assembled shadow `tests`. For multiple
+      examinees the `eligibility_prob` vector of the last one can be
+      supplied to `exposure` in a live session. Not available with
+      `preCAT`, `customNextItem`, or `customStop_only`
+
   `test_properties`
 
   :   a user-defined `data.frame` object to be used with a supplied
@@ -1201,6 +1266,13 @@ Chalmers, R. P. (2016). Generating Adaptive and Non-Adaptive Test
 Interfaces for Multidimensional Item Response Theory Applications.
 *Journal of Statistical Software, 71*(5), 1-39.
 [doi:10.18637/jss.v071.i05](https://doi.org/10.18637/jss.v071.i05)
+
+van der Linden, W. J. (2005). *Linear models for optimal test design*.
+Springer.
+
+van der Linden, W. J., & Veldkamp, B. P. (2004). Constraining item
+exposure in computerized adaptive testing with shadow tests. *Journal of
+Educational and Behavioral Statistics, 29*(3), 273-291.
 
 Chalmers, R., P. (2012). mirt: A Multidimensional Item Response Theory
 Package for the R Environment. *Journal of Statistical Software, 48*(6),

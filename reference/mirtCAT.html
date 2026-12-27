@@ -695,6 +695,52 @@ were to use the <code>good_dog</code> function then <code>df</code> should be de
     See <code><a href="findNextItem.html">findNextItem</a></code> for further details and examples</p></dd>
 
 
+  <dt><code>shadow</code></dt>
+<dd><p>either <code>TRUE</code> or a list, used to select items with the shadow
+    testing approach (van der Linden, 2005). Default does not use shadow testing.</p>
+<p>Before each item is selected a complete test with <code>max_items</code> items (which must be
+    supplied) is assembled via <code><a href="https://rdrr.io/pkg/lpSolve/man/lp.html" class="external-link">lp</a></code>. This test contains all previously
+    administered items, satisfies all of the constraints below, and maximizes the sum of the
+    <code>criteria</code> values over the remaining items. The best remaining item in this test
+    is then administered. The following design elements are treated as constraints:</p>
+<p></p><dl><dt><code>content</code></dt>
+<dd><p>the number of items in each content domain. By default this is
+        <code>content_prop * max_items</code>, rounded down for the minimum and up for the maximum.
+        Alternatively, <code>shadow = list(content_bounds = ...)</code> accepts a two-column matrix with
+        the minimum and maximum number of items, and one named row per content domain, in which
+        case <code>content_prop</code> is not required</p></dd>
+
+      <dt><code>constraints</code></dt>
+<dd><p>at most one item from each <code>independent</code> set (i.e., enemy
+        items) is included, <code>ordered</code> and <code>unordered</code> sets are included completely
+        or not at all, and <code>excluded</code> items are never included</p></dd>
+
+      <dt><code>exposure</code></dt>
+<dd><p>values between 0 and 1 are the probabilities that each item is
+        eligible for a given examinee, determined once before the first item. Alternatively,
+        <code>shadow = list(exposure_max = ...)</code> accepts a target maximum exposure rate for all items,
+        where the probabilities are updated after each examinee in an off-line run (van der Linden
+        and Veldkamp, 2004). Observed rates can be slightly above the target. Eligibility is ignored
+        for an examinee if no shadow test exists without the ineligible items. Integer values of
+        <code>exposure</code> sample from the best items in the shadow test</p></dd>
+
+      <dt><code>constr_fun</code></dt>
+<dd><p>any further constraints, which are added to those above</p></dd>
+
+
+</dl><p>The first item is also selected from a shadow test unless <code>start_item</code> is specified.
+    Because constraints such as minimum content counts only hold for the complete test,
+    <code>min_items</code> defaults to <code>max_items</code>; use a smaller value to allow the other
+    stopping rules to terminate the test early. For multidimensional tests criteria which
+    include the prior information (e.g., <code>'DPrule'</code>) are recommended because
+    the information matrix is singular for the first few items otherwise.</p>
+<p>The returned object contains a <code>shadow</code> list with the <code>eligible</code> items, their
+    <code>eligibility_prob</code>, whether eligibility was ignored (<code>relaxed</code>), and the
+    assembled shadow <code>tests</code>. For multiple examinees the <code>eligibility_prob</code> vector of the last
+    one can be supplied to <code>exposure</code> in a live session. Not available with
+    <code>preCAT</code>, <code>customNextItem</code>, or <code>customStop_only</code></p></dd>
+
+
   <dt><code>test_properties</code></dt>
 <dd><p>a user-defined <code>data.frame</code> object to be used
     with a supplied <code>customNextItem</code> function. This should be used to define particular
@@ -1098,6 +1144,10 @@ Package for the R Environment. <em>Journal of Statistical Software, 48</em>(6), 
 <p>Chalmers, R. P. (2016). Generating Adaptive and Non-Adaptive Test Interfaces for
 Multidimensional Item Response Theory Applications. <em>Journal of Statistical Software, 71</em>(5),
 1-39. <a href="https://doi.org/10.18637/jss.v071.i05" class="external-link">doi:10.18637/jss.v071.i05</a></p>
+<p>van der Linden, W. J. (2005). <em>Linear models for optimal test design</em>. Springer.</p>
+<p>van der Linden, W. J., &amp; Veldkamp, B. P. (2004). Constraining item exposure in computerized
+adaptive testing with shadow tests. <em>Journal of Educational and Behavioral Statistics, 29</em>(3),
+273-291.</p>
 <p>Chalmers, R., P. (2012). mirt: A Multidimensional Item Response Theory
 Package for the R Environment. <em>Journal of Statistical Software, 48</em>(6), 1-29.
 <a href="https://doi.org/10.18637/jss.v048.i06" class="external-link">doi:10.18637/jss.v048.i06</a></p>
