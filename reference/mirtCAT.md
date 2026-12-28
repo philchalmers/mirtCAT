@@ -1074,6 +1074,55 @@ plot(
   :   label of the button on the last page when `fullscreen` is used.
       Default is `"Close"`
 
+  `window_switch`
+
+  :   what to do when the respondent leaves the test window while items
+      are being administered (e.g., by switching to another program or
+      browser tab, or minimizing the window). Can be `'ignore'`
+      (default); `'record'` to only record each instance; `'warn'` to
+      also show a warning; or `'end'` to end the test, which keeps the
+      responses submitted so far. Instances are returned in the
+      `window_switches` element. Works with and without `fullscreen`.
+
+      This detects switching but does not prevent it, and cannot detect
+      looking at a phone or at another program that is visible beside
+      the test. Pop-ups from other programs that take the focus are also
+      counted, so consider allowing some instances via
+      `window_switch_max`
+
+  `window_switch_max`
+
+  :   number of times the window may be left before
+      `window_switch = 'end'` ends the test, where a warning is shown
+      each time. Default is 0, which ends the test the first time
+
+  `window_switch_msg`
+
+  :   a two part character vector with the warning, and the message that
+      replaces the last page when the test was ended for this reason
+
+  `clipboard`
+
+  :   how to treat copied and pasted text while items are being
+      administered. Can be `'allow'` (default); `'record'` to record
+      when text is copied, cut, or pasted; or `'block'` to also prevent
+      text from being pasted. Text that is dragged into a response is
+      treated the same as pasted text. Instances, including the blocked
+      attempts, are returned in the `clipboard` element. This includes
+      the text itself, and may therefore contain something that the
+      respondent pasted by accident.
+
+      Text that was retyped, dictated, or inserted by software that
+      imitates typing is not detected or blocked, nor are screenshots.
+      Note that `'block'` also prevents respondents from moving text
+      within their own response in this way
+
+  `clipboard_msg`
+
+  :   message shown when `clipboard = 'block'` has prevented text from
+      being pasted. Default is
+      `"Pasting text is not allowed during this test."`
+
 - preCAT:
 
   a list object which can be used to specify a pre-CAT block in which
@@ -1234,6 +1283,23 @@ structure:
 
   (only included when non-empty) a named list of user-defined elements,
   such as those returned by a `customUpdateThetas` function
+
+- `window_switches`:
+
+  (only included when `shinyGUI$window_switch` is used) a data.frame
+  with one row for each time the respondent left the test window,
+  containing the `item` shown at the time, the `time` this occurred, the
+  number of `seconds` until the respondent returned (`NA` if they did
+  not return), and whether this `ended_test`
+
+- `clipboard`:
+
+  (only included when `shinyGUI$clipboard` is `'record'` or `'block'`) a
+  data.frame with one row for each time text was copied, cut, pasted, or
+  dropped into a response. Contains the `item` shown at the time, the
+  `time` this occurred, the `action` (`'copy'`, `'cut'`, `'paste'`, or
+  `'drop'`), whether it was `blocked`, the number of `characters`, and
+  the `text` (up to the first 10,000 characters)
 
 ## Details
 

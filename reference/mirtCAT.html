@@ -960,6 +960,45 @@ were to use the <code>good_dog</code> function then <code>df</code> should be de
      Default is <code>"Close"</code></p></dd>
 
 
+   <dt><code>window_switch</code></dt>
+<dd><p>what to do when the respondent leaves the test window while items are being
+     administered (e.g., by switching to another program or browser tab, or minimizing the window).
+     Can be <code>'ignore'</code> (default); <code>'record'</code> to only record each instance; <code>'warn'</code> to also
+     show a warning; or <code>'end'</code> to end the test, which keeps the responses submitted so far.
+     Instances are returned in the <code>window_switches</code> element. Works with and without <code>fullscreen</code>.</p>
+<p>This detects switching but does not prevent it, and cannot detect looking at a phone or at another
+     program that is visible beside the test. Pop-ups from other programs that take the focus
+     are also counted, so consider allowing some instances via <code>window_switch_max</code></p></dd>
+
+
+   <dt><code>window_switch_max</code></dt>
+<dd><p>number of times the window may be left before
+     <code>window_switch = 'end'</code> ends the test, where a warning is shown each time. Default is 0, which
+     ends the test the first time</p></dd>
+
+
+   <dt><code>window_switch_msg</code></dt>
+<dd><p>a two part character vector with the warning, and the message that replaces
+     the last page when the test was ended for this reason</p></dd>
+
+
+   <dt><code>clipboard</code></dt>
+<dd><p>how to treat copied and pasted text while items are being administered.
+     Can be <code>'allow'</code> (default); <code>'record'</code> to record when text is copied, cut, or pasted; or
+     <code>'block'</code> to also prevent text from being pasted. Text that is dragged into a response is
+     treated the same as pasted text. Instances, including the blocked attempts, are
+     returned in the <code>clipboard</code> element. This includes the text itself, and may therefore contain
+     something that the respondent pasted by accident.</p>
+<p>Text that was retyped, dictated, or inserted by software that imitates typing is not
+     detected or blocked, nor are screenshots. Note that <code>'block'</code> also prevents respondents from
+     moving text within their own response in this way</p></dd>
+
+
+   <dt><code>clipboard_msg</code></dt>
+<dd><p>message shown when <code>clipboard = 'block'</code> has prevented text from being
+     pasted. Default is <code>"Pasting text is not allowed during this test."</code></p></dd>
+
+
 
 </dl></dd>
 
@@ -1113,6 +1152,21 @@ standard error. To obtain the 95% interval use <code>SE = 1.96</code> (from the 
   <dt><code>state</code></dt>
 <dd><p>(only included when non-empty) a named list of user-defined elements,
     such as those returned by a <code>customUpdateThetas</code> function</p></dd>
+
+
+  <dt><code>window_switches</code></dt>
+<dd><p>(only included when <code>shinyGUI$window_switch</code> is used) a data.frame with
+    one row for each time the respondent left the test window, containing the <code>item</code> shown at the time,
+    the <code>time</code> this occurred, the number of <code>seconds</code> until the respondent returned (<code>NA</code> if they
+    did not return), and whether this <code>ended_test</code></p></dd>
+
+
+  <dt><code>clipboard</code></dt>
+<dd><p>(only included when <code>shinyGUI$clipboard</code> is <code>'record'</code> or <code>'block'</code>) a data.frame with
+    one row for each time text was copied, cut, pasted, or dropped into a response. Contains the <code>item</code>
+    shown at the time, the <code>time</code> this occurred, the <code>action</code> (<code>'copy'</code>, <code>'cut'</code>,
+    <code>'paste'</code>, or <code>'drop'</code>), whether it was <code>blocked</code>, the number of <code>characters</code>, and the <code>text</code>
+    (up to the first 10,000 characters)</p></dd>
 
 
 

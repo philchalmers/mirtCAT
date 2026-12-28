@@ -380,6 +380,53 @@ to its executable instead of `TRUE`. Note that this only hides the
 desktop. It is not a secure environment, as respondents can still switch
 to other programs.
 
+## Detecting when respondents leave the test
+
+`window_switch` notes each time the respondent leaves the test window
+while answering items, such as by opening another program or browser
+tab. This works in full-screen and ordinary browser windows, and for
+hosted tests.
+
+``` r
+
+# record only
+res <- mirtCAT(df, shinyGUI = list(window_switch = 'record'))
+res$window_switches
+
+# warn the first two times, then end the test
+res <- mirtCAT(df, shinyGUI = list(window_switch = 'end', window_switch_max = 2))
+```
+
+Use `window_switch = 'warn'` to show a warning without ever ending the
+test, and `window_switch_msg` to change the wording. Switching is
+detected rather than prevented, and looking at a phone or at another
+program visible beside the test cannot be detected. As pop-ups from
+other programs can also take the focus, it is safer to allow a few
+instances before ending a test.
+
+## Preventing pasted responses
+
+For short and long answer items the response should usually be typed by
+the respondent. Setting `clipboard = 'block'` prevents text from being
+pasted or dragged into a response, shows a short message (see
+`clipboard_msg`), and records the attempt along with the item. Login and
+demographic pages are not affected.
+
+``` r
+
+res <- mirtCAT(df, shinyGUI = list(clipboard = 'block', window_switch = 'record'))
+res$clipboard
+```
+
+Use `clipboard = 'record'` to record the same information without
+blocking anything. A paste is not evidence of cheating by itself, as
+respondents may move text around within their own answer, which
+`'block'` also prevents. Comparing the pasted `text` with earlier
+`'copy'` and `'cut'` rows, and with `res$window_switches`, helps to tell
+these apart. Since the text is stored, consider informing respondents
+that it will be. Text that was retyped from another source cannot be
+detected.
+
 ## Hosting the interface
 
 [`mirtCAT()`](https://philchalmers.github.io/mirtCAT/reference/mirtCAT.md)
