@@ -251,7 +251,9 @@ findNextCATItem <- function(person, test, design, subset = NULL, start = TRUE,
     }
     if(criteria %in% c('MEI', 'MEPV', 'IKL', 'IKLP', 'IKLn', 'IKLPn')){
         # one row per response category of each candidate item
-        possible_patterns <- matrix(person$responses, sum(K[which_not_answered]),
+        responses <- person$responses
+        responses[design@items_not_scored] <- NA
+        possible_patterns <- matrix(responses, sum(K[which_not_answered]),
                                     length(not_answered), byrow=TRUE)
         row <- 1L
         row_loc <- numeric(nrow(possible_patterns))
