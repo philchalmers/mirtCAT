@@ -21,6 +21,8 @@ from R with `vignette(package = 'mirtCAT')`:
     ([`vignette('multidimensional', package = 'mirtCAT')`](https://philchalmers.github.io/mirtCAT/articles/multidimensional.md))
 8.  Customizing the graphical user interface
     ([`vignette('gui-customization', package = 'mirtCAT')`](https://philchalmers.github.io/mirtCAT/articles/gui-customization.md))
+9.  Shadow testing
+    ([`vignette('shadow-testing', package = 'mirtCAT')`](https://philchalmers.github.io/mirtCAT/articles/shadow-testing.md))
 
 Additional examples, workshop material, exercise files, and instructions
 for hosting `mirtCAT` applications that have been generated with `knitr`

@@ -48,6 +48,7 @@
     <li><a class="dropdown-item" href="../articles/custom-algorithms.html">6. Customizing the CAT algorithm</a></li>
     <li><a class="dropdown-item" href="../articles/multidimensional.html">7. Multidimensional CATs</a></li>
     <li><a class="dropdown-item" href="../articles/gui-customization.html">8. Customizing the graphical user interface</a></li>
+    <li><a class="dropdown-item" href="../articles/shadow-testing.html">9. Shadow testing</a></li>
   </ul>
 </li>
 <li class="nav-item dropdown">
@@ -62,6 +63,7 @@
     <li><a class="dropdown-item" href="../articles/custom-algorithms.html">6. Customizing the CAT algorithm</a></li>
     <li><a class="dropdown-item" href="../articles/multidimensional.html">7. Multidimensional CATs</a></li>
     <li><a class="dropdown-item" href="../articles/gui-customization.html">8. Customizing the graphical user interface</a></li>
+    <li><a class="dropdown-item" href="../articles/shadow-testing.html">9. Shadow testing</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><a class="dropdown-item" href="../articles/index.html">More articles...</a></li>
   </ul>
@@ -332,6 +334,11 @@ already-administered items forced into the solution, and the most
 informative not-yet-administered item from the shadow test is given
 next. This guarantees that every completed test satisfies all the
 constraints.</p>
+<p>This section builds the approach by hand, which is the most flexible
+option. For the common case of content, enemy item, testlet, and
+exposure requirements, <code>design$shadow</code> does this
+automatically from the usual inputs; see the <em>Shadow testing</em>
+tutorial.</p>
 <p>In <code>mirtCAT</code> the constraints are supplied as a function
 <code>constr_fun(design, person, test)</code> returning a
 <code>data.frame</code> with one row per constraint: the coefficients

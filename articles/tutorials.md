@@ -18,6 +18,7 @@ with `vignette(package = 'mirtCAT')`.
 | [6. Customizing the CAT algorithm](https://philchalmers.github.io/mirtCAT/articles/custom-algorithms.md) | Accessing the internal objects; custom item selection; custom ability estimation |
 | [7. Multidimensional CATs](https://philchalmers.github.io/mirtCAT/articles/multidimensional.md) | A two-dimensional item bank; selection criteria for MCATs; weighting the dimensions; multi-unidimensional (blocked) MCATs; inspecting multidimensional criteria |
 | [8. Customizing the graphical user interface](https://philchalmers.github.io/mirtCAT/articles/gui-customization.md) | Item formats through `df`; the surrounding pages and text with `shinyGUI`; look and feel; Designing Original Graphical Stimuli (DOGS); a completely custom layout; hosting the interface |
+| [9. Shadow testing](https://philchalmers.github.io/mirtCAT/articles/shadow-testing.md) | How a shadow test is assembled and updated; content, enemy item and testlet constraints; custom constraints; limiting item exposure; running it in the interface |
 
 Older examples, workshop materials and instructions for hosting
 `mirtCAT` applications are listed on the [mirtCAT

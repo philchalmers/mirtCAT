@@ -19,6 +19,8 @@
   CATs](https://philchalmers.github.io/mirtCAT/articles/multidimensional.md):
 - [8. Customizing the graphical user
   interface](https://philchalmers.github.io/mirtCAT/articles/gui-customization.md):
+- [9. Shadow
+  testing](https://philchalmers.github.io/mirtCAT/articles/shadow-testing.md):
 
 ### Other
 
