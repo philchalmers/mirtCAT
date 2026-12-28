@@ -23,7 +23,7 @@ object may be omitted."></head><body>
 
     <a class="navbar-brand me-2" href="../index.html">mirtCAT</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.15.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.15.2</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -940,6 +940,24 @@ were to use the <code>good_dog</code> function then <code>df</code> should be de
    <dt><code>ui</code></dt>
 <dd><p>a shiny UI function used to define the interface. If <code>NULL</code>, the
      default one will be used. See <code>mirtCAT:::default_UI</code> for the internal code definition</p></dd>
+
+
+   <dt><code>fullscreen</code></dt>
+<dd><p>logical; run the session in a full-screen browser window that covers
+     the desktop until the window is closed? Default is <code>FALSE</code>, which uses the default web browser.
+     Setting to <code>TRUE</code> requires Google Chrome, Microsoft Edge, or Chromium to be installed,
+     where the first of these located is used. Alternatively, a character string with the path to one
+     of these browsers' executable may be supplied.</p>
+<p>The window has no controls of its own, therefore a button to close it is added to the last page.
+     The session can be left early by pressing Alt+F4 (Cmd+Q on macOS), in which case the
+     responses collected up to that point are returned. Note that this is not a secure test environment
+     as respondents can still switch to other programs. Only applies to interfaces started by
+     <code>mirtCAT()</code>, and is ignored when using <code><a href="createShinyGUI.html">createShinyGUI</a></code></p></dd>
+
+
+   <dt><code>close_button</code></dt>
+<dd><p>label of the button on the last page when <code>fullscreen</code> is used.
+     Default is <code>"Close"</code></p></dd>
 
 
 

@@ -1050,6 +1050,30 @@ plot(
       default one will be used. See `mirtCAT:::default_UI` for the
       internal code definition
 
+  `fullscreen`
+
+  :   logical; run the session in a full-screen browser window that
+      covers the desktop until the window is closed? Default is `FALSE`,
+      which uses the default web browser. Setting to `TRUE` requires
+      Google Chrome, Microsoft Edge, or Chromium to be installed, where
+      the first of these located is used. Alternatively, a character
+      string with the path to one of these browsers' executable may be
+      supplied.
+
+      The window has no controls of its own, therefore a button to close
+      it is added to the last page. The session can be left early by
+      pressing Alt+F4 (Cmd+Q on macOS), in which case the responses
+      collected up to that point are returned. Note that this is not a
+      secure test environment as respondents can still switch to other
+      programs. Only applies to interfaces started by `mirtCAT()`, and
+      is ignored when using
+      [`createShinyGUI`](https://philchalmers.github.io/mirtCAT/reference/createShinyGUI.md)
+
+  `close_button`
+
+  :   label of the button on the last page when `fullscreen` is used.
+      Default is `"Close"`
+
 - preCAT:
 
   a list object which can be used to specify a pre-CAT block in which

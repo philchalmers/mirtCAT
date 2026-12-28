@@ -359,6 +359,27 @@ myUI <- function(){
 res <- mirtCAT(df, shinyGUI = list(ui = myUI))
 ```
 
+## Full-screen sessions
+
+For in-person testing the interface can cover the whole screen until the
+respondent is finished. Setting `fullscreen = TRUE` opens the session in
+a full-screen Chrome, Edge, or Chromium window, and
+[`mirtCAT()`](https://philchalmers.github.io/mirtCAT/reference/mirtCAT.md)
+returns the results once the window is closed.
+
+``` r
+
+res <- mirtCAT(df, shinyGUI = list(fullscreen = TRUE))
+```
+
+A button to close the window is added to the last page (see
+`close_button` to change its label). To leave a session early press
+Alt+F4, or Cmd+Q on macOS, which returns the responses collected so far.
+If the browser is installed in an unusual location then supply the path
+to its executable instead of `TRUE`. Note that this only hides the
+desktop. It is not a secure environment, as respondents can still switch
+to other programs.
+
 ## Hosting the interface
 
 [`mirtCAT()`](https://philchalmers.github.io/mirtCAT/reference/mirtCAT.md)

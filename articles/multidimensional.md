@@ -87,7 +87,7 @@ res <- mirtCAT(mo = mo, local_pattern = pats[1, ], criteria = 'DPrule',
                design = list(min_SEM = c(0.4, 0.4), max_items = 40))
 print(res)
 #>  n.items.answered   Theta_1    Theta_2 SE.Theta_1 SE.Theta_2
-#>                15 0.2357145 -0.3697289   0.345149   0.396204
+#>                15 0.2357145 -0.3697289  0.3451491   0.396204
 plot(res)
 ```
 
