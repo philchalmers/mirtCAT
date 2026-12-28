@@ -825,7 +825,9 @@ were to use the <code>good_dog</code> function then <code>df</code> should be de
    <dt><code>begin_message</code></dt>
 <dd><p>Text to display on the page prior to beginning the CAT. Default is
      <code>"Click the action button to begin."</code> for scored tests whereby a <code>mo</code> object has been include,
-     while the default is <code>""</code> for non-scored tests (which disables the page).</p></dd>
+     while the default is <code>""</code> for non-scored tests (which disables the page).
+     When <code>preCAT$tutorial</code> is used this page follows the practice items, and the default states that these are
+     complete</p></dd>
 
 
   <dt><code>demographics</code></dt>
@@ -965,24 +967,24 @@ were to use the <code>good_dog</code> function then <code>df</code> should be de
 
    <dt><code>window_switch</code></dt>
 <dd><p>what to do when the respondent leaves the test window while items are being
-     administered (e.g., by switching to another program or browser tab, or minimizing the window).
-     Can be <code>'ignore'</code> (default); <code>'record'</code> to only record each instance; <code>'warn'</code> to also
-     show a warning; or <code>'end'</code> to end the test, which keeps the responses submitted so far.
-     Instances are returned in the <code>window_switches</code> element. Works with and without <code>fullscreen</code>.</p>
+      administered (e.g., by switching to another program or browser tab, or minimizing the window).
+      Can be <code>'ignore'</code> (default); <code>'record'</code> to only record each instance; <code>'warn'</code> to also
+      show a warning; or <code>'end'</code> to end the test, which keeps the responses submitted so far.
+      Instances are returned in the <code>window_switches</code> element. Works with and without <code>fullscreen</code>.</p>
 <p>This detects switching but does not prevent it, and cannot detect looking at a phone or at another
-     program that is visible beside the test. Pop-ups from other programs that take the focus
-     are also counted, so consider allowing some instances via <code>window_switch_max</code></p></dd>
+      program that is visible beside the test. Pop-ups from other programs that take the focus
+      are also counted, so consider allowing some instances via <code>window_switch_max</code></p></dd>
 
 
    <dt><code>window_switch_max</code></dt>
 <dd><p>number of times the window may be left before
-     <code>window_switch = 'end'</code> ends the test, where a warning is shown each time. Default is 0, which
-     ends the test the first time</p></dd>
+      <code>window_switch = 'end'</code> ends the test, where a warning is shown each time. Default is 0, which
+      ends the test the first time</p></dd>
 
 
    <dt><code>window_switch_msg</code></dt>
 <dd><p>a two part character vector with the warning, and the message that replaces
-     the last page when the test was ended for this reason</p></dd>
+      the last page when the test was ended for this reason</p></dd>
 
 
    <dt><code>clipboard</code></dt>
@@ -1002,15 +1004,21 @@ were to use the <code>good_dog</code> function then <code>df</code> should be de
      pasted. Default is <code>"Pasting text is not allowed during this test."</code></p></dd>
 
 
+   <dt><code>feedback_msg</code></dt>
+<dd><p>a two part character vector shown after correct and incorrect responses to the
+     <code>preCAT$tutorial</code> items. Default is <code>c('Correct.', 'Incorrect.')</code>. Use empty strings to
+     omit</p></dd>
+
+
 
 </dl></dd>
 
 
 <dt id="arg-precat">preCAT<a class="anchor" aria-label="anchor" href="#arg-precat"></a></dt>
 <dd><p>a list object which can be used to specify a pre-CAT block in which
-  different test properties may be applied prior to beginning the CAT session. If the
-  list is empty, no preCAT block will be used. All of the following elements are required
-  to use the <code>preCAT</code> input:</p>
+  different test properties may be applied prior to beginning the CAT session, and to present
+  practice items before the test begins (see <code>tutorial</code>). If the list is empty, neither is used.
+  The <code>max_items</code> element is required to use a pre-CAT block:</p>
 <p></p><dl><dt><code>min_items</code></dt>
 <dd><p>minimum number of items to administer before the CAT session begins.
       Default is 0</p></dd>
@@ -1037,6 +1045,30 @@ were to use the <code>good_dog</code> function then <code>df</code> should be de
 <dd><p>logical; terminate the preCAT stage when there is variability in the
       response pattern (i.e., when maximum-likelihood estimation contains a potential optimum)?
       Default is FALSE</p></dd>
+
+
+    <dt><code>tutorial</code></dt>
+<dd><p>a <code>data.frame</code> of practice items that show respondents how the
+      items work, with the same columns as <code>df</code> (use <code>Type = 'none'</code> for a page with only
+      instructions). Can be used with or without a pre-CAT block, which would follow it. These items are
+      separate from the item bank: they are not included in <code>df</code> or <code>mo</code>, do not require
+      item parameters, and have no effect on the item selection, scoring, number of items, or time limit
+      of the test.</p>
+<p>All items are presented in order after the <code>demographics</code> page, and are followed by
+      <code>shinyGUI$begin_message</code> to indicate that the test is about to begin. If an answer is
+      provided then respondents are told whether they were correct (see <code>shinyGUI$feedback_msg</code>),
+      where all of the answers must be selected for <code>'checkbox'</code> items, and <code>'rankselect'</code> items require
+      the rank of each option (<code>Answer.1</code> for <code>Option.1</code>, and so on). Set <code>Mastery = TRUE</code> to repeat an item
+      until it is correct. An additional character column called <code>Feedback</code> can
+      be included with text (or HTML) to show after the response, regardless of what it was; use <code>NA</code>
+      for items without feedback.</p>
+<p>Window switches and pasted text are not monitored during the practice items. Ignored in off-line
+      runs (i.e., when using <code>local_pattern</code>)</p></dd>
+
+
+    <dt><code>tutorial_AnswerFuns</code></dt>
+<dd><p>(optional) a list of functions to determine whether the responses to the
+      <code>tutorial</code> items are correct, with one element per item (see <code>AnswerFuns</code>)</p></dd>
 
 
 </dl></dd>
@@ -1170,6 +1202,13 @@ standard error. To obtain the 95% interval use <code>SE = 1.96</code> (from the 
     shown at the time, the <code>time</code> this occurred, the <code>action</code> (<code>'copy'</code>, <code>'cut'</code>,
     <code>'paste'</code>, or <code>'drop'</code>), whether it was <code>blocked</code>, the number of <code>characters</code>, and the <code>text</code>
     (up to the first 10,000 characters)</p></dd>
+
+
+  <dt><code>tutorial</code></dt>
+<dd><p>(only included when <code>preCAT$tutorial</code> is used) a data.frame with one row for each
+    completed practice item, containing the <code>item</code> (row in <code>tutorial</code>), the last <code>response</code>, whether
+    this was <code>correct</code> (<code>NA</code> if there is no answer), the number of <code>attempts</code>, and the
+    <code>seconds</code> taken</p></dd>
 
 
 
@@ -1362,6 +1401,20 @@ Multidimensional Item Response Theory Applications. <em>Journal of Statistical S
 <span class="r-in"><span><span class="co"># resume test this way if test was stopped early (and temp files were saved)</span></span></span>
 <span class="r-in"><span><span class="va">res</span> <span class="op">&lt;-</span> <span class="fu">mirtCAT</span><span class="op">(</span><span class="va">df</span>, <span class="va">mod</span>, shinyGUI <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>temp_file <span class="op">=</span> <span class="va">wdf</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">res</span><span class="op">)</span></span></span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co">#-----------------------------------------</span></span></span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co">### practice items before the test, which do not require parameters in mod</span></span></span>
+<span class="r-in"><span><span class="va">tutorial</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span></span>
+<span class="r-in"><span>    Question <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">'&lt;h3&gt;Practice&lt;/h3&gt; These questions do not count towards your score.'</span>,</span></span>
+<span class="r-in"><span>                 <span class="st">'2 + 2 = ?'</span>, <span class="st">'Select all of the even numbers.'</span><span class="op">)</span>,</span></span>
+<span class="r-in"><span>    Type <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">'none'</span>, <span class="st">'radio'</span>, <span class="st">'checkbox'</span><span class="op">)</span>,</span></span>
+<span class="r-in"><span>    Option.1 <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="cn">NA</span>, <span class="st">'3'</span>, <span class="st">'1'</span><span class="op">)</span>, Option.2 <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="cn">NA</span>, <span class="st">'4'</span>, <span class="st">'2'</span><span class="op">)</span>, Option.3 <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="cn">NA</span>, <span class="st">'5'</span>, <span class="st">'4'</span><span class="op">)</span>,</span></span>
+<span class="r-in"><span>    Answer.1 <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="cn">NA</span>, <span class="st">'4'</span>, <span class="st">'2'</span><span class="op">)</span>, Answer.2 <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="cn">NA</span>, <span class="cn">NA</span>, <span class="st">'4'</span><span class="op">)</span>,</span></span>
+<span class="r-in"><span>    Mastery <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="cn">FALSE</span>, <span class="cn">TRUE</span>, <span class="cn">FALSE</span><span class="op">)</span>,</span></span>
+<span class="r-in"><span>    Feedback <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="cn">NA</span>, <span class="st">'Only one option can be selected.'</span>, <span class="st">'More than one option can be selected.'</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">res</span> <span class="op">&lt;-</span> <span class="fu">mirtCAT</span><span class="op">(</span><span class="va">df</span>, <span class="va">mod</span>, criteria <span class="op">=</span> <span class="st">'MI'</span>, preCAT <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>tutorial <span class="op">=</span> <span class="va">tutorial</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="va">res</span><span class="op">)</span><span class="op">$</span><span class="va">tutorial</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="op">}</span> <span class="co"># }</span></span></span>
 </code></pre></div>

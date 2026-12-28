@@ -179,6 +179,44 @@ page can report results (for example, a score or a classification) to
 the respondent. Setting `firstpage` to an empty list removes the welcome
 page.
 
+### Practice questions before the test
+
+Respondents who have not seen an item type before can practise with it
+first. Practice items are supplied to `preCAT` in a separate `tutorial`
+`data.frame`, which has the same columns as `df`. They are not part of
+the item bank, so they need no parameters in `mo` and have no effect on
+item selection, scoring, or the time limit of the test.
+
+``` r
+
+tutorial <- data.frame(
+    Question = c('<h3>How this test works</h3> The next questions show each type of item.
+                  They do not count towards your score.',
+                 'What is the capital of France?', 'Select all prime numbers.',
+                 'Choose any value.'),
+    Type = c('none', 'radio', 'checkbox', 'slider'),
+    Option.1 = c(NA, 'Paris', '2', NA), Option.2 = c(NA, 'Rome', '3', NA),
+    Option.3 = c(NA, 'Madrid', '4', NA),
+    Answer.1 = c(NA, 'Paris', '2', NA), Answer.2 = c(NA, NA, '3', NA),
+    Mastery = c(FALSE, TRUE, FALSE, FALSE),
+    Feedback = c(NA, 'Only one option can be selected.',
+                 'More than one option can be selected.', NA),
+    min = 0, max = 10, step = 1)
+```
+
+Items with an answer tell the respondent whether they were correct,
+`Feedback` adds an explanation, and `Mastery` repeats the item until the
+answer is correct. The `shinyGUI$begin_message` page follows the last
+practice item, so that it is clear when the test itself begins.
+
+``` r
+
+res <- mirtCAT(df_scored, mo, criteria = 'MI', AnswerFuns = AnswerFuns,
+               preCAT = list(tutorial = tutorial),
+               shinyGUI = list(begin_message = 'Practice is over. The test starts now.'))
+res$tutorial   # responses to the practice items
+```
+
 ### Demographics
 
 A page of questions can be presented before the test starts. Any `shiny`

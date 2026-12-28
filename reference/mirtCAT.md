@@ -912,7 +912,9 @@ plot(
   :   Text to display on the page prior to beginning the CAT. Default is
       `"Click the action button to begin."` for scored tests whereby a
       `mo` object has been include, while the default is `""` for
-      non-scored tests (which disables the page).
+      non-scored tests (which disables the page). When `preCAT$tutorial`
+      is used this page follows the practice items, and the default
+      states that these are complete
 
   `demographics`
 
@@ -1128,12 +1130,19 @@ plot(
       being pasted. Default is
       `"Pasting text is not allowed during this test."`
 
+  `feedback_msg`
+
+  :   a two part character vector shown after correct and incorrect
+      responses to the `preCAT$tutorial` items. Default is
+      `c('Correct.', 'Incorrect.')`. Use empty strings to omit
+
 - preCAT:
 
   a list object which can be used to specify a pre-CAT block in which
   different test properties may be applied prior to beginning the CAT
-  session. If the list is empty, no preCAT block will be used. All of
-  the following elements are required to use the `preCAT` input:
+  session, and to present practice items before the test begins (see
+  `tutorial`). If the list is empty, neither is used. The `max_items`
+  element is required to use a pre-CAT block:
 
   `min_items`
 
@@ -1163,6 +1172,38 @@ plot(
   :   logical; terminate the preCAT stage when there is variability in
       the response pattern (i.e., when maximum-likelihood estimation
       contains a potential optimum)? Default is FALSE
+
+  `tutorial`
+
+  :   a `data.frame` of practice items that show respondents how the
+      items work, with the same columns as `df` (use `Type = 'none'` for
+      a page with only instructions). Can be used with or without a
+      pre-CAT block, which would follow it. These items are separate
+      from the item bank: they are not included in `df` or `mo`, do not
+      require item parameters, and have no effect on the item selection,
+      scoring, number of items, or time limit of the test.
+
+      All items are presented in order after the `demographics` page,
+      and are followed by `shinyGUI$begin_message` to indicate that the
+      test is about to begin. If an answer is provided then respondents
+      are told whether they were correct (see `shinyGUI$feedback_msg`),
+      where all of the answers must be selected for `'checkbox'` items,
+      and `'rankselect'` items require the rank of each option
+      (`Answer.1` for `Option.1`, and so on). Set `Mastery = TRUE` to
+      repeat an item until it is correct. An additional character column
+      called `Feedback` can be included with text (or HTML) to show
+      after the response, regardless of what it was; use `NA` for items
+      without feedback.
+
+      Window switches and pasted text are not monitored during the
+      practice items. Ignored in off-line runs (i.e., when using
+      `local_pattern`)
+
+  `tutorial_AnswerFuns`
+
+  :   (optional) a list of functions to determine whether the responses
+      to the `tutorial` items are correct, with one element per item
+      (see `AnswerFuns`)
 
 - ...:
 
@@ -1305,6 +1346,13 @@ structure:
   `time` this occurred, the `action` (`'copy'`, `'cut'`, `'paste'`, or
   `'drop'`), whether it was `blocked`, the number of `characters`, and
   the `text` (up to the first 10,000 characters)
+
+- `tutorial`:
+
+  (only included when `preCAT$tutorial` is used) a data.frame with one
+  row for each completed practice item, containing the `item` (row in
+  `tutorial`), the last `response`, whether this was `correct` (`NA` if
+  there is no answer), the number of `attempts`, and the `seconds` taken
 
 ## Details
 
@@ -1517,6 +1565,20 @@ res <- mirtCAT(df, mod, shinyGUI = list(temp_file = wdf))
 # resume test this way if test was stopped early (and temp files were saved)
 res <- mirtCAT(df, mod, shinyGUI = list(temp_file = wdf))
 print(res)
+
+#-----------------------------------------
+
+### practice items before the test, which do not require parameters in mod
+tutorial <- data.frame(
+    Question = c('<h3>Practice</h3> These questions do not count towards your score.',
+                 '2 + 2 = ?', 'Select all of the even numbers.'),
+    Type = c('none', 'radio', 'checkbox'),
+    Option.1 = c(NA, '3', '1'), Option.2 = c(NA, '4', '2'), Option.3 = c(NA, '5', '4'),
+    Answer.1 = c(NA, '4', '2'), Answer.2 = c(NA, NA, '4'),
+    Mastery = c(FALSE, TRUE, FALSE),
+    Feedback = c(NA, 'Only one option can be selected.', 'More than one option can be selected.'))
+res <- mirtCAT(df, mod, criteria = 'MI', preCAT = list(tutorial = tutorial))
+summary(res)$tutorial
 
 } # }
 ```

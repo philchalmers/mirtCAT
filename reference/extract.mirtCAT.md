@@ -97,6 +97,11 @@ extracted.
 
   a list of useful information from shiny's `session$clientData`
 
+- `tutorial`:
+
+  a data.frame with the responses to the practice items when
+  `preCAT$tutorial` is used
+
 ## The 'design' argument
 
 - `items_not_scored`:

@@ -175,6 +175,11 @@ With `response_variance = TRUE` the pre-CAT block terminates as soon as
 there is variability in the responses (but only after `min_items` items,
 and never after more than `max_items`).
 
+The items in this block come from the item bank and count towards the
+ability estimate. To let respondents practise with items that do not
+count, see `preCAT$tutorial` in the *Customizing the graphical user
+interface* tutorial.
+
 ## Under the hood: stepping through a CAT
 
 To understand (or debug) a design it is often useful to run a session
