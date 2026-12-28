@@ -195,6 +195,10 @@ response, with already-administered items forced into the solution, and the most
 informative not-yet-administered item from the shadow test is given next. This guarantees
 that every completed test satisfies all the constraints.
 
+This section builds the approach by hand, which is the most flexible option. For the common
+case of content, enemy item, testlet, and exposure requirements, `design$shadow` does this
+automatically from the usual inputs; see the *Shadow testing* tutorial.
+
 In `mirtCAT` the constraints are supplied as a function `constr_fun(design, person, test)`
 returning a `data.frame` with one row per constraint: the coefficients for each item,
 followed by the direction and the right-hand side. The `lpSolve` package then solves the

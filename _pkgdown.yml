@@ -29,6 +29,8 @@ navbar:
         href: articles/multidimensional.html
       - text: "8. Customizing the graphical user interface"
         href: articles/gui-customization.html
+      - text: "9. Shadow testing"
+        href: articles/shadow-testing.html
 
 articles:
 - title: Tutorials
@@ -43,6 +45,7 @@ articles:
   - custom-algorithms
   - multidimensional
   - gui-customization
+  - shadow-testing
 - title: Other
   contents:
   - mirtCAT-vignettes
