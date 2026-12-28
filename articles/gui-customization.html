@@ -437,7 +437,7 @@ press Alt+F4, or Cmd+Q on macOS, which returns the responses collected
 so far. If the browser is installed in an unusual location then supply
 the path to its executable instead of <code>TRUE</code>. Note that this
 only hides the desktop. It is not a secure environment, as respondents
-can still switch to other programs.</p>
+can still switch to other programs (see <a href="#high-stakes-tests">High-stakes tests</a> for an alternative).</p>
 </div>
 <div class="section level2">
 <h2 id="detecting-when-respondents-leave-the-test">Detecting when respondents leave the test<a class="anchor" aria-label="anchor" href="#detecting-when-respondents-leave-the-test"></a>
@@ -517,6 +517,56 @@ object.</p>
 <p>Step-by-step instructions for setting up a personal server and for
 hosting on shinyapps.io are available on the <a href="https://github.com/philchalmers/mirtCAT/wiki" class="external-link">mirtCAT
 wiki</a>.</p>
+</div>
+<div class="section level2">
+<h2 id="high-stakes-tests">High-stakes tests<a class="anchor" aria-label="anchor" href="#high-stakes-tests"></a>
+</h2>
+<p>The <code>fullscreen</code>, <code>window_switch</code>, and
+<code>clipboard</code> options discourage cheating, but they do not lock
+the computer. When the results have important consequences a dedicated
+lockdown browser is recommended, such as <a href="https://safeexambrowser.org" class="external-link">Safe Exam Browser</a> (SEB), which is
+available for Windows, macOS, and iOS/iPadOS. On Windows, for example,
+it disables the taskbar, the Start menu, and switching to programs that
+have not been permitted.</p>
+<p>SEB is separate software that must be installed on each testing
+computer, and <code>mirtCAT</code> has no built-in support for it. As it
+opens a web address, the general setup is as follows.</p>
+<ol style="list-style-type: decimal">
+<li><p>Host the test as described in <a href="#hosting-the-interface">Hosting the interface</a>. This also keeps
+the item bank and answer key off the respondents’ computers.</p></li>
+<li><p>In SEB’s configuration tool, enter the address of the hosted test
+as the <em>Start URL</em>.</p></li>
+<li>
+<p>Choose a <em>quit link</em>, which is an address that closes SEB
+when it is opened, and include it on the last page of the test. The
+address below is only an example, and must be the same as the one
+entered in SEB.</p>
+<div class="sourceCode" id="cb23"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">lastpage</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">person</span><span class="op">)</span><span class="op">{</span></span>
+<span>    <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="fu"><a href="https://rstudio.github.io/htmltools/reference/builder.html" class="external-link">h5</a></span><span class="op">(</span><span class="st">'You have completed the test.'</span><span class="op">)</span>,</span>
+<span>         <span class="va">tags</span><span class="op">$</span><span class="fu">a</span><span class="op">(</span>href <span class="op">=</span> <span class="st">'https://my-server.org/finished'</span>, <span class="st">'Close the test'</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="op">}</span></span>
+<span><span class="fu"><a href="../reference/mirtCAT_preamble.html">mirtCAT_preamble</a></span><span class="op">(</span>df <span class="op">=</span> <span class="va">df</span>, mo <span class="op">=</span> <span class="va">mo</span>, criteria <span class="op">=</span> <span class="st">'MI'</span>, final_fun <span class="op">=</span> <span class="va">final_fun</span>,</span>
+<span>                 shinyGUI <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>lastpage <span class="op">=</span> <span class="va">lastpage</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+</li>
+<li><p>Set a <em>quit password</em>, so that SEB cannot be closed early,
+and an <em>administrator password</em>, so that respondents cannot edit
+the settings. Neither should be given to respondents. Then save the
+settings as a file for <em>starting an exam</em>, and have respondents
+open this file to begin. They will be asked for the separate
+<em>settings password</em> if you used one to encrypt it.</p></li>
+</ol>
+<p>The names of these settings may differ between versions, so please
+refer to the <a href="https://www.safeexambrowser.org/windows/win_usermanual_en.html" class="external-link">SEB
+documentation</a>. Try the complete setup on a testing computer before
+using it with respondents, including that the responses are saved by
+<code>final_fun</code>.</p>
+<p>Note that <code>mirtCAT</code> does not check which browser is being
+used. Anyone with the address of the test could therefore open it in an
+ordinary browser, so avoid sharing the address itself and supervise the
+session where possible. SEB can <a href="https://www.safeexambrowser.org/developer/seb-config-key.html" class="external-link">identify
+itself to the server</a>, though this must be verified by the server
+that hosts the test.</p>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>

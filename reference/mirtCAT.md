@@ -1067,7 +1067,12 @@ plot(
       secure test environment as respondents can still switch to other
       programs. Only applies to interfaces started by `mirtCAT()`, and
       is ignored when using
-      [`createShinyGUI`](https://philchalmers.github.io/mirtCAT/reference/createShinyGUI.md)
+      [`createShinyGUI`](https://philchalmers.github.io/mirtCAT/reference/createShinyGUI.md).
+
+      For high-stakes tests consider hosting the interface and having
+      respondents open it in a dedicated lockdown browser, such as Safe
+      Exam Browser (<https://safeexambrowser.org>). See the GUI
+      customization vignette for details
 
   `close_button`
 
