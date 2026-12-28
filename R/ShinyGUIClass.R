@@ -32,7 +32,12 @@ ShinyGUI <- setRefClass("ShinyGUI",
                                     ui = 'function',
                                     theme = 'character',
                                     fullscreen = 'ANY',
-                                    close_button = 'character'),
+                                    close_button = 'character',
+                                    window_switch = 'character',
+                                    window_switch_max = 'numeric',
+                                    window_switch_msg = 'character',
+                                    clipboard = 'character',
+                                    clipboard_msg = 'character'),
                       
                       methods = list(
                           initialize = function(questions, df, shinyGUI, adaptive, CustomTypes, Timer){
@@ -79,6 +84,12 @@ ShinyGUI <- setRefClass("ShinyGUI",
                               title <<- 'mirtCAT'
                               fullscreen <<- FALSE
                               close_button <<- 'Close'
+                              clipboard <<- 'allow'
+                              clipboard_msg <<- 'Pasting text is not allowed during this test.'
+                              window_switch <<- 'ignore'
+                              window_switch_max <<- 0
+                              window_switch_msg <<- c('You have left the test window. Please stay in this window until the test is complete.',
+                                                      'The test has ended because you left the test window.')
                               author <<- 'Author information'
                               instructions <<- c("To progress through the interface, click on the action button below.",
                                                  "Next")
@@ -112,7 +123,9 @@ ShinyGUI <- setRefClass("ShinyGUI",
                                               'lastpage', 'css', 'stem_dims', 'forced_choice', 'stem_locations',
                                               'begin_message', 'ui', 'password', 'stem_default_format',
                                               'stem_expressions', 'theme', 'time_before_answer', 'choiceNames',
-                                              'choiceValues', 'fullscreen', 'close_button')
+                                              'choiceValues', 'fullscreen', 'close_button',
+                                              'window_switch', 'window_switch_max', 'window_switch_msg',
+                                              'clipboard', 'clipboard_msg')
                                   if(!all(dnames %in% gnames))
                                       stop('The following inputs to shinyGUI are invalid: ',
                                            paste0(dnames[!(dnames %in% gnames)], ' '), call.=FALSE)
@@ -128,6 +141,33 @@ ShinyGUI <- setRefClass("ShinyGUI",
                                   }
                                   if(!is.null(shinyGUI$close_button))
                                       close_button <<- shinyGUI$close_button
+                                  if(!is.null(shinyGUI$clipboard)){
+                                      if(!(length(shinyGUI$clipboard) == 1L && 
+                                           shinyGUI$clipboard %in% c('allow', 'record', 'block')))
+                                          stop('clipboard must be \'allow\', \'record\', or \'block\'', call.=FALSE)
+                                      clipboard <<- shinyGUI$clipboard
+                                  }
+                                  if(!is.null(shinyGUI$clipboard_msg))
+                                      clipboard_msg <<- shinyGUI$clipboard_msg
+                                  if(!is.null(shinyGUI$window_switch)){
+                                      if(!(length(shinyGUI$window_switch) == 1L && 
+                                           shinyGUI$window_switch %in% c('ignore', 'record', 'warn', 'end')))
+                                          stop('window_switch must be \'ignore\', \'record\', \'warn\', or \'end\'', call.=FALSE)
+                                      window_switch <<- shinyGUI$window_switch
+                                  }
+                                  if(!is.null(shinyGUI$window_switch_max)){
+                                      wmax <- shinyGUI$window_switch_max
+                                      if(!(is.numeric(wmax) && length(wmax) == 1L && isTRUE(wmax >= 0)))
+                                          stop('window_switch_max must be a single non-negative number', call.=FALSE)
+                                      if(window_switch != 'end')
+                                          stop('window_switch_max is only used when window_switch = \'end\'', call.=FALSE)
+                                      window_switch_max <<- wmax
+                                  }
+                                  if(!is.null(shinyGUI$window_switch_msg)){
+                                      if(!(is.character(shinyGUI$window_switch_msg) && length(shinyGUI$window_switch_msg) == 2L))
+                                          stop('window_switch_msg must be a character vector of length 2', call.=FALSE)
+                                      window_switch_msg <<- shinyGUI$window_switch_msg
+                                  }
                                   if(!is.null(shinyGUI$instructions))
                                       instructions <<- shinyGUI$instructions
                                   if(!is.null(shinyGUI$itemtimer))

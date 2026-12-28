@@ -25,8 +25,37 @@ server <- function(input, output, session) {
         invisible(NULL)
     })
     
+    switched_end <- reactiveVal(FALSE)
+    if(.MCE[[sessionName]]$shinyGUI$window_switch != 'ignore'){
+        insertUI('body', 'beforeEnd', switchScript(), immediate = TRUE)
+        observeEvent(input$mirtcat_switch, {
+            action <- recordSwitch(input$mirtcat_switch, sessionName)
+            if(action == 'warn')
+                showModal(modalDialog(.MCE[[sessionName]]$shinyGUI$window_switch_msg[1L],
+                                      footer = modalButton('OK')))
+            if(action == 'end'){
+                removeModal()
+                switched_end(TRUE) # moves dynamicUi() to the last page
+            }
+        })
+    }
+    
+    clipboard <- .MCE[[sessionName]]$shinyGUI$clipboard
+    clipboard_started <- FALSE
+    observeEvent(input$mirtcat_clipboard, {
+        if(recordClipboard(input$mirtcat_clipboard, sessionName))
+            showNotification(.MCE[[sessionName]]$shinyGUI$clipboard_msg, type = 'warning',
+                             id = 'mirtcat_clipboard_msg')
+    })
+    
     output$Main <- renderUI({
-        dynamicUi()
+        page <- dynamicUi()
+        # begins with the first item so that login and demographic pages are unaffected
+        if(clipboard != 'allow' && !clipboard_started && liveItem(.MCE[[sessionName]]) > 0L){
+            insertUI('body', 'beforeEnd', clipboardScript(clipboard == 'block'), immediate = TRUE)
+            clipboard_started <<- TRUE
+        }
+        page
     })
     
     output$currentTime <- renderText({
@@ -76,6 +105,7 @@ server <- function(input, output, session) {
         printDebug("Top of dynamicUI")
         
         click <- input$Next
+        ended <- switched_end()
         
         if(!length(.MCE[[sessionName]]$person$clientData)){
             .MCE[[sessionName]]$person$clientData <- 
@@ -364,7 +394,8 @@ server <- function(input, output, session) {
             if(.MCE[[sessionName]]$shinyGUI$temp_file != '')
                 file.remove(.MCE[[sessionName]]$shinyGUI$temp_file)
             removeUI(selector = "div:has(> #Next)", immediate = TRUE)
-            last <- .MCE[[sessionName]]$shinyGUI$lastpage(person=.MCE[[sessionName]]$person)
+            last <- if(ended) list(h5(.MCE[[sessionName]]$shinyGUI$window_switch_msg[2L]))
+                else .MCE[[sessionName]]$shinyGUI$lastpage(person=.MCE[[sessionName]]$person)
             # full-screen windows have no controls of their own
             if(!isFALSE(.MCE[[sessionName]]$shinyGUI$fullscreen) && !.MCE[[sessionName]]$host_server)
                 last <- list(last, closeButton(.MCE[[sessionName]]$shinyGUI$close_button))

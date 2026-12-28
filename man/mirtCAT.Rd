@@ -759,6 +759,37 @@ were to use the \code{good_dog} function then \code{df} should be defined as som
      
    \item{\code{close_button}}{label of the button on the last page when \code{fullscreen} is used.
      Default is \code{"Close"}}
+     
+   \item{\code{window_switch}}{what to do when the respondent leaves the test window while items are being
+     administered (e.g., by switching to another program or browser tab, or minimizing the window). 
+     Can be \code{'ignore'} (default); \code{'record'} to only record each instance; \code{'warn'} to also 
+     show a warning; or \code{'end'} to end the test, which keeps the responses submitted so far. 
+     Instances are returned in the \code{window_switches} element. Works with and without \code{fullscreen}. 
+     
+     This detects switching but does not prevent it, and cannot detect looking at a phone or at another 
+     program that is visible beside the test. Pop-ups from other programs that take the focus 
+     are also counted, so consider allowing some instances via \code{window_switch_max}}
+     
+   \item{\code{window_switch_max}}{number of times the window may be left before 
+     \code{window_switch = 'end'} ends the test, where a warning is shown each time. Default is 0, which 
+     ends the test the first time}
+     
+   \item{\code{window_switch_msg}}{a two part character vector with the warning, and the message that replaces
+     the last page when the test was ended for this reason}
+     
+   \item{\code{clipboard}}{how to treat copied and pasted text while items are being administered. 
+     Can be \code{'allow'} (default); \code{'record'} to record when text is copied, cut, or pasted; or 
+     \code{'block'} to also prevent text from being pasted. Text that is dragged into a response is 
+     treated the same as pasted text. Instances, including the blocked attempts, are 
+     returned in the \code{clipboard} element. This includes the text itself, and may therefore contain 
+     something that the respondent pasted by accident. 
+     
+     Text that was retyped, dictated, or inserted by software that imitates typing is not 
+     detected or blocked, nor are screenshots. Note that \code{'block'} also prevents respondents from 
+     moving text within their own response in this way}
+     
+   \item{\code{clipboard_msg}}{message shown when \code{clipboard = 'block'} has prevented text from being 
+     pasted. Default is \code{"Pasting text is not allowed during this test."}}
   
 }}
 
@@ -858,6 +889,17 @@ Returns a list object of class \code{'mirtCAT'} containing the following element
     
   \item{\code{state}}{(only included when non-empty) a named list of user-defined elements,
     such as those returned by a \code{customUpdateThetas} function}
+    
+  \item{\code{window_switches}}{(only included when \code{shinyGUI$window_switch} is used) a data.frame with 
+    one row for each time the respondent left the test window, containing the \code{item} shown at the time, 
+    the \code{time} this occurred, the number of \code{seconds} until the respondent returned (\code{NA} if they 
+    did not return), and whether this \code{ended_test}}
+    
+  \item{\code{clipboard}}{(only included when \code{shinyGUI$clipboard} is \code{'record'} or \code{'block'}) a data.frame with 
+    one row for each time text was copied, cut, pasted, or dropped into a response. Contains the \code{item} 
+    shown at the time, the \code{time} this occurred, the \code{action} (\code{'copy'}, \code{'cut'}, 
+    \code{'paste'}, or \code{'drop'}), whether it was \code{blocked}, the number of \code{characters}, and the \code{text} 
+    (up to the first 10,000 characters)}
     
 }
 }

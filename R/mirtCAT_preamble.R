@@ -277,6 +277,10 @@ mirtCAT_post_internal <- function(person, design, has_answers = FALSE, GUI = FAL
                     GUI_terminated_sucessfully=person[[i]]$GUI_terminated_sucessfully,
                     GUI=GUI,
                     clientData = if(GUI) person[[i]]$clientData)
+        if(GUI && .MCE[['MASTER']]$shinyGUI$window_switch != 'ignore')
+            ret$window_switches <- person[[i]]$window_switches
+        if(GUI && .MCE[['MASTER']]$shinyGUI$clipboard != 'allow')
+            ret$clipboard <- person[[i]]$clipboard
         if(length(person[[i]]$state))
             ret$state <- person[[i]]$state
         if(length(person[[i]]$shadow))
