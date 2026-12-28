@@ -24,7 +24,8 @@ Person <- setRefClass("Person",
                                     password_attempts = 'integer',
                                     terminated_early = 'logical',
                                     window_switches = 'data.frame',
-                                    clipboard = 'data.frame'),
+                                    clipboard = 'data.frame',
+                                    tutorial = 'data.frame'),
                       
                       methods = list(
                          initialize = function(nfact, nitems, thetas.start_in, score,
@@ -39,6 +40,7 @@ Person <- setRefClass("Person",
                                  terminated_early <<- FALSE
                                  window_switches <<- emptySwitches()
                                  clipboard <<- emptyClipboard()
+                                 tutorial <<- emptyTutorial()
                                  raw_responses <<- as.character(rep(NA, nitems))
                                  responses <<- as.integer(rep(NA, nitems))
                                  valid_item <<- rep(TRUE, nitems)

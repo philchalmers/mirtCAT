@@ -651,7 +651,9 @@ were to use the \code{good_dog} function then \code{df} should be defined as som
    
    \item{\code{begin_message}}{Text to display on the page prior to beginning the CAT. Default is 
      \code{"Click the action button to begin."} for scored tests whereby a \code{mo} object has been include,
-     while the default is \code{""} for non-scored tests (which disables the page).}
+     while the default is \code{""} for non-scored tests (which disables the page).
+     When \code{preCAT$tutorial} is used this page follows the practice items, and the default states that these are 
+     complete}
 
   \item{\code{demographics}}{A person information page used in the GUI for collecting 
     demographic information, generated using tools from the shiny package. For example,
@@ -745,41 +747,41 @@ were to use the \code{good_dog} function then \code{df} should be defined as som
    \item{\code{ui}}{a shiny UI function used to define the interface. If \code{NULL}, the 
      default one will be used. See \code{mirtCAT:::default_UI} for the internal code definition}
      
-   \item{\code{fullscreen}}{logical; run the session in a full-screen browser window that covers
-     the desktop until the window is closed? Default is \code{FALSE}, which uses the default web browser.
-     Setting to \code{TRUE} requires Google Chrome, Microsoft Edge, or Chromium to be installed,
-     where the first of these located is used. Alternatively, a character string with the path to one
-     of these browsers' executable may be supplied.
+   \item{\code{fullscreen}}{logical; run the session in a full-screen browser window that covers 
+     the desktop until the window is closed? Default is \code{FALSE}, which uses the default web browser. 
+     Setting to \code{TRUE} requires Google Chrome, Microsoft Edge, or Chromium to be installed, 
+     where the first of these located is used. Alternatively, a character string with the path to one 
+     of these browsers' executable may be supplied. 
      
-     The window has no controls of its own, therefore a button to close it is added to the last page.
-     The session can be left early by pressing Alt+F4 (Cmd+Q on macOS), in which case the
-     responses collected up to that point are returned. Note that this is not a secure test environment
-     as respondents can still switch to other programs. Only applies to interfaces started by
-     \code{mirtCAT()}, and is ignored when using \code{\link{createShinyGUI}}.
+     The window has no controls of its own, therefore a button to close it is added to the last page. 
+     The session can be left early by pressing Alt+F4 (Cmd+Q on macOS), in which case the 
+     responses collected up to that point are returned. Note that this is not a secure test environment 
+     as respondents can still switch to other programs. Only applies to interfaces started by 
+     \code{mirtCAT()}, and is ignored when using \code{\link{createShinyGUI}}. 
      
-     For high-stakes tests consider hosting the interface and having respondents open it in a dedicated
-     lockdown browser, such as Safe Exam Browser (\url{https://safeexambrowser.org}). See the
+     For high-stakes tests consider hosting the interface and having respondents open it in a dedicated 
+     lockdown browser, such as Safe Exam Browser (\url{https://safeexambrowser.org}). See the 
      GUI customization vignette for details}
      
-   \item{\code{close_button}}{label of the button on the last page when \code{fullscreen} is used.
+   \item{\code{close_button}}{label of the button on the last page when \code{fullscreen} is used. 
      Default is \code{"Close"}}
      
    \item{\code{window_switch}}{what to do when the respondent leaves the test window while items are being
-     administered (e.g., by switching to another program or browser tab, or minimizing the window). 
-     Can be \code{'ignore'} (default); \code{'record'} to only record each instance; \code{'warn'} to also 
-     show a warning; or \code{'end'} to end the test, which keeps the responses submitted so far. 
-     Instances are returned in the \code{window_switches} element. Works with and without \code{fullscreen}. 
+      administered (e.g., by switching to another program or browser tab, or minimizing the window). 
+      Can be \code{'ignore'} (default); \code{'record'} to only record each instance; \code{'warn'} to also 
+      show a warning; or \code{'end'} to end the test, which keeps the responses submitted so far. 
+      Instances are returned in the \code{window_switches} element. Works with and without \code{fullscreen}. 
      
-     This detects switching but does not prevent it, and cannot detect looking at a phone or at another 
-     program that is visible beside the test. Pop-ups from other programs that take the focus 
-     are also counted, so consider allowing some instances via \code{window_switch_max}}
+      This detects switching but does not prevent it, and cannot detect looking at a phone or at another 
+      program that is visible beside the test. Pop-ups from other programs that take the focus 
+      are also counted, so consider allowing some instances via \code{window_switch_max}}
      
    \item{\code{window_switch_max}}{number of times the window may be left before 
-     \code{window_switch = 'end'} ends the test, where a warning is shown each time. Default is 0, which 
-     ends the test the first time}
+      \code{window_switch = 'end'} ends the test, where a warning is shown each time. Default is 0, which 
+      ends the test the first time}
      
    \item{\code{window_switch_msg}}{a two part character vector with the warning, and the message that replaces
-     the last page when the test was ended for this reason}
+      the last page when the test was ended for this reason}
      
    \item{\code{clipboard}}{how to treat copied and pasted text while items are being administered. 
      Can be \code{'allow'} (default); \code{'record'} to record when text is copied, cut, or pasted; or 
@@ -794,13 +796,17 @@ were to use the \code{good_dog} function then \code{df} should be defined as som
      
    \item{\code{clipboard_msg}}{message shown when \code{clipboard = 'block'} has prevented text from being 
      pasted. Default is \code{"Pasting text is not allowed during this test."}}
+     
+   \item{\code{feedback_msg}}{a two part character vector shown after correct and incorrect responses to the 
+     \code{preCAT$tutorial} items. Default is \code{c('Correct.', 'Incorrect.')}. Use empty strings to 
+     omit}
   
 }}
 
 \item{preCAT}{a list object which can be used to specify a pre-CAT block in which 
-  different test properties may be applied prior to beginning the CAT session. If the
-  list is empty, no preCAT block will be used. All of the following elements are required 
-  to use the \code{preCAT} input:
+  different test properties may be applied prior to beginning the CAT session, and to present
+  practice items before the test begins (see \code{tutorial}). If the list is empty, neither is used.
+  The \code{max_items} element is required to use a pre-CAT block:
   
   \describe{
     \item{\code{min_items}}{minimum number of items to administer before the CAT session begins.
@@ -820,6 +826,28 @@ were to use the \code{good_dog} function then \code{df} should be defined as som
     \item{\code{response_variance}}{logical; terminate the preCAT stage when there is variability in the 
       response pattern (i.e., when maximum-likelihood estimation contains a potential optimum)?
       Default is FALSE}
+      
+    \item{\code{tutorial}}{a \code{data.frame} of practice items that show respondents how the 
+      items work, with the same columns as \code{df} (use \code{Type = 'none'} for a page with only 
+      instructions). Can be used with or without a pre-CAT block, which would follow it. These items are 
+      separate from the item bank: they are not included in \code{df} or \code{mo}, do not require 
+      item parameters, and have no effect on the item selection, scoring, number of items, or time limit 
+      of the test. 
+      
+      All items are presented in order after the \code{demographics} page, and are followed by 
+      \code{shinyGUI$begin_message} to indicate that the test is about to begin. If an answer is 
+      provided then respondents are told whether they were correct (see \code{shinyGUI$feedback_msg}), 
+      where all of the answers must be selected for \code{'checkbox'} items, and \code{'rankselect'} items require 
+      the rank of each option (\code{Answer.1} for \code{Option.1}, and so on). Set \code{Mastery = TRUE} to repeat an item 
+      until it is correct. An additional character column called \code{Feedback} can 
+      be included with text (or HTML) to show after the response, regardless of what it was; use \code{NA} 
+      for items without feedback.
+      
+      Window switches and pasted text are not monitored during the practice items. Ignored in off-line 
+      runs (i.e., when using \code{local_pattern})}
+      
+    \item{\code{tutorial_AnswerFuns}}{(optional) a list of functions to determine whether the responses to the
+      \code{tutorial} items are correct, with one element per item (see \code{AnswerFuns})}
 }}
 
 \item{...}{additional arguments to be passed to \code{\link[mirt]{mirt}}, \code{\link[mirt]{fscores}}, 
@@ -904,6 +932,11 @@ Returns a list object of class \code{'mirtCAT'} containing the following element
     shown at the time, the \code{time} this occurred, the \code{action} (\code{'copy'}, \code{'cut'}, 
     \code{'paste'}, or \code{'drop'}), whether it was \code{blocked}, the number of \code{characters}, and the \code{text} 
     (up to the first 10,000 characters)}
+    
+  \item{\code{tutorial}}{(only included when \code{preCAT$tutorial} is used) a data.frame with one row for each 
+    completed practice item, containing the \code{item} (row in \code{tutorial}), the last \code{response}, whether 
+    this was \code{correct} (\code{NA} if there is no answer), the number of \code{attempts}, and the 
+    \code{seconds} taken}
     
 }
 }
@@ -1063,6 +1096,20 @@ res <- mirtCAT(df, mod, shinyGUI = list(temp_file = wdf))
 # resume test this way if test was stopped early (and temp files were saved)
 res <- mirtCAT(df, mod, shinyGUI = list(temp_file = wdf))
 print(res)
+
+#-----------------------------------------
+
+### practice items before the test, which do not require parameters in mod
+tutorial <- data.frame(
+    Question = c('<h3>Practice</h3> These questions do not count towards your score.',
+                 '2 + 2 = ?', 'Select all of the even numbers.'),
+    Type = c('none', 'radio', 'checkbox'),
+    Option.1 = c(NA, '3', '1'), Option.2 = c(NA, '4', '2'), Option.3 = c(NA, '5', '4'),
+    Answer.1 = c(NA, '4', '2'), Answer.2 = c(NA, NA, '4'),
+    Mastery = c(FALSE, TRUE, FALSE),
+    Feedback = c(NA, 'Only one option can be selected.', 'More than one option can be selected.'))
+res <- mirtCAT(df, mod, criteria = 'MI', preCAT = list(tutorial = tutorial))
+summary(res)$tutorial
 
 }
 }

@@ -265,7 +265,7 @@ buildShinyElements <- function(questions, itemnames, customTypes, choiceNames, c
             }
             width <- questions$width[i]
             inline <- if(is.null(questions$inline[i])) FALSE else as.logical(questions$inline[i])
-            Qs[[i]] <- checkboxGroupInput(inputId = itemnames[i], label='', choices = cs,
+            Qs[[i]] <- checkboxGroupInput(inputId = itemnames[i], label='', choices = cs, selected = default,
                                           width=width, inline=inline, choiceNames=cNs, choiceValues=cVs)
         } else if(Type[i] == 'rankselect'){
             opts <- as.character(choices[i, !is.na(choices[i, ])])
@@ -277,7 +277,7 @@ buildShinyElements <- function(questions, itemnames, customTypes, choiceNames, c
             for(j in seq_along(out))
                 out[[j]] <- selectInput(inputId = if(j>1) paste0(itemnames[i], "_", j) else itemnames[i], 
                                         label=paste0(opts[j], ":"), 
-                                        selected = if(is.null(default)) '' else default, 
+                                        selected = if(is.null(default)) '' else default[j], 
                                         choices = cs, width=width, size=size)
             Qs[[i]] <- out
         } else if(Type[i] %in% names(customTypes)){
@@ -345,11 +345,11 @@ possible_pattern_thetas <- function(possible_patterns, test, method = 'EAP'){
 nativeTypes <- function() 
     c('radio', 'select', 'text', 'testArea', 'slider', 'checkbox', 'rankselect')
 
-stemContent <- function(pick, sessionName){
-    if(!is.na(.MCE[[sessionName]]$shinyGUI$stem_expressions[pick])){
-        return(eval(parse(text=.MCE[[sessionName]]$shinyGUI$stem_expressions[pick])))
+stemContent <- function(pick, sessionName, gui = .MCE[[sessionName]]$shinyGUI){
+    if(!is.na(gui$stem_expressions[pick])){
+        return(eval(parse(text=gui$stem_expressions[pick])))
     } else {
-        file <- .MCE[[sessionName]]$shinyGUI$stem_locations[pick]
+        file <- gui$stem_locations[pick]
         empty <- is.na(file)
         if(!empty){
             if(grepl('\\.[mM][dD]$', file)){

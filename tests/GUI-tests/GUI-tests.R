@@ -391,3 +391,20 @@ df <- data.frame(Question = questions, Options=options, Type = c("myQ", 'radio',
                  tab=tabs, stringsAsFactors = FALSE)
 results <- mirtCAT(df = df, customTypes=list(myQ=myfun))
 summary(results)
+
+#------------------------------------------------------------
+# practice items before the test, one for each input type
+tutorial <- data.frame(
+    Question = c('<h3>Practice</h3> These questions do not count.', 'Pick 4 (repeats until correct).', 
+                 'Select 2 and 4.', 'Rank from smallest to largest.', 'Any value.', 'Type yes.', 
+                 'You have five seconds.'),
+    Type = c('none', 'radio', 'checkbox', 'rankselect', 'slider', 'text', 'select'),
+    Option.1 = c(NA, '3', '2', '10', NA, NA, 'a'), Option.2 = c(NA, '4', '3', '1', NA, NA, 'b'),
+    Option.3 = c(NA, '5', '4', '5', NA, NA, NA),
+    Answer.1 = c(NA, '4', '2', '3', NA, 'yes', NA), Answer.2 = c(NA, NA, '4', '1', NA, NA, NA),
+    Answer.3 = c(NA, NA, NA, '2', NA, NA, NA), Mastery = c(FALSE, TRUE, rep(FALSE, 5)),
+    Timer = c(rep(NA, 6), 5), Feedback = c(NA, 'Only one can be selected.', rep(NA, 5)),
+    min = 0, max = 10, step = 1)
+bank <- data.frame(Question = paste('Real item', 1:5), Type = 'radio', Option.1 = 'a', Option.2 = 'b')
+results <- mirtCAT(bank, preCAT = list(tutorial = tutorial), design = list(max_time = 120))
+summary(results)

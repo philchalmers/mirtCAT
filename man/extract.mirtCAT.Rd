@@ -46,6 +46,7 @@ Depending on which object is supplied, the following elements can be extracted.
   \item{\code{state}}{a named list of user-defined objects, such as the extra elements returned
     by a \code{customUpdateThetas} function (see \code{\link{mirtCAT}}). Empty by default}
   \item{\code{clientData}}{a list of useful information from shiny's \code{session$clientData}}
+  \item{\code{tutorial}}{a data.frame with the responses to the practice items when \code{preCAT$tutorial} is used}
 }
 }
 

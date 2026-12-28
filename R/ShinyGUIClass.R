@@ -37,7 +37,8 @@ ShinyGUI <- setRefClass("ShinyGUI",
                                     window_switch_max = 'numeric',
                                     window_switch_msg = 'character',
                                     clipboard = 'character',
-                                    clipboard_msg = 'character'),
+                                    clipboard_msg = 'character',
+                                    feedback_msg = 'character'),
                       
                       methods = list(
                           initialize = function(questions, df, shinyGUI, adaptive, CustomTypes, Timer){
@@ -86,6 +87,7 @@ ShinyGUI <- setRefClass("ShinyGUI",
                               close_button <<- 'Close'
                               clipboard <<- 'allow'
                               clipboard_msg <<- 'Pasting text is not allowed during this test.'
+                              feedback_msg <<- c('Correct.', 'Incorrect.')
                               window_switch <<- 'ignore'
                               window_switch_max <<- 0
                               window_switch_msg <<- c('You have left the test window. Please stay in this window until the test is complete.',
@@ -125,7 +127,7 @@ ShinyGUI <- setRefClass("ShinyGUI",
                                               'stem_expressions', 'theme', 'time_before_answer', 'choiceNames',
                                               'choiceValues', 'fullscreen', 'close_button',
                                               'window_switch', 'window_switch_max', 'window_switch_msg',
-                                              'clipboard', 'clipboard_msg')
+                                              'clipboard', 'clipboard_msg', 'feedback_msg')
                                   if(!all(dnames %in% gnames))
                                       stop('The following inputs to shinyGUI are invalid: ',
                                            paste0(dnames[!(dnames %in% gnames)], ' '), call.=FALSE)
@@ -149,6 +151,11 @@ ShinyGUI <- setRefClass("ShinyGUI",
                                   }
                                   if(!is.null(shinyGUI$clipboard_msg))
                                       clipboard_msg <<- shinyGUI$clipboard_msg
+                                  if(!is.null(shinyGUI$feedback_msg)){
+                                      if(!(is.character(shinyGUI$feedback_msg) && length(shinyGUI$feedback_msg) == 2L))
+                                          stop('feedback_msg must be a character vector of length 2', call.=FALSE)
+                                      feedback_msg <<- shinyGUI$feedback_msg
+                                  }
                                   if(!is.null(shinyGUI$window_switch)){
                                       if(!(length(shinyGUI$window_switch) == 1L && 
                                            shinyGUI$window_switch %in% c('ignore', 'record', 'warn', 'end')))

@@ -63,6 +63,7 @@ server <- function(input, output, session) {
         invalidateLater(1000, session)
         if(.MCE[[sessionName]]$person$GUI_terminated_sucessfully)
             return(NULL)
+        if(inTutorial(.MCE[[sessionName]])) return(NULL) # starts with the test
         delta_time <- as.integer(Sys.time() - .MCE[[sessionName]]$initial_start_time)
         delta_msg <- .MCE[[sessionName]]$shinyGUI$timemsg
         if(is.finite(.MCE[[sessionName]]$design@max_time)){
@@ -81,6 +82,7 @@ server <- function(input, output, session) {
         invalidateLater(200, session)
         if(.MCE[[sessionName]]$person$GUI_terminated_sucessfully || .MCE[[sessionName]]$STOP)
             return(NULL)
+        if(inTutorial(.MCE[[sessionName]])) return(tutorialTime(.MCE[[sessionName]]))
         item <- .MCE[[sessionName]]$item
         delta_msg <- .MCE[[sessionName]]$shinyGUI$timemsg
         if(!is.null(item) && !is.na(item) && .MCE[[sessionName]]$shinyGUI$timer[item] > 0){
@@ -181,6 +183,13 @@ server <- function(input, output, session) {
                     .MCE[[sessionName]]$person$demographics <- .MCE[[sessionName]]$last_demographics
                 if(.MCE[[sessionName]]$shinyGUI$temp_file != '')
                     saveRDS(.MCE[[sessionName]]$person, .MCE[[sessionName]]$shinyGUI$temp_file)
+            }
+            
+            # practice items, followed by the begin_message
+            if(click >= 2L && inTutorial(.MCE[[sessionName]])){
+                page <- tutorialPage(input, click=click, sessionName=sessionName)
+                if(!is.null(page)) return(page)
+                .MCE[[sessionName]]$initial_start_time <- Sys.time()
             }
             
             if(.MCE[[sessionName]]$shinyGUI$begin_message == "") click <- click + 1L

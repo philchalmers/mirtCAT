@@ -192,3 +192,14 @@ body:has(.mirtcat-app) { background: #f4f6f9; }
 .mirtcat-app .mirtcat-alert { color: var(--mc-danger) !important; }
 /* items are built with label = '', so drop the empty label's spacing */
 .mirtcat-app .mirtcat-card .shiny-input-container > .control-label:empty { display: none; }
+
+/* Feedback to the practice items in preCAT$tutorial */
+.mirtcat-app .mirtcat-feedback {
+    margin-top: 14px;
+    padding: 10px 14px;
+    border-left: 4px solid var(--mc-accent);
+    border-radius: 6px;
+    background: var(--mc-accent-soft);
+}
+.mirtcat-app .mirtcat-feedback.correct { border-left-color: #1b7f3b; background: #eef8f1; }
+.mirtcat-app .mirtcat-feedback.incorrect { border-left-color: var(--mc-danger); background: #fef3f2; }

@@ -84,65 +84,26 @@ mirtCAT_preamble_internal <-
                 }, local_pattern=local_pattern, item_options=item_options, mins=mo@Data$mins)
             }
         } else {
-            if(!is.data.frame(df))
-                stop('df input must be a data.frame', call.=FALSE)
-            if(any(colnames(df) == 'StemExpression'))
-                stop('StemExpression input no longer supported. Please pass raw HTML code to Question variable in df', call.=FALSE)
-            if(any(sapply(df, class) == 'factor'))
-                stop('data.frame requires characters instead of factors. 
-                        To avoid, use stringsAsFactors = FALSE in your data.frame',
-                        call.=FALSE)
-            if(is.null(df$Forced)) df$Forced <- TRUE
-            if(!is.null(df$Timer))
-                df$Forced[is.finite(df$Timer) & !is.na(df$Timer)] <- FALSE
-            nitems <- nrow(df)
-            df_rownames <- rownames(df)
-            if(is.null(shinyGUI$choiceNames))
-                shinyGUI$choiceNames <- shinyGUI$choiceValues <- vector('list', nitems)
-            if(!is.null(df$HTMLOptions)){
-                Options <- df[grepl('Option\\.', colnames(df))]
-                for(pick in which(df$HTMLOptions)){
-                    tmpopts <- lapply(na.omit(as.character(Options[pick, ])), HTML)
-                    names(tmpopts) <- NULL
-                    shinyGUI$choiceValues[[pick]] <- shinyGUI$choiceNames[[pick]] <- tmpopts
-                }
-                df$HTMLOptions <- NULL
-            }
-            df <- lapply(df, as.character)
-            df$Rendered_Question <- lapply(df$Question, function(x, fun) if(x != "") shiny::withMathJax(fun(x)),
-                                  fun=shinyGUI$stem_default_format)
-            if(length(customTypes)){
-                pick <- df$Type %in% names(customTypes)
-                df$Rendered_Question[pick] <- ''
-            }
-            if(length(names(shinyGUI$choiceNames)) > 0L && any(names(shinyGUI$choiceNames) %in% df_rownames)){
-                tmp <- vector('list', nitems)
-                names(tmp) <- df_rownames
-                for(nm in names(shinyGUI$choiceNames))
-                    tmp[[nm]] <- shinyGUI$choiceNames[[nm]]
-                shinyGUI$choiceNames <- tmp
-            }
-            if(length(names(shinyGUI$choiceValues)) > 0L && any(names(shinyGUI$choiceValues) %in% df_rownames)){
-                tmp <- vector('list', nitems)
-                names(tmp) <- df_rownames
-                for(nm in names(shinyGUI$choiceValues))
-                    tmp[[nm]] <- shinyGUI$choiceValues[[nm]]
-                shinyGUI$choiceValues <- tmp
-            }
-            if(length(shinyGUI$choiceNames) != nitems)
-                stop('choiceNames input is not the correct length', call.=FALSE)
-            if(length(shinyGUI$choiceValues) != nitems)
-                stop('choiceValues input is not the correct length', call.=FALSE)
-            obj <- buildShinyElements(df, itemnames = Names, customTypes=customTypes,
-                                      choiceNames=shinyGUI$choiceNames, 
-                                      choiceValues=shinyGUI$choiceValues)
-            questions <- obj$questions
-            item_answers <- obj$item_answers
-            item_options <- obj$item_options
-            shinyGUI$stem_locations <- df[["Stem"]]
-            Timer <- df[["Timer"]]
-            if(is.null(Timer)) Timer <- rep(NA, nitems)
+            items <- setupItems(df=df, shinyGUI=shinyGUI, customTypes=customTypes, Names=Names)
+            df <- items$df
+            shinyGUI <- items$shinyGUI
+            questions <- items$questions
+            item_answers <- items$item_answers
+            item_options <- items$item_options
+            Timer <- items$Timer
         }
+        tutorial <- list()
+        if(!is.null(preCAT[['tutorial']])){
+            # presented prior to the test, and only relevant to the GUI
+            if(is.null(local_pattern)){
+                tutorial <- tutorialSetup(preCAT, shinyGUI=shinyGUI, customTypes=customTypes)
+                if(is.null(shinyGUI$begin_message))
+                    shinyGUI$begin_message <- paste('The practice questions are complete.', 
+                                                    'Click the action button to begin the test.')
+            }
+        } else if(!is.null(preCAT$tutorial_AnswerFuns))
+            stop('tutorial_AnswerFuns requires a tutorial input in preCAT', call.=FALSE)
+        preCAT[['tutorial']] <- preCAT[['tutorial_AnswerFuns']] <- NULL
         if(is.null(mo)){
             dat <- matrix(c(0,1), 2L, length(questions))
             colnames(dat) <- if(!is.null(names(questions))) 
@@ -247,6 +208,7 @@ mirtCAT_preamble_internal <-
             .MCE[[sessionName]]$shift_back <- 0L
             .MCE[[sessionName]]$invalid_count <- 0L
             .MCE[[sessionName]]$shinyGUI <- shinyGUI_object
+            .MCE[[sessionName]]$tutorial <- tutorial
         }
         
         .MCE[[sessionName]]$preamble_defined <- TRUE
@@ -281,6 +243,8 @@ mirtCAT_post_internal <- function(person, design, has_answers = FALSE, GUI = FAL
             ret$window_switches <- person[[i]]$window_switches
         if(GUI && .MCE[['MASTER']]$shinyGUI$clipboard != 'allow')
             ret$clipboard <- person[[i]]$clipboard
+        if(GUI && length(.MCE[['MASTER']]$tutorial))
+            ret$tutorial <- person[[i]]$tutorial
         if(length(person[[i]]$state))
             ret$state <- person[[i]]$state
         if(length(person[[i]]$shadow))
@@ -305,3 +269,67 @@ mirtCAT_post_internal <- function(person, design, has_answers = FALSE, GUI = FAL
     return(ret.out)
 }
 
+
+# build the GUI elements given the df input
+setupItems <- function(df, shinyGUI, customTypes, Names){
+    if(!is.data.frame(df))
+        stop('df input must be a data.frame', call.=FALSE)
+    if(any(colnames(df) == 'StemExpression'))
+        stop('StemExpression input no longer supported. Please pass raw HTML code to Question variable in df', call.=FALSE)
+    if(any(sapply(df, class) == 'factor'))
+        stop('data.frame requires characters instead of factors. 
+                To avoid, use stringsAsFactors = FALSE in your data.frame',
+                call.=FALSE)
+    if(is.null(df$Forced)) df$Forced <- TRUE
+    if(!is.null(df$Timer))
+        df$Forced[is.finite(df$Timer) & !is.na(df$Timer)] <- FALSE
+    nitems <- nrow(df)
+    df_rownames <- rownames(df)
+    if(is.null(shinyGUI$choiceNames))
+        shinyGUI$choiceNames <- shinyGUI$choiceValues <- vector('list', nitems)
+    if(!is.null(df$HTMLOptions)){
+        Options <- df[grepl('Option\\.', colnames(df))]
+        for(pick in which(df$HTMLOptions)){
+            tmpopts <- lapply(na.omit(as.character(Options[pick, ])), HTML)
+            names(tmpopts) <- NULL
+            shinyGUI$choiceValues[[pick]] <- shinyGUI$choiceNames[[pick]] <- tmpopts
+        }
+        df$HTMLOptions <- NULL
+    }
+    df <- lapply(df, as.character)
+    df$Rendered_Question <- lapply(df$Question, function(x, fun) if(x != "") shiny::withMathJax(fun(x)),
+                          fun=shinyGUI$stem_default_format)
+    if(length(customTypes)){
+        pick <- df$Type %in% names(customTypes)
+        df$Rendered_Question[pick] <- ''
+    }
+    if(length(names(shinyGUI$choiceNames)) > 0L && any(names(shinyGUI$choiceNames) %in% df_rownames)){
+        tmp <- vector('list', nitems)
+        names(tmp) <- df_rownames
+        for(nm in names(shinyGUI$choiceNames))
+            tmp[[nm]] <- shinyGUI$choiceNames[[nm]]
+        shinyGUI$choiceNames <- tmp
+    }
+    if(length(names(shinyGUI$choiceValues)) > 0L && any(names(shinyGUI$choiceValues) %in% df_rownames)){
+        tmp <- vector('list', nitems)
+        names(tmp) <- df_rownames
+        for(nm in names(shinyGUI$choiceValues))
+            tmp[[nm]] <- shinyGUI$choiceValues[[nm]]
+        shinyGUI$choiceValues <- tmp
+    }
+    if(length(shinyGUI$choiceNames) != nitems)
+        stop('choiceNames input is not the correct length', call.=FALSE)
+    if(length(shinyGUI$choiceValues) != nitems)
+        stop('choiceValues input is not the correct length', call.=FALSE)
+    obj <- buildShinyElements(df, itemnames = Names, customTypes=customTypes,
+                              choiceNames=shinyGUI$choiceNames, 
+                              choiceValues=shinyGUI$choiceValues)
+    questions <- obj$questions
+    item_answers <- obj$item_answers
+    item_options <- obj$item_options
+    shinyGUI$stem_locations <- df[["Stem"]]
+    Timer <- df[["Timer"]]
+    if(is.null(Timer)) Timer <- rep(NA, nitems)
+    list(df=df, shinyGUI=shinyGUI, questions=questions, item_answers=item_answers,
+         item_options=item_options, Timer=Timer)
+}
