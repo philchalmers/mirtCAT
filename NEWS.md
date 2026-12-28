@@ -6,6 +6,10 @@
   sidebar. User `shinyGUI$css` is applied after these defaults, passing a `shinyGUI$theme` 
   continues to use `shinythemes`, and `shinyGUI$theme = 'classic'` restores the previous 
   plain Bootstrap appearance
+  
+- Setting `shinyGUI = list(fullscreen = TRUE)` will open a web browser in full screen mode 
+  instead of a windowed browser that exits when the GUI is complete. 
+  This can be terminated early using `Alt + F4`
 
 - `design$content_prop` must now be a named vector with exactly one element for each unique
   value in `design$content`. Previously misspelled or missing categories were silently given

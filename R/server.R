@@ -364,7 +364,11 @@ server <- function(input, output, session) {
             if(.MCE[[sessionName]]$shinyGUI$temp_file != '')
                 file.remove(.MCE[[sessionName]]$shinyGUI$temp_file)
             removeUI(selector = "div:has(> #Next)", immediate = TRUE)
-            return(.MCE[[sessionName]]$shinyGUI$lastpage(person=.MCE[[sessionName]]$person))
+            last <- .MCE[[sessionName]]$shinyGUI$lastpage(person=.MCE[[sessionName]]$person)
+            # full-screen windows have no controls of their own
+            if(!isFALSE(.MCE[[sessionName]]$shinyGUI$fullscreen) && !.MCE[[sessionName]]$host_server)
+                last <- list(last, closeButton(.MCE[[sessionName]]$shinyGUI$close_button))
+            return(last)
         }
         
     })

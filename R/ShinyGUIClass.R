@@ -30,7 +30,9 @@ ShinyGUI <- setRefClass("ShinyGUI",
                                     password='data.frame',
                                     css = 'character',
                                     ui = 'function',
-                                    theme = 'character'),
+                                    theme = 'character',
+                                    fullscreen = 'ANY',
+                                    close_button = 'character'),
                       
                       methods = list(
                           initialize = function(questions, df, shinyGUI, adaptive, CustomTypes, Timer){
@@ -75,6 +77,8 @@ ShinyGUI <- setRefClass("ShinyGUI",
                               }
                               
                               title <<- 'mirtCAT'
+                              fullscreen <<- FALSE
+                              close_button <<- 'Close'
                               author <<- 'Author information'
                               instructions <<- c("To progress through the interface, click on the action button below.",
                                                  "Next")
@@ -108,7 +112,7 @@ ShinyGUI <- setRefClass("ShinyGUI",
                                               'lastpage', 'css', 'stem_dims', 'forced_choice', 'stem_locations',
                                               'begin_message', 'ui', 'password', 'stem_default_format',
                                               'stem_expressions', 'theme', 'time_before_answer', 'choiceNames',
-                                              'choiceValues')
+                                              'choiceValues', 'fullscreen', 'close_button')
                                   if(!all(dnames %in% gnames))
                                       stop('The following inputs to shinyGUI are invalid: ',
                                            paste0(dnames[!(dnames %in% gnames)], ' '), call.=FALSE)
@@ -116,6 +120,14 @@ ShinyGUI <- setRefClass("ShinyGUI",
                                       ui <<- shinyGUI$ui
                                   if(!is.null(shinyGUI$theme))
                                       theme <<- shinyGUI$theme
+                                  if(!is.null(shinyGUI$fullscreen)){
+                                      fs <- shinyGUI$fullscreen
+                                      if(length(fs) != 1L || is.na(fs) || !(is.logical(fs) || is.character(fs)))
+                                          stop('fullscreen must be TRUE, FALSE, or the path to a browser', call.=FALSE)
+                                      fullscreen <<- fs
+                                  }
+                                  if(!is.null(shinyGUI$close_button))
+                                      close_button <<- shinyGUI$close_button
                                   if(!is.null(shinyGUI$instructions))
                                       instructions <<- shinyGUI$instructions
                                   if(!is.null(shinyGUI$itemtimer))

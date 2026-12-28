@@ -722,6 +722,21 @@
 #'      
 #'    \item{\code{ui}}{a shiny UI function used to define the interface. If \code{NULL}, the 
 #'      default one will be used. See \code{mirtCAT:::default_UI} for the internal code definition}
+#'      
+#'    \item{\code{fullscreen}}{logical; run the session in a full-screen browser window that covers 
+#'      the desktop until the window is closed? Default is \code{FALSE}, which uses the default web browser. 
+#'      Setting to \code{TRUE} requires Google Chrome, Microsoft Edge, or Chromium to be installed, 
+#'      where the first of these located is used. Alternatively, a character string with the path to one 
+#'      of these browsers' executable may be supplied. 
+#'      
+#'      The window has no controls of its own, therefore a button to close it is added to the last page. 
+#'      The session can be left early by pressing Alt+F4 (Cmd+Q on macOS), in which case the 
+#'      responses collected up to that point are returned. Note that this is not a secure test environment 
+#'      as respondents can still switch to other programs. Only applies to interfaces started by 
+#'      \code{mirtCAT()}, and is ignored when using \code{\link{createShinyGUI}}}
+#'      
+#'    \item{\code{close_button}}{label of the button on the last page when \code{fullscreen} is used. 
+#'      Default is \code{"Close"}}
 #'   
 #' }
 #' 
@@ -982,12 +997,19 @@ mirtCAT <- function(df = NULL, mo = NULL, method = 'MAP', criteria = 'seq',
         return(ret)
     }
     if(GUI){
+        launcher <- TRUE
+        fullscreen <- .MCE[[sessionName]]$shinyGUI$fullscreen
+        if(!isFALSE(fullscreen)){
+            profile <- tempfile('mirtCAT-browser-')
+            launcher <- kioskLauncher(findKioskBrowser(fullscreen), profile)
+            on.exit(removeKioskProfile(profile), add=TRUE)
+        }
         if(any(dir() == 'www')){
             dirname <- paste0(getwd(), '/www')
             shiny::addResourcePath('www', dirname)
         }
         shiny::runApp(createShinyGUI(ui=.MCE[[sessionName]]$shinyGUI$ui, host_server = FALSE),  
-               launch.browser=TRUE, ...)
+               launch.browser=launcher, ...)
         person <- .MCE[['COMPLETED']]$person
         force(.MCE[['COMPLETED']] <- NULL) # as early as possible
     } else {
