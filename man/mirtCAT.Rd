@@ -755,7 +755,11 @@ were to use the \code{good_dog} function then \code{df} should be defined as som
      The session can be left early by pressing Alt+F4 (Cmd+Q on macOS), in which case the
      responses collected up to that point are returned. Note that this is not a secure test environment
      as respondents can still switch to other programs. Only applies to interfaces started by
-     \code{mirtCAT()}, and is ignored when using \code{\link{createShinyGUI}}}
+     \code{mirtCAT()}, and is ignored when using \code{\link{createShinyGUI}}.
+     
+     For high-stakes tests consider hosting the interface and having respondents open it in a dedicated
+     lockdown browser, such as Safe Exam Browser (\url{https://safeexambrowser.org}). See the
+     GUI customization vignette for details}
      
    \item{\code{close_button}}{label of the button on the last page when \code{fullscreen} is used.
      Default is \code{"Close"}}

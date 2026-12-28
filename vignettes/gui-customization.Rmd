@@ -333,7 +333,8 @@ A button to close the window is added to the last page (see `close_button` to ch
 label). To leave a session early press Alt+F4, or Cmd+Q on macOS, which returns the responses
 collected so far. If the browser is installed in an unusual location then supply the path to its
 executable instead of `TRUE`. Note that this only hides the desktop. It is not a secure
-environment, as respondents can still switch to other programs.
+environment, as respondents can still switch to other programs (see
+[High-stakes tests](#high-stakes-tests) for an alternative).
 
 ## Detecting when respondents leave the test
 
@@ -412,3 +413,46 @@ summary(person)
 Step-by-step instructions for setting up a personal server and for hosting on
 shinyapps.io are available on the
 [mirtCAT wiki](https://github.com/philchalmers/mirtCAT/wiki).
+
+## High-stakes tests
+
+The `fullscreen`, `window_switch`, and `clipboard` options discourage cheating, but they do not
+lock the computer. When the results have important consequences a dedicated lockdown browser is
+recommended, such as [Safe Exam Browser](https://safeexambrowser.org) (SEB), which is available
+for Windows, macOS, and iOS/iPadOS. On Windows, for example, it disables the taskbar, the Start
+menu, and switching to programs that have not been permitted.
+
+SEB is separate software that must be installed on each testing computer, and `mirtCAT` has no
+built-in support for it. As it opens a web address, the general setup is as follows.
+
+1. Host the test as described in [Hosting the interface](#hosting-the-interface). This also
+   keeps the item bank and answer key off the respondents' computers.
+2. In SEB's configuration tool, enter the address of the hosted test as the *Start URL*.
+3. Choose a *quit link*, which is an address that closes SEB when it is opened, and include it
+   on the last page of the test. The address below is only an example, and must be the same as
+   the one entered in SEB.
+
+    ```{r, eval = FALSE}
+    lastpage <- function(person){
+        list(h5('You have completed the test.'),
+             tags$a(href = 'https://my-server.org/finished', 'Close the test'))
+    }
+    mirtCAT_preamble(df = df, mo = mo, criteria = 'MI', final_fun = final_fun,
+                     shinyGUI = list(lastpage = lastpage))
+    ```
+
+4. Set a *quit password*, so that SEB cannot be closed early, and an *administrator password*, so
+   that respondents cannot edit the settings. Neither should be given to respondents. Then
+   save the settings as a file for *starting an exam*, and have respondents open this file to
+   begin. They will be asked for the separate *settings password* if you used one to encrypt it.
+
+The names of these settings may differ between versions, so please refer to the
+[SEB documentation](https://www.safeexambrowser.org/windows/win_usermanual_en.html). Try the
+complete setup on a testing computer before using it with respondents, including that the
+responses are saved by `final_fun`.
+
+Note that `mirtCAT` does not check which browser is being used. Anyone with the address of the
+test could therefore open it in an ordinary browser, so avoid sharing the address itself and
+supervise the session where possible. SEB can
+[identify itself to the server](https://www.safeexambrowser.org/developer/seb-config-key.html),
+though this must be verified by the server that hosts the test.
