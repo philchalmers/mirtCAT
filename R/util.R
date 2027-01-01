@@ -34,7 +34,7 @@ createSessionName <- function(n = 30, datetime = TRUE){
 get_mirtCAT_env <- function(sessionName) return(as.list(.MCE[[sessionName]]))
 
 FI <- function(mirt_item, Theta){
-    .Call('ItemInfo', mirt_item, Theta)
+    .Call(C_ItemInfo, mirt_item, Theta)
 }
 
 # stop if any item can not be used in a CAT. Rather than listing the supported classes, items
@@ -312,9 +312,9 @@ buildShinyElements <- function(questions, itemnames, customTypes, choiceNames, c
 formatTime <- function(delta, delta_msg){
     hours <- delta %/% 3600
     mins <- delta %/% 60 - hours * 60
-    secs <- ceiling(delta - hours * 60 - mins * 60)
+    secs <- ceiling(delta - hours * 3600 - mins * 60)
     if(hours >= 1){
-        out <- sprintf('%s %s %s %s.', hours,delta_msg[1],delta_msg[4],mins,delta_msg[2])
+        out <- sprintf('%s %s %s %s %s.', hours,delta_msg[1],delta_msg[4],mins,delta_msg[2])
     } else if(mins >= 10){
         out <- sprintf('%s %s.', mins,delta_msg[2])
     } else {
@@ -343,7 +343,7 @@ possible_pattern_thetas <- function(possible_patterns, test, method = 'EAP'){
 }
 
 nativeTypes <- function() 
-    c('radio', 'select', 'text', 'testArea', 'slider', 'checkbox', 'rankselect')
+    c('radio', 'select', 'text', 'textArea', 'slider', 'checkbox', 'rankselect')
 
 stemContent <- function(pick, sessionName, gui = .MCE[[sessionName]]$shinyGUI){
     if(!is.na(gui$stem_expressions[pick])){
@@ -511,4 +511,18 @@ check_dots_design <- function(...){
              'not as arguments to mirtCAT(): ', paste0(bad, collapse=', '),
              '. E.g., design = list(', bad[1L], ' = ...)', call.=FALSE)
     invisible(NULL)
+}
+
+# write the session to the temp_file (if any), including the elements of the design that change 
+# while the test is running, such as moving from the preCAT to the CAT stage
+saveSession <- function(session){
+    if(session$shinyGUI$temp_file == '') return(invisible(NULL))
+    slots <- c('stage', 'criteria', 'method', 'min_items', 'max_items', 'met_classify', 'constraints')
+    session$person$design_state <- sapply(slots, function(x) slot(session$design, x), simplify=FALSE)
+    saveRDS(session$person, session$shinyGUI$temp_file)
+}
+
+restoreDesign <- function(design, state){
+    for(nm in names(state)) slot(design, nm) <- state[[nm]]
+    design
 }

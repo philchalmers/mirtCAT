@@ -294,7 +294,7 @@ setMethod("initialize", signature(.Object = "Design"),
                           pick <- sapply(design$constraints, 
                                          function(x, si) any(x == si),
                                          si=start_item[i])
-                          if(any(pick) && names(pick)[pick] == 'independent')
+                          if(any(pick) && 'independent' %in% names(pick)[pick])
                               stop('The first item can not be used in an \'independent\' constraint. 
                               Consider removing the items that will not be used from the test.', 
                                    call.=FALSE)
@@ -502,7 +502,7 @@ setMethod("Next.stage", signature(.Object = "Design"),
                               return(.Object)
                           }
                       }
-                      if(item == .Object@preCAT_max_items){
+                      if(item >= .Object@preCAT_max_items){
                           .Object@criteria <- .Object@CAT_criteria
                           .Object@method <- .Object@CAT_method
                           .Object@min_items <- .Object@min_items + item

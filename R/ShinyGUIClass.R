@@ -127,7 +127,8 @@ ShinyGUI <- setRefClass("ShinyGUI",
                                               'stem_expressions', 'theme', 'time_before_answer', 'choiceNames',
                                               'choiceValues', 'fullscreen', 'close_button',
                                               'window_switch', 'window_switch_max', 'window_switch_msg',
-                                              'clipboard', 'clipboard_msg', 'feedback_msg')
+                                              'clipboard', 'clipboard_msg', 'feedback_msg',
+                                              'max_password_attempts')
                                   if(!all(dnames %in% gnames))
                                       stop('The following inputs to shinyGUI are invalid: ',
                                            paste0(dnames[!(dnames %in% gnames)], ' '), call.=FALSE)
@@ -215,7 +216,7 @@ ShinyGUI <- setRefClass("ShinyGUI",
                                   if(!is.null(shinyGUI$time_before_answer))
                                       time_before_answer <<- shinyGUI$time_before_answer
                                   if(!is.null(shinyGUI$max_password_attempts))
-                                      max_password_attempts <<- shinyGUI$max_password_attempts
+                                      max_password_attempts <<- as.integer(shinyGUI$max_password_attempts)
                               }
                           })
                       

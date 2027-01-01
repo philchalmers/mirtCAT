@@ -716,6 +716,9 @@
 #'      }
 #'    }
 #'    
+#'    \item{\code{max_password_attempts}}{number of attempts allowed to provide a correct \code{password}
+#'      before the session is refused. Default is 3}
+#'    
 #    \item{\code{time_remaining}}{string to print prior to the length of time remaining in the session. 
 #      Default is \code{"Time remaining:"}}
 #'      

@@ -31,4 +31,4 @@ importFrom(stats,
   runif,
   spline
 )
-useDynLib(mirtCAT)
+useDynLib(mirtCAT, .registration = TRUE, .fixes = "C_")

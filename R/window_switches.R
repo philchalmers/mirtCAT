@@ -67,6 +67,6 @@ recordSwitch <- function(report, sessionName){
     }
     person$window_switches <- log
     # the file has already been removed when returning after the test is over
-    if(gui$temp_file != '' && !session$STOP) saveRDS(person, gui$temp_file)
+    if(!session$STOP) saveSession(session)
     action
 }

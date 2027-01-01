@@ -47,6 +47,6 @@ recordClipboard <- function(report, sessionName){
         data.frame(item=item, time=Sys.time(), action=report$action, blocked=blocked,
                    characters=as.integer(report$characters), text=report$text, 
                    stringsAsFactors=FALSE))
-    if(session$shinyGUI$temp_file != '') saveRDS(session$person, session$shinyGUI$temp_file)
+    saveSession(session)
     blocked
 }

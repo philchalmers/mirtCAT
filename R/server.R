@@ -64,7 +64,7 @@ server <- function(input, output, session) {
         if(.MCE[[sessionName]]$person$GUI_terminated_sucessfully)
             return(NULL)
         if(inTutorial(.MCE[[sessionName]])) return(NULL) # starts with the test
-        delta_time <- as.integer(Sys.time() - .MCE[[sessionName]]$initial_start_time)
+        delta_time <- as.integer(difftime(Sys.time(), .MCE[[sessionName]]$initial_start_time, units = 'secs'))
         delta_msg <- .MCE[[sessionName]]$shinyGUI$timemsg
         if(is.finite(.MCE[[sessionName]]$design@max_time)){
             diff <- .MCE[[sessionName]]$design@max_time - delta_time
@@ -174,15 +174,14 @@ server <- function(input, output, session) {
             
             #store demographic results
             if(click == 2L){
-                tmp <- list()
-                for(tag in .MCE[[sessionName]]$shinyGUI$demographic_inputIDs)
-                    tmp[[length(tmp) + 1L]] <- input[[tag]]
-                names(tmp) <- .MCE[[sessionName]]$shinyGUI$demographic_inputIDs
+                # unanswered inputs (e.g., radioButtons() with nothing selected) are NULL
+                tags <- .MCE[[sessionName]]$shinyGUI$demographic_inputIDs
+                tmp <- lapply(tags, function(tag) if(is.null(input[[tag]])) NA else input[[tag]])
+                names(tmp) <- tags
                 .MCE[[sessionName]]$person$field("demographics", as.data.frame(tmp))
                 if(!is.null(.MCE[[sessionName]]$last_demographics))
                     .MCE[[sessionName]]$person$demographics <- .MCE[[sessionName]]$last_demographics
-                if(.MCE[[sessionName]]$shinyGUI$temp_file != '')
-                    saveRDS(.MCE[[sessionName]]$person, .MCE[[sessionName]]$shinyGUI$temp_file)
+                saveSession(.MCE[[sessionName]])
             }
             
             # practice items, followed by the begin_message
@@ -299,8 +298,7 @@ server <- function(input, output, session) {
                     updateThetas(design=.MCE[[sessionName]]$design, 
                                                              person=.MCE[[sessionName]]$person, test=.MCE[[sessionName]]$test)
                     .MCE[[sessionName]]$person$Update.info_mats(design=.MCE[[sessionName]]$design, test=.MCE[[sessionName]]$test)
-                    if(.MCE[[sessionName]]$shinyGUI$temp_file != '')
-                        saveRDS(.MCE[[sessionName]]$person, .MCE[[sessionName]]$shinyGUI$temp_file)
+                    saveSession(.MCE[[sessionName]])
                     .MCE[[sessionName]]$design <- Update.stop_now(.MCE[[sessionName]]$design, 
                                                                   person=.MCE[[sessionName]]$person,
                                                                   test=.MCE[[sessionName]]$test)
@@ -337,8 +335,7 @@ server <- function(input, output, session) {
                         updateThetas(design=.MCE[[sessionName]]$design, 
                                                                  person=.MCE[[sessionName]]$person, test=.MCE[[sessionName]]$test)
                         .MCE[[sessionName]]$person$Update.info_mats(design=.MCE[[sessionName]]$design, test=.MCE[[sessionName]]$test)
-                        if(.MCE[[sessionName]]$shinyGUI$temp_file != '')
-                            saveRDS(.MCE[[sessionName]]$person, .MCE[[sessionName]]$shinyGUI$temp_file)
+                        saveSession(.MCE[[sessionName]])
                         .MCE[[sessionName]]$design <- Update.stop_now(.MCE[[sessionName]]$design, 
                                                                       person=.MCE[[sessionName]]$person,
                                                                       test=.MCE[[sessionName]]$test)
@@ -378,8 +375,7 @@ server <- function(input, output, session) {
                     if(is.null(.MCE[[sessionName]]$start_time))
                         .MCE[[sessionName]]$start_time <- proc.time()[3L]
                     .MCE[[sessionName]]$person$items_answered[itemclick+1L] <- as.integer(item)
-                    if(.MCE[[sessionName]]$shinyGUI$temp_file != '')
-                        saveRDS(.MCE[[sessionName]]$person, .MCE[[sessionName]]$shinyGUI$temp_file)
+                    saveSession(.MCE[[sessionName]])
                     stemOutput <- stemContent(pick=item, sessionName=sessionName)
                     .MCE[[sessionName]]$prevClick <- click
                     if(.MCE[[sessionName]]$shinyGUI$timer[item] > 0)

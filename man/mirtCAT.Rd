@@ -740,6 +740,9 @@ were to use the \code{good_dog} function then \code{df} should be defined as som
      }
    }
    
+   \item{\code{max_password_attempts}}{number of attempts allowed to provide a correct \code{password}
+     before the session is refused. Default is 3}
+   
      
    \item{\code{response_msg}}{string to print when valid responses are required but the users does not provide
      a valid input. Default is \code{"Please provide a suitable response"}}    

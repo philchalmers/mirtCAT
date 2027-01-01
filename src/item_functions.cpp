@@ -2,10 +2,21 @@
 // The majority of these functions are modification of code from the 
 // mirt package, version 1.7.1. December 22, 2014
 
-// hack fix
-void R_init_mirtCAT(DllInfo* info) {
-    R_registerRoutines(info, NULL, NULL, NULL, NULL);
-    R_useDynamicSymbols(info, TRUE);
+RcppExport SEXP ComputeCriteria(SEXP, SEXP, SEXP, SEXP, SEXP, SEXP);
+RcppExport SEXP ComputeCriteriaMats(SEXP, SEXP, SEXP, SEXP);
+RcppExport SEXP ItemInfo(SEXP, SEXP);
+
+static const R_CallMethodDef CallEntries[] = {
+    {"ComputeCriteria", (DL_FUNC) &ComputeCriteria, 6},
+    {"ComputeCriteriaMats", (DL_FUNC) &ComputeCriteriaMats, 4},
+    {"ItemInfo", (DL_FUNC) &ItemInfo, 2},
+    {NULL, NULL, 0}
+};
+
+RcppExport void R_init_mirtCAT(DllInfo* info) {
+    R_registerRoutines(info, NULL, CallEntries, NULL, NULL);
+    R_useDynamicSymbols(info, FALSE);
+    R_forceSymbols(info, TRUE);
 }
 
 double antilogit(const double *x)

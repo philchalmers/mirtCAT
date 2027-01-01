@@ -25,7 +25,8 @@ Person <- setRefClass("Person",
                                     terminated_early = 'logical',
                                     window_switches = 'data.frame',
                                     clipboard = 'data.frame',
-                                    tutorial = 'data.frame'),
+                                    tutorial = 'data.frame',
+                                    design_state = 'list'),
                       
                       methods = list(
                          initialize = function(nfact, nitems, thetas.start_in, score,

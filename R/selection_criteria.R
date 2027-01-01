@@ -1,7 +1,7 @@
 # each function returns a numeric vector of values, length == nrow(possible_patterns)
 
 MI <- function(which_not_answered, person, test, thetas){
-    .Call('ComputeCriteria', test@EIs, person$thetas, which_not_answered, 
+    .Call(C_ComputeCriteria, test@EIs, person$thetas, which_not_answered, 
           1, 0, person$info_thetas)
 }
 
@@ -41,7 +41,7 @@ MLWI <- function(which_not_answered, person, test, design, thetas, prior = FALSE
                        not_scored=design@items_not_scored)
     Is <- matrix(NA, nrow(Theta), length(which_not_answered))
     for(i in seq_len(nrow(Theta)))
-        Is[i, ] <- .Call('ComputeCriteria', test@EIs, Theta[i, ,drop=FALSE], which_not_answered, 
+        Is[i, ] <- .Call(C_ComputeCriteria, test@EIs, Theta[i, ,drop=FALSE], which_not_answered, 
                     1, 0, person$info_thetas)
     Is <- log(Is) + LL
     if(prior) Is <- Is + log(test@density)
@@ -50,37 +50,37 @@ MLWI <- function(which_not_answered, person, test, design, thetas, prior = FALSE
 }
 
 InfoMats <- function(which_not_answered, person, test, thetas){
-    .Call('ComputeCriteriaMats', test@EIs, person$thetas, which_not_answered, 
+    .Call(C_ComputeCriteriaMats, test@EIs, person$thetas, which_not_answered, 
           person$info_thetas)
 }
 
 Drule <- function(which_not_answered, person, test, thetas, prior = FALSE){
     prior_info <- person$info_thetas + if(prior) person$info_thetas_cov else 0
-    .Call('ComputeCriteria', test@EIs, person$thetas, which_not_answered, 
+    .Call(C_ComputeCriteria, test@EIs, person$thetas, which_not_answered, 
                               2, 0, prior_info)
 }
 
 Trule <- function(which_not_answered, person, test, design, thetas, prior = FALSE){
     prior_info <- person$info_thetas + if(prior) person$info_thetas_cov else 0
-    .Call('ComputeCriteria', test@EIs, person$thetas, which_not_answered, 
+    .Call(C_ComputeCriteria, test@EIs, person$thetas, which_not_answered, 
           3, design@weights, prior_info)
 }
 
 Arule <- function(which_not_answered, person, test, design, thetas, prior = FALSE){
     prior_info <- person$info_thetas + if(prior) person$info_thetas_cov else 0
-    .Call('ComputeCriteria', test@EIs, person$thetas, which_not_answered, 
+    .Call(C_ComputeCriteria, test@EIs, person$thetas, which_not_answered, 
           4, design@weights, prior_info)
 }
 
 Wrule <- function(which_not_answered, person, test, design, thetas, prior = FALSE){
     prior_info <- person$info_thetas + if(prior) person$info_thetas_cov else 0
-    .Call('ComputeCriteria', test@EIs, person$thetas, which_not_answered, 
+    .Call(C_ComputeCriteria, test@EIs, person$thetas, which_not_answered, 
           5, design@weights, prior_info)
 }
 
 Erule <- function(which_not_answered, person, test, thetas, prior = FALSE){
     prior_info <- person$info_thetas + if(prior) person$info_thetas_cov else 0
-    .Call('ComputeCriteria', test@EIs, person$thetas, which_not_answered, 
+    .Call(C_ComputeCriteria, test@EIs, person$thetas, which_not_answered, 
           6, 0, prior_info)
 }
 

@@ -194,6 +194,7 @@ extract.mirtCAT <- function(x, what){
                max_items = x@max_items,
                exposure = x@exposure,
                content = x@content,
+               content_prop = x@content_prop,
                max_time = x@max_time,
                met_SEM = x@met_SEM,
                met_delta_thetas = x@met_delta_thetas,

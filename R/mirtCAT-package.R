@@ -26,7 +26,7 @@
 #' @name mirtCAT-package
 #' @title Computerized Adaptive Testing with Multidimensional Item Response Theory
 #' @author Phil Chalmers \email{rphilip.chalmers@@gmail.com}
-#' @useDynLib mirtCAT
+#' @useDynLib mirtCAT, .registration = TRUE, .fixes = "C_"
 #' @import mirt shiny methods lattice Rcpp
 #' @importFrom stats approx na.omit pnorm qnorm reshape runif spline
 #' @importFrom lpSolve lp

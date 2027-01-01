@@ -187,6 +187,7 @@ mirtCAT_preamble_internal <-
         if(is.null(local_pattern) && shinyGUI_object$temp_file != ''){
             if(file.exists(shinyGUI_object$temp_file)){
                 person_object <- readRDS(shinyGUI_object$temp_file)
+                design_object <- restoreDesign(design_object, state=person_object$design_state)
                 .MCE[[sessionName]]$last_demographics <- person_object$demographics
                 .MCE[[sessionName]]$resume_file <- TRUE
                 shinyGUI_object$demographics <- list()

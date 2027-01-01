@@ -98,7 +98,7 @@ tutorialPage <- function(input, click, sessionName){
         data.frame(item=item, correct=correct, attempts=tut$attempts, 
                    response=if(is.null(response)) NA_character_ else paste0(response, collapse='; '),
                    seconds=since(tut$item_shown), stringsAsFactors=FALSE)[names(emptyTutorial())])
-    if(session$shinyGUI$temp_file != '') saveRDS(session$person, session$shinyGUI$temp_file)
+    saveSession(session)
     
     tut$message <- tutorialFeedback(correct, explanation=tut$feedback[item], 
                                     msg=session$shinyGUI$feedback_msg)
