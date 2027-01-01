@@ -1040,6 +1040,11 @@ plot(
           same password '1234' then
           `password = data.frame(User = c('user1', 'user2'), Password = rep('1234', 2))`
 
+  `max_password_attempts`
+
+  :   number of attempts allowed to provide a correct `password` before
+      the session is refused. Default is 3
+
   `response_msg`
 
   :   string to print when valid responses are required but the users
